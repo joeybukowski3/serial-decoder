@@ -90,17 +90,15 @@
   <link rel="stylesheet" href="/guide-pages.css">
 </head>
 <body>
-  <header class="header-main">
-    <div class="header-branding">
-      <a href="/" class="logo" style="text-decoration:none;color:inherit;">
-        <svg width="28" height="28" viewBox="0 0 64 64" style="display:inline;margin-right:8px;vertical-align:middle;">
-          <rect x="8" y="8" width="16" height="16" fill="#44e5c2" rx="2"/><rect x="28" y="8" width="16" height="16" fill="#44e5c2" rx="2"/><rect x="48" y="8" width="8" height="16" fill="#9fcaff" rx="1"/><rect x="8" y="28" width="8" height="16" fill="#9fcaff" rx="1"/><rect x="28" y="28" width="16" height="16" fill="#ffc278" rx="2"/><rect x="48" y="28" width="8" height="16" fill="#44e5c2" rx="1"/><rect x="8" y="48" width="48" height="8" fill="#e0e7ff" rx="1"/>
-        </svg>
-        <span class="logo-text">Decode My Item</span>
-      </a>
+  <nav>
+  <a href="/" class="logo" aria-label="Decode My Item home">
+    <span class="material-symbols-outlined" style="color:#44e5c2;font-size:26px;flex-shrink:0;line-height:1;">qr_code_scanner</span>
+    <div>
+      <div class="logo-text">Decode My <span>Item</span></div><div class="logo-sub">Decode - Research - Automate</div>
     </div>
-        <nav class="header-nav">
-      <ul>
+  </a>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <ul>
   <li><a href="/">Home</a></li>
   <li><a href="/decoder-tool">Serial Number Decoder</a></li>
   <li><a href="/smart-lookup">Smart Lookup</a></li>
@@ -146,31 +144,19 @@
   </li>
   <li><a href="/contact">Contact</a></li>
   <li><a href="/security" class="nav-cta">Security &amp; Data</a></li>
+
 </ul>
-    </nav>
-    <button id="hamburgerBtn" class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </header>
+</nav>
 
   <main role="main">
-    <div class="guide-hero">
-      <h1>❄️ HVAC System History</h1>
-      <p>Furnaces, Boilers, Air Conditioning, Heat Pumps, and Modern Comfort Systems</p>
-    </div>
+    <section class="page-hero"><h1>HVAC System History</h1><p class="hero-sub">Furnaces, Boilers, Air Conditioning, Heat Pumps, and Modern Comfort Systems</p></section>
 
     <div class="guide-container">
       <div class="breadcrumb">
         <a href="/">Home</a> / <a href="/item-history-guides">Item History Guides</a> / HVAC System History
       </div>
 
-      <div class="context-note">
-        <strong>📋 About This Guide:</strong> This page is educational and designed for homeowners, property researchers, insurance professionals, and anyone trying to understand HVAC system age and evolution. It does not provide repair advice. For HVAC service, repairs, or modifications, always contact a licensed HVAC contractor.
-      </div>
-
-      <section>
-        <h2>Introduction</h2>
-        <p>
-          Heating, ventilation, and air conditioning (HVAC) systems have evolved dramatically over the past 150+ years as homes required better climate control, energy efficiency improved, and technology advanced. Understanding HVAC system history helps property owners, inspectors, adjusters, and researchers identify system age, understand common configurations, and recognize potential needs for updates or replacement. This guide explores that evolution from gravity furnaces to modern smart systems.
-        </p>
+      <section><p>Heating, ventilation, and air conditioning (HVAC) systems have evolved dramatically over the past 150+ years as homes required better climate control, energy efficiency improved, and technology advanced. Understanding HVAC system history helps property owners, inspectors, adjusters, and researchers identify system age, understand common configurations, and recognize potential needs for updates or replacement. This guide explores that evolution from gravity furnaces to modern smart systems.</p><p>This page is educational and designed for homeowners, property researchers, insurance professionals, and anyone trying to understand HVAC system age and evolution. It does not provide repair advice. For HVAC service, repairs, or modifications, always contact a licensed HVAC contractor.</p>
       </section>
 
       <section>
@@ -313,35 +299,27 @@
         <h2>Common HVAC System Types by Visual Reference</h2>
         <div class="visual-grid">
           <div class="visual-card">
-            <div class="visual-icon">🔥</div>
             <div><strong>Gravity Furnace</strong><br>1900s–1930s<br>Large basement unit</div>
           </div>
           <div class="visual-card">
-            <div class="visual-icon">🛢️</div>
             <div><strong>Oil Furnace</strong><br>1930s–Present<br>Tank + burner</div>
           </div>
           <div class="visual-card">
-            <div class="visual-icon">🌡️</div>
             <div><strong>Radiator System</strong><br>1900s–1970s<br>Cast iron units</div>
           </div>
           <div class="visual-card">
-            <div class="visual-icon">⬆️</div>
             <div><strong>Forced-Air Furnace</strong><br>1940s–Present<br>Basement/closet</div>
           </div>
           <div class="visual-card">
-            <div class="visual-icon">❄️</div>
             <div><strong>AC Condenser</strong><br>1950s–Present<br>Outdoor unit</div>
           </div>
           <div class="visual-card">
-            <div class="visual-icon">↕️</div>
             <div><strong>Heat Pump</strong><br>1970s–Present<br>Heating + cooling</div>
           </div>
           <div class="visual-card">
-            <div class="visual-icon">📦</div>
             <div><strong>Air Handler</strong><br>1960s–Present<br>Indoor unit</div>
           </div>
           <div class="visual-card">
-            <div class="visual-icon">🌬️</div>
             <div><strong>Mini-Split</strong><br>2000s–Present<br>Ductless option</div>
           </div>
         </div>
@@ -349,17 +327,8 @@
 
       <section>
         <h2>Why HVAC Systems Changed Over Time</h2>
-        <ul>
-          <li><strong>Higher Comfort Demands:</strong> Modern homes expect consistent temperature control throughout</li>
-          <li><strong>Improved Insulation and Building:</strong> Better homes require less heating/cooling capacity</li>
-          <li><strong>Energy Efficiency Standards:</strong> Government regulations drive continuous improvement</li>
-          <li><strong>Technology Advances:</strong> Better refrigerants, controls, and sensors improve performance</li>
-          <li><strong>Fuel Availability:</strong> Shift from coal to oil to natural gas to electric heating</li>
-          <li><strong>Environmental Concerns:</strong> Refrigerant changes (CFC → HFC → HFO) drive system updates</li>
-          <li><strong>Cost of Operation:</strong> Efficiency improvements reduce long-term heating/cooling costs</li>
-          <li><strong>Smart Integration:</strong> Modern systems connect to home automation and learning controls</li>
-          <li><strong>Electrification Trends:</strong> Industry move toward heat pumps over fossil fuel heating</li>
-        </ul>
+        <p>Several pressures pushed HVAC design forward. Modern homes expect consistent temperature control throughout, while better-insulated, better-built homes require less heating and cooling capacity. Government efficiency regulations drive continuous improvement, and better refrigerants, controls, and sensors improve performance.</p>
+        <p>Fuel availability shaped equipment as heating shifted from coal to oil to natural gas to electric. Environmental concerns brought refrigerant changes (CFC → HFC → HFO) that drive system updates, and efficiency improvements reduce long-term heating and cooling costs. Modern systems now connect to home automation and learning controls, and the industry is moving toward heat pumps over fossil fuel heating.</p>
       </section>
 
       <section>

@@ -70,12 +70,15 @@
   <link rel="stylesheet" href="/guide-pages.css">
 </head>
 <body>
-  <header class="header-main">
-    <div class="header-branding">
-      <a href="/" class="logo" style="text-decoration:none;color:inherit;"><svg width="28" height="28" viewBox="0 0 64 64" style="display:inline;margin-right:8px;vertical-align:middle;"><rect x="8" y="8" width="16" height="16" fill="#44e5c2" rx="2"/><rect x="28" y="8" width="16" height="16" fill="#44e5c2" rx="2"/><rect x="48" y="8" width="8" height="16" fill="#9fcaff" rx="1"/><rect x="8" y="28" width="8" height="16" fill="#9fcaff" rx="1"/><rect x="28" y="28" width="16" height="16" fill="#ffc278" rx="2"/><rect x="48" y="28" width="8" height="16" fill="#44e5c2" rx="1"/><rect x="8" y="48" width="48" height="8" fill="#e0e7ff" rx="1"/></svg><span class="logo-text">Decode My Item</span></a>
+  <nav>
+  <a href="/" class="logo" aria-label="Decode My Item home">
+    <span class="material-symbols-outlined" style="color:#44e5c2;font-size:26px;flex-shrink:0;line-height:1;">qr_code_scanner</span>
+    <div>
+      <div class="logo-text">Decode My <span>Item</span></div><div class="logo-sub">Decode - Research - Automate</div>
     </div>
-        <nav class="header-nav">
-      <ul>
+  </a>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <ul>
   <li><a href="/">Home</a></li>
   <li><a href="/decoder-tool">Serial Number Decoder</a></li>
   <li><a href="/smart-lookup">Smart Lookup</a></li>
@@ -121,27 +124,17 @@
   </li>
   <li><a href="/contact">Contact</a></li>
   <li><a href="/security" class="nav-cta">Security &amp; Data</a></li>
+
 </ul>
-    </nav>
-    <button id="hamburgerBtn" class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </header>
+</nav>
 
   <main role="main">
-    <div class="guide-hero">
-      <h1>💧 Water Heater History</h1>
-      <p>Tank Water Heaters, Tankless Systems, Power Vent Units, and Heat Pump Water Heaters</p>
-    </div>
+    <section class="page-hero"><h1>Water Heater History</h1><p class="hero-sub">Tank Water Heaters, Tankless Systems, Power Vent Units, and Heat Pump Water Heaters</p></section>
 
     <div class="guide-container">
       <div class="breadcrumb"><a href="/">Home</a> / <a href="/item-history-guides">Item History Guides</a> / Water Heater History</div>
 
-      <div class="context-note">
-        <strong>📋 About This Guide:</strong> This page is educational for homeowners, property researchers, and adjusters. It does not provide repair or installation advice. For water heater service, repair, or replacement, contact a licensed plumber or qualified contractor.
-      </div>
-
-      <section>
-        <h2>Introduction</h2>
-        <p>Water heater technology has evolved significantly over the past century as residential hot water demand increased and energy efficiency became a priority. Understanding water heater history helps identify system age, estimate remaining lifespan, and understand maintenance needs. This guide explores that evolution from early storage tanks to modern heat pump and tankless systems.</p>
+      <section><p>Water heater technology has evolved significantly over the past century as residential hot water demand increased and energy efficiency became a priority. Understanding water heater history helps identify system age, estimate remaining lifespan, and understand maintenance needs. This guide explores that evolution from early storage tanks to modern heat pump and tankless systems.</p><p>This page is educational for homeowners, property researchers, and adjusters. It does not provide repair or installation advice. For water heater service, repair, or replacement, contact a licensed plumber or qualified contractor.</p>
       </section>
 
       <section>
@@ -240,14 +233,14 @@
       <section>
         <h2>Water Heater Types by Visual Reference</h2>
         <div class="visual-grid">
-          <div class="visual-card"><div class="visual-icon">🫖</div><div><strong>Early Tank</strong><br>1900s–1930s<br>Cast iron</div></div>
-          <div class="visual-card"><div class="visual-icon">⛽</div><div><strong>Gas Tank</strong><br>1940s–Present<br>Pilot light</div></div>
-          <div class="visual-card"><div class="visual-icon">🔌</div><div><strong>Electric Tank</strong><br>1940s–Present<br>Element heated</div></div>
-          <div class="visual-card"><div class="visual-icon">💨</div><div><strong>Power Vent</strong><br>1990s–Present<br>Blower assisted</div></div>
-          <div class="visual-card"><div class="visual-icon">🚰</div><div><strong>Tankless</strong><br>2000s–Present<br>On-demand heating</div></div>
-          <div class="visual-card"><div class="visual-icon">🌡️</div><div><strong>Heat Pump</strong><br>2010s–Present<br>Hybrid efficient</div></div>
-          <div class="visual-card"><div class="visual-icon">📱</div><div><strong>Smart Unit</strong><br>2015–Present<br>Wi-Fi enabled</div></div>
-          <div class="visual-card"><div class="visual-icon">📊</div><div><strong>Condensing</strong><br>2000s–Present<br>High efficiency</div></div>
+          <div class="visual-card"><div><strong>Early Tank</strong><br>1900s–1930s<br>Cast iron</div></div>
+          <div class="visual-card"><div><strong>Gas Tank</strong><br>1940s–Present<br>Pilot light</div></div>
+          <div class="visual-card"><div><strong>Electric Tank</strong><br>1940s–Present<br>Element heated</div></div>
+          <div class="visual-card"><div><strong>Power Vent</strong><br>1990s–Present<br>Blower assisted</div></div>
+          <div class="visual-card"><div><strong>Tankless</strong><br>2000s–Present<br>On-demand heating</div></div>
+          <div class="visual-card"><div><strong>Heat Pump</strong><br>2010s–Present<br>Hybrid efficient</div></div>
+          <div class="visual-card"><div><strong>Smart Unit</strong><br>2015–Present<br>Wi-Fi enabled</div></div>
+          <div class="visual-card"><div><strong>Condensing</strong><br>2000s–Present<br>High efficiency</div></div>
         </div>
       </section>
 
@@ -258,16 +251,8 @@
 
       <section>
         <h2>Why Water Heater Technology Changed</h2>
-        <ul>
-          <li><strong>Rising Demand:</strong> Modern homes use more hot water for showers, cleaning, appliances</li>
-          <li><strong>Efficiency Regulations:</strong> Government standards drive continuous improvement</li>
-          <li><strong>Fuel Costs:</strong> Higher energy prices incentivize efficiency and alternative approaches</li>
-          <li><strong>Technology Advances:</strong> Better insulation, controls, and heating methods improve performance</li>
-          <li><strong>Space Constraints:</strong> Tankless and compact systems for smaller homes and installations</li>
-          <li><strong>Safety Standards:</strong> TPR valves, relief pipes, and better materials improve reliability</li>
-          <li><strong>Smart Integration:</strong> Connectivity and remote monitoring improve user control</li>
-          <li><strong>Electrification Trends:</strong> Shift from gas to electric and hybrid heat pump systems</li>
-        </ul>
+        <p>Modern homes use more hot water for showers, cleaning, and appliances. Government efficiency standards drive continuous improvement, and higher energy prices encourage efficiency and alternative approaches. Better insulation, controls, and heating methods improve performance, while tankless and compact systems suit smaller homes and installations.</p>
+        <p>Safety standards shaped the design too: TPR valves, relief pipes, and better materials improve reliability. More recently, connectivity and remote monitoring have improved user control, and the market is shifting from gas to electric and hybrid heat pump systems.</p>
       </section>
 
       <section>

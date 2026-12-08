@@ -8,6 +8,8 @@
   <link rel="canonical" href="https://www.decodemyitem.com/how-old-is-my-hvac">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="responsive-navigation.css">
 <style>
 /* ── Reset ─────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -920,63 +922,75 @@ footer {
   .brand-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr; }
 }
+/* shared.css (linked for the standard nav) also styles .hero, .hero-sub, .section and .search-box; undo what this page never set. */
+.hero { min-height: 0; display: block; }
+.hero::before { content: none; }
+.hero-sub { font-weight: inherit; position: static; animation: none; }
+.section { padding: 0; }
+.search-box { background: none; border: 0; border-radius: 0; overflow: visible; max-width: none; }
 </style>
 <link rel="stylesheet" href="/footer-sitemap.css">
 </head>
 <body>
 
 <!-- ═══ HEADER ═══════════════════════════════════════════════ -->
-<header>
-  <div class="nav-inner">
-    <a href="https://www.decodemyitem.com/" class="nav-logo">
-      <span class="material-symbols-outlined">qr_code_scanner</span>
-      Decode My Item
-    </a>
-    <nav class="nav-links">
-      <a href="https://www.decodemyitem.com/">Home</a>
-      <a href="https://www.decodemyitem.com/decoder-tool" class="active">Serial Number Decoder</a>
-      <a href="https://www.decodemyitem.com/smart-lookup">Smart Lookup</a>
-      <div class="nav-resources" id="nav-resources-desktop">
-        <button type="button" class="nav-resources-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nav-resources-panel-desktop">
-          Resources <span class="nav-resources-chevron" aria-hidden="true">&#9662;</span>
-        </button>
-        <div class="nav-resources-panel" id="nav-resources-panel-desktop" role="menu">
-          <a href="https://www.decodemyitem.com/large-loss-decoder" role="menuitem">Large Loss Decoder</a>
-          <a href="https://www.decodemyitem.com/assistant" role="menuitem">AI Assistant</a>
-          <a href="https://www.decodemyitem.com/rcv-acv-calculator" role="menuitem">RCV / ACV Calculator</a>
-          <a href="https://www.decodemyitem.com/sales-tax-decalculator" role="menuitem">Sales Tax De-Calculator</a>
-          <a href="https://www.decodemyitem.com/methodology" role="menuitem">Methodology</a>
-          <a href="https://www.decodemyitem.com/feedback" role="menuitem">Feedback &amp; Bugs</a>
-        </div>
-      </div>
-      <a href="https://www.decodemyitem.com/contact">Contact</a>
-      <a href="https://www.decodemyitem.com/security">Security &amp; Data</a>
-    </nav>
-    <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
-      <span class="material-symbols-outlined">menu</span>
+<nav>
+  <a href="/" class="logo" aria-label="Decode My Item home">
+    <span class="material-symbols-outlined" style="color:#44e5c2;font-size:26px;flex-shrink:0;line-height:1;">qr_code_scanner</span>
+    <div>
+      <div class="logo-text">Decode My <span>Item</span></div><div class="logo-sub">Decode - Research - Automate</div>
+    </div>
+  </a>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <ul>
+  <li><a href="/">Home</a></li>
+  <li><a href="/decoder-tool">Serial Number Decoder</a></li>
+  <li><a href="/smart-lookup">Smart Lookup</a></li>
+  <li class="nav-dropdown-item">
+    <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
+      Resources <span class="nav-chevron" aria-hidden="true">&#9662;</span>
     </button>
-  </div>
-  <nav class="mobile-menu" id="mobile-menu">
-    <a href="https://www.decodemyitem.com/">Home</a>
-    <a href="https://www.decodemyitem.com/decoder-tool" class="active">Serial Number Decoder</a>
-    <a href="https://www.decodemyitem.com/smart-lookup">Smart Lookup</a>
-    <div class="nav-resources" id="nav-resources-mobile">
-      <button type="button" class="nav-resources-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nav-resources-panel-mobile">
-        Resources <span class="nav-resources-chevron" aria-hidden="true">&#9662;</span>
-      </button>
-      <div class="nav-resources-panel" id="nav-resources-panel-mobile" role="menu">
-        <a href="https://www.decodemyitem.com/large-loss-decoder" role="menuitem">Large Loss Decoder</a>
-        <a href="https://www.decodemyitem.com/assistant" role="menuitem">AI Assistant</a>
-        <a href="https://www.decodemyitem.com/rcv-acv-calculator" role="menuitem">RCV / ACV Calculator</a>
-        <a href="https://www.decodemyitem.com/sales-tax-decalculator" role="menuitem">Sales Tax De-Calculator</a>
-        <a href="https://www.decodemyitem.com/methodology" role="menuitem">Methodology</a>
-        <a href="https://www.decodemyitem.com/feedback" role="menuitem">Feedback &amp; Bugs</a>
+    <div class="nav-dropdown-panel" role="menu">
+      <div class="nav-dropdown-col">
+        <p class="nav-dropdown-label">Tools</p>
+        <a href="/large-loss-decoder" role="menuitem">Large Loss Decoder</a>
+        <a href="/assistant" role="menuitem">AI Assistant</a>
+        <a href="/rcv-acv-calculator" role="menuitem">RCV / ACV Calculator</a>
+        <a href="/sales-tax-decalculator" role="menuitem">Sales Tax De-Calculator</a>
+      </div>
+      <div class="nav-dropdown-col">
+        <p class="nav-dropdown-label">Age Research</p>
+        <a href="/how-old-is-my-appliance" role="menuitem">How Old Is My Appliance?</a>
+        <a href="/how-old-is-my-hvac" role="menuitem">How Old Is My HVAC?</a>
+        <a href="/how-old-is-my-plumbing" role="menuitem">How Old Is My Water Heater?</a>
+        <a href="/how-old-is-my-electronics" role="menuitem">How Old Is My Electronics?</a>
+      </div>
+      <div class="nav-dropdown-col">
+        <p class="nav-dropdown-label">Item History Guides</p>
+        <a href="/item-history-guides" role="menuitem" class="nav-dropdown-featured">All History Guides &#8594;</a>
+        <a href="/electrical-service-panel-history" role="menuitem">Electrical Panels</a>
+        <a href="/electrical-wiring-history" role="menuitem">Electrical Wiring</a>
+        <a href="/hvac-system-history" role="menuitem">HVAC Systems</a>
+        <a href="/water-heater-history" role="menuitem">Water Heaters</a>
+        <a href="/major-appliances-history" role="menuitem">Major Appliances</a>
+        <a href="/tv-history" role="menuitem">TVs</a>
+        <a href="/computer-history" role="menuitem">Computers</a>
+      </div>
+      <div class="nav-dropdown-col">
+        <p class="nav-dropdown-label">Reference</p>
+        <a href="/serial-number-location-guide" role="menuitem">Serial Number Locations</a>
+        <a href="/appliance-age-for-insurance-and-replacement" role="menuitem">Appliance Age for Insurance</a>
+        <a href="/how-to-read-serial-number" role="menuitem">How to Read a Serial Number</a>
+        <a href="/methodology" role="menuitem">Methodology</a>
+        <a href="/about" role="menuitem">About</a>
       </div>
     </div>
-    <a href="https://www.decodemyitem.com/contact">Contact</a>
-    <a href="https://www.decodemyitem.com/security">Security &amp; Data</a>
-  </nav>
-</header>
+  </li>
+  <li><a href="/contact">Contact</a></li>
+  <li><a href="/security" class="nav-cta">Security &amp; Data</a></li>
+
+</ul>
+</nav>
 
 <!-- ═══ HERO ══════════════════════════════════════════════════ -->
 <section class="hero">
@@ -1191,37 +1205,6 @@ footer {
   <span class="fab-tip">Ask AI Assistant</span>
 </button>
 
-<script>
-  const toggle = document.getElementById('mobile-toggle');
-  const menu = document.getElementById('mobile-menu');
-  toggle.addEventListener('click', () => {
-    toggle.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
-  });
-
-  document.querySelectorAll('.nav-resources-toggle').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const wrap = btn.closest('.nav-resources');
-      const isOpen = wrap.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
-    });
-  });
-  document.addEventListener('click', (e) => {
-    document.querySelectorAll('.nav-resources.open').forEach((wrap) => {
-      if (!wrap.contains(e.target)) {
-        wrap.classList.remove('open');
-        wrap.querySelector('.nav-resources-toggle').setAttribute('aria-expanded', 'false');
-      }
-    });
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      document.querySelectorAll('.nav-resources.open').forEach((wrap) => {
-        wrap.classList.remove('open');
-        wrap.querySelector('.nav-resources-toggle').setAttribute('aria-expanded', 'false');
-      });
-    }
-  });
-</script>
+<script src="responsive-navigation.js"></script>
 </body>
 </html>

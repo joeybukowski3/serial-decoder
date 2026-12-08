@@ -368,6 +368,8 @@
   .calc-results { position: sticky; top: 92px; }
 }
 
+.bp-hero-sub.calc-hero-sub { text-align: left; }
+
 @media (max-width: 600px) {
   .calc-shell { padding: 0 14px 28px; }
   .calc-panel { padding: 18px; border-radius: 14px; }
