@@ -312,3 +312,15 @@ test('analytics: card view and CTA click fire once without duplicate handlers ac
   assert.equal(clicked[0].props.resultStatus, 'resolved');
   assert.deepEqual(analyticsCalls.map((call) => call.name), ['item_assist_upsell_viewed', 'item_assist_upsell_clicked']);
 });
+
+test('payment link is off by default and only accepts Stripe payment links', () => {
+  const { ctx } = loadUpsellContext();
+  assert.equal(vm.runInContext('getItemAssistPaymentLink()', ctx), '');
+  const card = vm.runInContext('ensureUpsellCard()', ctx);
+  assert.ok(!card._html.includes('ia-upsell-pay'), 'pay button rendered while flag is off');
+  assert.ok(card._html.includes('$25 per item'), 'price line missing');
+  vm.runInContext('ITEM_ASSIST_PAYMENT_LINK = "https://evil.example.com/pay"', ctx);
+  assert.equal(vm.runInContext('getItemAssistPaymentLink()', ctx), '');
+  vm.runInContext('ITEM_ASSIST_PAYMENT_LINK = "https://buy.stripe.com/test_abc123"', ctx);
+  assert.equal(vm.runInContext('getItemAssistPaymentLink()', ctx), 'https://buy.stripe.com/test_abc123');
+});
