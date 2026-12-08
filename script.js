@@ -511,6 +511,13 @@ function updateDecodeBtn(){var e=getDecodeDom(),r=e.brandEl,t=e.serialEl,a=e.btn
 
 var ITEM_ASSIST_REPORT_URL = "https://itemassist.com/request-age-verification";
 var ITEM_ASSIST_SOURCE = "decodemyitem";
+// Feature flag: leave empty to hide the "Pay now" button. Set to a Stripe
+// Payment Link (https://buy.stripe.com/...) for the $25 single-item review
+// once Joey has created it. Any other host is ignored.
+var ITEM_ASSIST_PAYMENT_LINK = "";
+function getItemAssistPaymentLink() {
+  return /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+$/.test(ITEM_ASSIST_PAYMENT_LINK) ? ITEM_ASSIST_PAYMENT_LINK : "";
+}
 
 // renderSerialSummaryLayer() previously hardcoded the Model Evidence card to
 // always show "unavailable", even after a successful model-based refinement
@@ -638,7 +645,9 @@ function ensureUpsellCard(opts) {
     "</div>" +
     "<p class=\"ia-upsell-intro\">Advanced Research for Item Age Verification, Replacement Value, and ACV/RCV Calculation by a field expert.</p>" +
     "<p id=\"" + bodyId + "\"></p>" +
+    "<p class=\"ia-upsell-pricing\">$25 per item &middot; $75 for up to 10 items</p>" +
     "<a href=\"" + ITEM_ASSIST_REPORT_URL + "\" id=\"" + ctaId + "\" class=\"ia-upsell-cta\" target=\"_blank\" rel=\"noopener\">Request Expert Review</a>" +
+    (getItemAssistPaymentLink() ? " <a href=\"" + getItemAssistPaymentLink() + "\" class=\"ia-upsell-pay\" target=\"_blank\" rel=\"noopener\">Pay $25 now</a>" : "") +
     "<p class=\"ia-upsell-trust\">Reviewed by a person. 24&ndash;48 hour turnaround. Not a manufacturer certification.</p>";
   // Mounted into the primary-row mount point (alongside the primary result
   // card) when the caller's summary layer has built that mount point;
@@ -660,6 +669,19 @@ function ensureUpsellCard(opts) {
         context: "item-assist-upsell",
         category: c.category,
         resultStatus: c.resultStatus
+      });
+    });
+  }
+  var payLink = card.querySelector(".ia-upsell-pay");
+  if (payLink) {
+    payLink.addEventListener("click", function () {
+      var c = card._itemAssistContext || {};
+      trackAnalyticsEvent("item_assist_checkout_started", {
+        context: "item-assist-upsell",
+        category: c.category,
+        resultStatus: c.resultStatus,
+        value: 25,
+        currency: "USD"
       });
     });
   }
