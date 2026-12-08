@@ -124,3 +124,5 @@ body[data-page-kind="brand-page"]:not(.serial-location-page) .bp-content-wrap{
     --bp-section-y:16px;
   }
 }
+.seo-copy-wrap p+p{margin-top:.85em}
+.seo-card p+p,.static-section p+p{margin-top:.85em}
