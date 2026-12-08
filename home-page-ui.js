@@ -61,6 +61,78 @@
     return true;
   }
 
+  function textOf(id) {
+    var el = document.getElementById(id);
+    return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function hasDecodedYear(text) {
+    return /\b(?:19|20)\d{2}\b/.test(text || '');
+  }
+
+  function hideQuickResult() {
+    var box = document.getElementById('serialQuickResult');
+    if (!box) return;
+    box.hidden = true;
+    box.textContent = '';
+  }
+
+  function appendText(parent, tag, className, text) {
+    var el = document.createElement(tag);
+    el.className = className;
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  // Compact year summary under the Decode button, so the answer is visible without scrolling.
+  // The full results card below is unchanged.
+  function renderQuickResult() {
+    var box = document.getElementById('serialQuickResult');
+    var results = document.getElementById('serialResults');
+    if (!box) return;
+    var year = textOf('resultYear');
+    if (!results || results.classList.contains('hidden') || !hasDecodedYear(year)) {
+      hideQuickResult();
+      return;
+    }
+
+    var multiple = year.indexOf('/') !== -1;
+    var meta = [];
+    var month = textOf('resultMonth');
+    var age = textOf('resultEstimatedAge');
+    if (month && month.length <= 40) meta.push(month);
+    if (age && age !== '—' && !multiple) meta.push('Age: ' + age);
+    if (multiple) meta.push('More than one year fits; refine in the details');
+
+    box.textContent = '';
+    appendText(box, 'p', 'serial-quick-label', multiple ? 'Possible manufacture years' : 'Manufacture date');
+    appendText(box, 'p', 'serial-quick-value', year.split('/').map(function (part) { return part.trim(); }).join(' / '));
+    if (meta.length) appendText(box, 'p', 'serial-quick-meta', meta.join(' · '));
+    var link = appendText(box, 'a', 'serial-quick-link', 'Full details ↓');
+    link.href = '#serialResults';
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      results.style.scrollMarginTop = stickyHeaderOffset() + 'px';
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    box.hidden = false;
+  }
+
+  function quickResultFullyVisible() {
+    var box = document.getElementById('serialQuickResult');
+    if (!box || box.hidden) return false;
+    var rect = box.getBoundingClientRect();
+    return rect.top >= stickyHeaderOffset() && rect.bottom <= window.innerHeight;
+  }
+
+  function bindQuickResultReset() {
+    var serial = document.getElementById('serial');
+    var brand = document.getElementById('brand');
+    if (serial) serial.addEventListener('input', hideQuickResult);
+    if (brand) brand.addEventListener('change', hideQuickResult);
+  }
+
   function runSerialResultCallback(callback) {
     var target = document.getElementById('serialResults');
     var nativeScroll = target && target.scrollIntoView;
@@ -76,11 +148,16 @@
     } finally {
       if (target && typeof nativeScroll === 'function') target.scrollIntoView = nativeScroll;
     }
-    var year = document.getElementById('resultYear');
-    var hasDecodedYear = year && /\b(?:19|20)\d{2}\b/.test(year.textContent || '');
-    if (legacyScrollRequested && hasDecodedYear) {
+    renderQuickResult();
+    if (legacyScrollRequested && hasDecodedYear(textOf('resultYear'))) {
       serialAttempt += 1;
-      scrollToResults('serialResults', 'serial-' + serialAttempt);
+      var quick = document.getElementById('serialQuickResult');
+      if (quick && !quick.hidden) {
+        // Bring the compact year summary into view (if it isn't already); the full card stays below it.
+        if (!quickResultFullyVisible()) quick.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        scrollToResults('serialResults', 'serial-' + serialAttempt);
+      }
     }
   }
 
@@ -100,6 +177,7 @@
   };
 
   bindExplainers();
+  bindQuickResultReset();
   if (document.readyState === 'complete') {
     installLegacyDecoderScrollAdapter();
   } else {
