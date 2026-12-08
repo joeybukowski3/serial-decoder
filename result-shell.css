@@ -1232,10 +1232,14 @@
 
   .rs-search-summary {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
+    min-width: 0;
   }
 
+  /* In a column, the desktop flex-basis (200px) would become each item's height. */
   .rs-search-summary-item {
+    flex: 0 0 auto;
     border-left: none;
     border-top: 1px solid var(--rs-border);
     padding: 8px 0 0;
@@ -1244,6 +1248,11 @@
   .rs-search-summary-item:first-child {
     border-top: none;
     padding-top: 0;
+  }
+
+  .rs-search-summary-value {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .rs-search-summary-badge {

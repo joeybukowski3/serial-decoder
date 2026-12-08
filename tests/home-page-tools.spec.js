@@ -127,17 +127,35 @@ test.describe('home page immediate tool access', () => {
     expect(layout.waterBreak).toBe(true);
   });
 
-  test('successful serial decode requests a smooth start-aligned results scroll', async ({ page }) => {
+  for (const [width, height] of [[375, 500], [1366, 700]]) {
+    test(`${width}x${height}: successful serial decode shows the year under the Decode button, fully on screen`, async ({ page }) => {
+      await openHome(page, width, height);
+      await page.selectOption('#brand', 'whirlpool');
+      await page.fill('#serial', 'TRD3481274');
+      await page.click('#decodeBtn');
+      await expect(page.locator('#serialResults')).toBeVisible({ timeout: 15000 });
+      const quick = page.locator('#serialQuickResult');
+      await expect(quick).toBeVisible();
+      await expect(quick.locator('.serial-quick-value')).toHaveText('1994 / 2024');
+      await expect(quick.locator('.serial-quick-link')).toHaveAttribute('href', '#serialResults');
+      // The page brings the summary into view instead of jumping past it to the full results card.
+      await expect(quick).toBeInViewport({ ratio: 1 });
+      await page.fill('#serial', 'TRD348127');
+      await expect(quick).toBeHidden();
+    });
+  }
+
+  test('successful serial decode never requests a jump to the full results card', async ({ page }) => {
     await recordScrolls(page);
     await openHome(page, 375, 500);
     await page.selectOption('#brand', 'whirlpool');
     await page.fill('#serial', 'TRD3481274');
     await page.click('#decodeBtn');
-    await expect(page.locator('#serialResults')).toBeVisible({ timeout: 15000 });
-    await expect.poll(() => resultScrolls(page, 'serialResults')).toHaveLength(1);
-    const [scroll] = await resultScrolls(page, 'serialResults');
-    expect(scroll.options).toEqual({ behavior: 'smooth', block: 'start' });
-    await expect(page.locator('#serialResults')).toHaveCSS('scroll-margin-top', /\d+px/);
+    await expect(page.locator('#serialQuickResult')).toBeVisible({ timeout: 15000 });
+    expect(await resultScrolls(page, 'serialResults')).toEqual([]);
+    for (const scroll of await resultScrolls(page, 'serialQuickResult')) {
+      expect(scroll.options).toEqual({ behavior: 'smooth', block: 'nearest' });
+    }
   });
 
   test('decoder validation/no-result render does not request a results scroll', async ({ page }) => {
@@ -148,6 +166,8 @@ test.describe('home page immediate tool access', () => {
     await page.click('#decodeBtn');
     await expect(page.locator('#serialResults')).toBeVisible({ timeout: 15000 });
     expect(await resultScrolls(page, 'serialResults')).toEqual([]);
+    expect(await resultScrolls(page, 'serialQuickResult')).toEqual([]);
+    await expect(page.locator('#serialQuickResult')).toBeHidden();
   });
 
   test('successful Smart Lookup requests one smooth start-aligned results scroll', async ({ page }) => {
