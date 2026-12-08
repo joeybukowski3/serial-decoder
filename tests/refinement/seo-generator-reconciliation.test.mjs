@@ -50,9 +50,9 @@ const targetBrandPages = [
 const htmlTitleOverridePages = {
   'appliance-age-for-insurance-and-replacement.html': 'Appliance Age for Insurance Claims & Replacement | Decode My Item',
   'carrier-serial-number-lookup.html': 'Carrier Serial Number Lookup — HVAC Age & Manufacture Date | Decode My Item',
-  'ge-serial-number-lookup.html': 'GE Serial Number Lookup — Manufacture Date Decoder | Decode My Item',
-  'goodman-serial-number-lookup.html': 'Goodman Serial Number Lookup — HVAC Age & Manufacture Date | Decode My Item',
-  'samsung-serial-number-lookup.html': 'Samsung Serial Number Lookup — Manufacture Date & Age | Decode My Item',
+  'ge-serial-number-lookup.html': 'GE Appliance Serial Number Lookup: Find the Age Free | Decode My Item',
+  'goodman-serial-number-lookup.html': 'Goodman Serial Number Lookup: AC & Furnace Age Free | Decode My Item',
+  'samsung-serial-number-lookup.html': 'Samsung Serial Number Lookup: Find the Age Free | Decode My Item',
   'whirlpool-serial-number-lookup.html': 'Whirlpool Serial Number Decoder — Year Code & Week | Decode My Item'
 };
 
