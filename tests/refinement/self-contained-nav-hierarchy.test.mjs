@@ -32,26 +32,23 @@ for (const file of pages) {
   const topLevel = nav.split('<li class="nav-dropdown-item">')[0];
   const panelMatch = nav.match(/<div class="nav-dropdown-panel" role="menu">([\s\S]*?)<\/div>\s*<\/li>/);
 
-  test(`${file}: top-level nav is exactly Home, Serial Number Decoder, Smart Lookup, Resources, Contact, Security & Data`, () => {
-    const home = nav.indexOf('>Home<');
-    const decoder = nav.indexOf('>Serial Number Decoder<');
+  test(`${file}: top-level nav is Smart Lookup, Item History Guides, Resources, Contact, then the decoder button`, () => {
     const smartLookup = nav.indexOf('>Smart Lookup<');
+    const guides = nav.indexOf('href="/item-history-guides">Item History Guides<');
     const resourcesToggle = nav.indexOf('class="nav-dropdown-toggle"');
     const resourcesEnd = nav.indexOf('</li>', nav.indexOf('class="nav-dropdown-panel"'));
     const contact = nav.indexOf('>Contact<');
-    const security = nav.indexOf('>Security &amp; Data<');
-
+    const decoder = nav.indexOf('href="/decoder-tool" class="nav-cta"');
     for (const [name, idx] of [
-      ['Home', home], ['Serial Number Decoder', decoder], ['Smart Lookup', smartLookup],
-      ['Resources toggle', resourcesToggle], ['Contact', contact], ['Security & Data', security],
+      ['Smart Lookup', smartLookup], ['Item History Guides', guides], ['Resources toggle', resourcesToggle],
+      ['Contact', contact], ['Serial Number Decoder button', decoder],
     ]) {
       assert.notEqual(idx, -1, `${file}: nav missing ${name}`);
     }
-
-    assert.ok(home < decoder && decoder < smartLookup && smartLookup < resourcesToggle, `${file}: nav order (Home/Decoder/Smart Lookup/Resources) is wrong`);
-    // Contact and Security must come after the Resources dropdown closes, not be swallowed inside it.
+    assert.ok(smartLookup < guides && guides < resourcesToggle, `${file}: nav order (Smart Lookup/Guides/Resources) is wrong`);
+    // Contact and the decoder button must come after the Resources dropdown closes, not be swallowed inside it.
     assert.ok(contact > resourcesEnd, `${file}: Contact must appear after the Resources dropdown`);
-    assert.ok(security > contact, `${file}: Security & Data must appear after Contact`);
+    assert.ok(decoder > contact, `${file}: the decoder button must appear after Contact`);
   });
 
   test(`${file}: AI Assistant and Large Loss Decoder are not top-level nav peers`, () => {

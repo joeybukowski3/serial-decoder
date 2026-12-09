@@ -161,8 +161,9 @@ for (const file of generatedPages) {
     assert.ok(navMatch, `${file} should have a <nav> element`);
     const flatTopLevel = navMatch[1].split('<li class="nav-dropdown-item">')[0];
 
-    assert.match(flatTopLevel, /href="\/decoder-tool">Serial Number Decoder</);
+    assert.match(navMatch[1], /href="\/decoder-tool" class="nav-cta">[\s\S]*?Serial Number Decoder</);
     assert.match(flatTopLevel, /href="\/smart-lookup">Smart Lookup</);
+    assert.match(flatTopLevel, /href="\/item-history-guides">Item History Guides</);
     assert.doesNotMatch(flatTopLevel, /Large Loss Decoder/, `${file} must not show Large Loss Decoder as a top-level nav item`);
     assert.doesNotMatch(flatTopLevel, /AI Assistant/, `${file} must not show AI Assistant as a top-level nav item`);
     assert.doesNotMatch(flatTopLevel, /RCV \/ ACV Calculator/, `${file} must not show the RCV/ACV Calculator as a top-level nav item`);

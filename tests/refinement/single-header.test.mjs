@@ -47,7 +47,7 @@ for (const file of pages) {
     const nav = read(file).match(/<nav>[\s\S]*?<\/nav>/);
     assert.ok(nav, `${file} should contain the standard <nav>`);
     const links = nav[0].replace(/<a href="\/" class="logo"[\s\S]*?<\/a>/, '');
-    for (const href of ['/', '/decoder-tool', '/smart-lookup', '/assistant', '/methodology', '/contact', '/security']) {
+    for (const href of ['/decoder-tool', '/smart-lookup', '/item-history-guides', '/assistant', '/methodology', '/contact', '/security']) {
       assert.equal(countOccurrences(links, `href="${href}"`), 1, `${file} nav should link to ${href} exactly once`);
     }
   });

@@ -20,6 +20,19 @@
   syncExpandedState();
 
   if (!document.querySelector('script[src$="shared.js"]')) {
+    // Pages without shared.js had no handler for the mobile menu button.
+    const setMenu = (open) => {
+      menu.classList.toggle('open', open);
+      toggle.classList.toggle('active', open);
+      document.body.classList.toggle('nav-menu-open', open);
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.classList.contains('open')) setMenu(false);
+    });
+
     const closeResources = () => {
       document.querySelectorAll('.nav-dropdown-toggle').forEach((button) => button.setAttribute('aria-expanded', 'false'));
       document.querySelectorAll('.nav-dropdown-panel').forEach((panel) => panel.classList.remove('open'));
