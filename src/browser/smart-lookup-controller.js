@@ -209,8 +209,20 @@
     return notes ? normalizeNotes(notes.value) : '';
   }
 
+  function wantsV2() {
+    try {
+      var param = new URLSearchParams(window.location.search).get('v2');
+      if (param === '1') window.sessionStorage.setItem('dmi_smart_v2', '1');
+      if (param === '0') window.sessionStorage.removeItem('dmi_smart_v2');
+      return window.sessionStorage.getItem('dmi_smart_v2') === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
   function requestBody(query, notes, retry) {
     var body = { query: query };
+    if (wantsV2()) body.v2 = true;
     if (notes) body.notes = notes;
     // A Retry asks the server to research again instead of replaying a
     // short-lived cached answer; it is still one logical lookup server-side.
@@ -460,6 +472,65 @@
 
   function loadingCard(message) {
     return '<div class="info-block smart-lookup-status smart-lookup-status--loading"><h4>Working on it</h4><p>' + escapeHtml(message) + '</p></div>';
+  }
+
+  var V2_STATE_LABELS = {
+    confirmed_product: 'Product identified',
+    likely_product: 'Likely product',
+    multiple_candidates: 'Several possible products',
+    product_family: 'Product family identified',
+    general_answer: 'Answer',
+    insufficient_evidence: 'Not enough information yet',
+  };
+  var V2_FIELD_LABELS = {
+    release_period: 'Release period', manufacture_date: 'Manufacture date', specs: 'Specifications',
+    price: 'Original price', discontinued: 'Discontinued status', other: 'Detail',
+  };
+
+  function safeHttpsUrl(url) {
+    return typeof url === 'string' && /^https:\/\//i.test(url) ? url : '';
+  }
+
+  function renderV2(data) {
+    var heading = data.kind === 'card' && data.card ? data.card.heading
+      : data.kind === 'limit' ? 'Daily research limit reached'
+        : data.kind === 'decoded' ? 'Serial number decoded'
+          : (V2_STATE_LABELS[data.result_state] || 'Smart Lookup result');
+    var id = data.identification || {};
+    var idRows = [['Brand', id.brand], ['Product', id.product_name], ['Type', id.product_type], ['Model', id.model], ['Serial', id.serial]]
+      .filter(function (row) { return row[1]; })
+      .map(function (row) {
+        return '<div class="result-row"><span class="result-label">' + escapeHtml(row[0]) + '</span><span class="result-value">' + escapeHtml(row[1]) + '</span></div>';
+      }).join('');
+    var facts = (Array.isArray(data.facts) ? data.facts : []).map(function (fact) {
+      var link = safeHttpsUrl(fact.source_url);
+      var badge = fact.status === 'verified' ? (link ? '<a href="' + escapeHtml(link) + '" target="_blank" rel="noopener nofollow">Verified · source</a>' : 'Verified')
+        : fact.status === 'unknown' ? 'Unknown' : 'Estimated';
+      return '<div class="result-row"><span class="result-label">' + escapeHtml(V2_FIELD_LABELS[fact.field] || 'Detail') +
+        '</span><span class="result-value">' + escapeHtml(fact.value) + ' <small class="smart-v2-status">(' + badge + ')</small></span></div>';
+    }).join('');
+    var sources = (Array.isArray(data.sources) ? data.sources : []).slice(0, 5).map(function (source) {
+      var link = safeHttpsUrl(source.url);
+      return link ? '<li><a href="' + escapeHtml(link) + '" target="_blank" rel="noopener nofollow">' + escapeHtml(source.title || link) + '</a></li>' : '';
+    }).join('');
+    var contact = data.limit && data.limit.contactUrl
+      ? '<a class="smart-lookup-decoder-cta" href="' + escapeHtml(data.limit.contactUrl) + '">Contact us for more searches</a> '
+      : '';
+    var decoder = data.kind === 'limit' || data.kind === 'decoded'
+      ? '<a class="smart-lookup-edit-link" href="/index.html#decoder-tool">Open Serial Number Decoder</a> '
+      : '';
+    var retry = data.kind === 'research' && data.error ? '<button type="button" class="decode-btn" data-smart-lookup-retry="age">Retry</button> ' : '';
+    return '<div class="info-block smart-lookup-status smart-lookup-v2" data-smart-v2-kind="' + escapeHtml(data.kind || '') + '">' +
+      '<h4>' + escapeHtml(heading) + '</h4>' +
+      (data.answer ? '<p class="smart-v2-answer">' + escapeHtml(data.answer) + '</p>' : '') +
+      (idRows ? '<div class="smart-result-specs" aria-label="Product identification">' + idRows + '</div>' : '') +
+      (facts ? '<div class="smart-result-specs" aria-label="What we found">' + facts + '</div>' : '') +
+      (data.uncertainty ? '<p class="smart-lookup-precision-note">' + escapeHtml(data.uncertainty) + '</p>' : '') +
+      (data.next_step ? '<p class="smart-lookup-try-next"><strong>Next step:</strong> ' + escapeHtml(data.next_step) + '</p>' : '') +
+      (sources ? '<details class="determination-details smart-lookup-sources"><summary>Web sources checked</summary><ul>' + sources + '</ul></details>' : '') +
+      (data.cached ? '<p class="smart-lookup-source-note">Previously researched result.</p>' : '') +
+      '<div class="smart-lookup-status-actions">' + contact + decoder + retry + editSearchButton() + '</div>' +
+      '</div>';
   }
 
   function noResultCard(copy, retryTarget) {
@@ -1348,6 +1419,7 @@
       if (window.HomePageUI) window.HomePageUI.scrollToResults('ageResults', 'smart-' + state.sequence);
     }
     if (state.age.status === 'error') setAgePanel(noResultCard(state.age.copy, 'age'));
+    if (state.age.status === 'v2') setAgePanel(renderV2(state.age.data));
     if (state.age.status === 'success' || state.age.status === 'needs-detail' || state.age.status === 'error') mountUpsell(query, state.age);
     // Excluded from the 'error' branch on purpose: a CTA to estimate depreciation would
     // be misleading when Smart Lookup could not identify the item at all.
@@ -1450,6 +1522,11 @@
     fetchJson('/api/age-lookup', requestBody(query, notes, Boolean(options && options.retry)), state.controller.signal).then(function (data) {
       if (sequence !== state.sequence || state.fingerprint !== nextFingerprint) return;
       clearAgeStageTimers();
+      if (data && data.v2 === true) {
+        state.age = { status: 'v2', data: data, error: null, copy: null };
+        render(query);
+        return;
+      }
       var bucket = classifyAgeOutcome(data);
       var outcome = classifySmartOutcome(data, bucket);
       if (outcome.resultStatus === 'needs-detail') {

@@ -173,6 +173,7 @@
           <option>Brand / Serial Format Request</option>
           <option>Incorrect Decode Result</option>
           <option>Smart Lookup Feedback</option>
+          <option>Smart Lookup Usage Increase</option>
           <option>General Question</option>
           <option>Other</option>
         </select>
@@ -308,6 +309,16 @@
 </footer>
 
 <script>
+// Smart Lookup's daily-limit message links here with ?topic=usage-increase.
+(function () {
+  try {
+    if (new URLSearchParams(window.location.search).get('topic') !== 'usage-increase') return;
+    document.getElementById('cfSubject').value = 'Smart Lookup Usage Increase';
+    var message = document.getElementById('cfMessage');
+    if (!message.value) message.value = 'I reached the daily Smart Lookup limit and would like more searches. How I use Decode My Item (and roughly how many lookups a day I need): ';
+  } catch (_) { /* optional prefill */ }
+})();
+
 async function submitContact(e) {
   e.preventDefault();
   var btn = document.getElementById('cfBtn');
