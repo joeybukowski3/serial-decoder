@@ -100,3 +100,14 @@
 .mag-light .mag-related a{background:#fff;color:#1e293b;box-shadow:0 8px 24px rgba(15,23,42,.05)}
 .mag-light .mag-related a strong{color:#0b7d69}.mag-light .mag-related a span{color:#64748b}
 .mag-light .mag-related a:hover{border-color:#0b9e85}
+.mag-era-kicker{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7c8ba1;margin:2px 0 2px}
+.mag-tip{margin-top:14px}.mag-tip p{font-size:.9rem}
+.mag-light .mag-era-kicker{color:#64748b}
+.mag-palette{display:grid;gap:10px;margin:14px 0 18px;background:var(--mag-card);border:1px solid var(--mag-line);border-radius:18px;padding:18px}
+.mag-palette-row{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center}
+.mag-palette-row b{font-size:.85rem;color:inherit}
+.mag-palette-row>div{display:flex;flex-wrap:wrap;gap:8px}
+.mag-swatch{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;border:1px solid var(--mag-line);border-radius:999px;padding:4px 12px 4px 4px}
+.mag-swatch i{width:22px;height:22px;border-radius:50%;display:inline-block}
+.mag-light .mag-palette-row b{color:#0b1326}.mag-light .mag-swatch{color:#334155;background:#fff}
+@media (max-width:520px){.mag-palette-row{grid-template-columns:1fr}}
