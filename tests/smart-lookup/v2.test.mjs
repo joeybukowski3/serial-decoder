@@ -141,6 +141,7 @@ test('handler: gate card and serial decode answer without any paid call', async 
   const card = res();
   await handleSmartLookupV2(req('0100000123456700'), card, { env: ENV, redis: fakeRedis(), fetchImpl, logger: quiet });
   assert.equal(card.payload.kind, 'card');
+  assert.equal(card.payload.card.kind, 'number-only', 'repeated zeros in a long number still get the number card');
   const decoded = res();
   await handleSmartLookupV2(req('Carrier serial 2509E12345'), decoded, { env: ENV, redis: fakeRedis(), fetchImpl, logger: quiet });
   assert.equal(decoded.payload.kind, 'decoded');
@@ -172,12 +173,14 @@ test('handler: weak answer escalates to OpenAI only for model-like input and wit
   const redis = fakeRedis();
   const { fetchImpl, calls } = makeFetch({ answer: weakAnswer, openai });
   const hard = res();
-  await handleSmartLookupV2(req('P2419H'), hard, { env, redis, fetchImpl, logger: quiet });
+  await handleSmartLookupV2(req('Dell P2419H'), hard, { env, redis, fetchImpl, logger: quiet });
   assert.equal(hard.payload.escalated, true);
   assert.equal(hard.payload.provider, 'openai-web');
   assert.equal(calls.openai, 1);
-  await handleSmartLookupV2(req('P2419HX'), res(), { env, redis, fetchImpl, logger: quiet });
+  await handleSmartLookupV2(req('Dell P2419HX'), res(), { env, redis, fetchImpl, logger: quiet });
   assert.equal(calls.openai, 1, 'daily escalation cap reached');
+  await handleSmartLookupV2(req('Q71D021234567'), res(), { env: { ...env, SMART_LOOKUP_V2_ESCALATION_DAILY: '5' }, redis, fetchImpl, logger: quiet });
+  assert.equal(calls.openai, 1, 'no brand, no escalation');
   await handleSmartLookupV2(req('old kenmore fridge'), res(), { env, redis, fetchImpl, logger: quiet });
   assert.equal(calls.openai, 1, 'no model-like token, no escalation');
 });
