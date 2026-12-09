@@ -111,3 +111,20 @@
 .mag-swatch i{width:22px;height:22px;border-radius:50%;display:inline-block}
 .mag-light .mag-palette-row b{color:#0b1326}.mag-light .mag-swatch{color:#334155;background:#fff}
 @media (max-width:520px){.mag-palette-row{grid-template-columns:1fr}}
+/* Guides hub */
+.mag-hub-mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mag-hub-mosaic img{width:100%;height:auto;background:#0f1d30;border-radius:18px;border:1px solid var(--mag-line)}
+.mag-checklist--one{grid-template-columns:1fr}
+.mag-guides{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:16px}
+.mag-guides--three{grid-template-columns:repeat(3,1fr)}
+.mag-guide{display:flex;flex-direction:column;background:var(--mag-card);border:1px solid var(--mag-line);border-radius:22px;overflow:hidden;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s}
+.mag-guide:hover{transform:translateY(-3px);border-color:#44e5c2;opacity:1}
+.mag-guide img{width:100%;height:210px;object-fit:contain;background:#0f1d30;padding:6px 0}
+.mag-guide>div{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mag-guide h3{font-size:1.15rem;margin:0}
+.mag-guide p{font-size:.92rem;margin:0;flex:1}
+.mag-guide-link{font-weight:700;font-size:.9rem;color:#44e5c2}
+.mag-light .mag-guide{box-shadow:0 10px 28px rgba(15,23,42,.06)}
+.mag-light .mag-guide:hover{box-shadow:0 16px 36px rgba(15,23,42,.12);border-color:#0b9e85}
+.mag-light .mag-guide-link{color:#0b7d69}
+@media (max-width:860px){.mag-guides,.mag-guides--three{grid-template-columns:1fr}.mag-hub-mosaic{max-width:460px}}
