@@ -1,7 +1,7 @@
 import { test, expect } from './helpers/playwright.mjs';
 
 const baseUrl = 'http://localhost:3001';
-const widths = [320, 375, 430, 768, 1024, 1140, 1141, 1290, 1291, 1440];
+const widths = [320, 375, 430, 768, 1024, 1080, 1081, 1140, 1290, 1440];
 const representativePages = [
   '/samsung-tv-serial-number-decoder.html',
   '/sony.html',
@@ -37,7 +37,7 @@ for (const width of widths) {
     await page.goto(`${baseUrl}/samsung-tv-serial-number-decoder.html`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('body > nav')).toHaveCount(1);
     await expect(page.locator('#hamburgerBtn')).toHaveCount(1);
-    if (width <= 1290) {
+    if (width <= 1080) {
       await expect(page.locator('#hamburgerBtn')).toBeVisible();
       await expect(page.locator('body > nav > ul')).toBeHidden();
     } else {

@@ -1,6 +1,6 @@
 import { test, expect } from './helpers/playwright.mjs';
 
-const widths = [320, 375, 430, 768, 1024, 1280, 1440];
+const widths = [320, 375, 430, 768, 1024, 1080, 1081, 1280, 1440];
 
 for (const width of widths) {
   test(`shared navigation has no overflow at ${width}px`, async ({ page }) => {
@@ -10,7 +10,7 @@ for (const width of widths) {
     await expect(page.locator('#hamburgerBtn')).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-    if (width <= 1290) {
+    if (width <= 1080) {
       await expect(page.locator('#hamburgerBtn')).toBeVisible();
       await expect(page.locator('body > nav > ul')).toBeHidden();
     } else {

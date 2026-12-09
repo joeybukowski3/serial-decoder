@@ -17,15 +17,17 @@ test('at least one page uses the shared Resources-dropdown nav system', () => {
 });
 
 for (const file of sharedNavPages) {
-  test(`${file}: top-level nav is exactly Home, Serial Number Decoder, Smart Lookup, Resources, Contact, Security & Data`, () => {
+  test(`${file}: top-level nav is Smart Lookup, Item History Guides, Resources, Contact and the Serial Number Decoder button`, () => {
     const html = fs.readFileSync(path.join(root, file), 'utf8');
     const navMatch = html.match(/<nav[^>]*>([\s\S]*?)<\/nav>/);
     assert.ok(navMatch, `${file} should have a <nav> element`);
     const flatTopLevel = navMatch[1].split('<li class="nav-dropdown-item">')[0];
-
-    assert.match(flatTopLevel, /href="\/">Home</, `${file} missing Home`);
-    assert.match(flatTopLevel, /href="\/decoder-tool">Serial Number Decoder</, `${file} missing Serial Number Decoder`);
+    const afterResources = navMatch[1].split('<div class="nav-dropdown-panel"')[1].split('</li>').slice(1).join('</li>');
+    assert.match(navMatch[1], /<a href="\/" class="logo"/, `${file} logo must link Home`);
     assert.match(flatTopLevel, /href="\/smart-lookup">Smart Lookup</, `${file} missing Smart Lookup`);
+    assert.match(flatTopLevel, /href="\/item-history-guides">Item History Guides</, `${file} missing Item History Guides`);
+    assert.match(afterResources, /href="\/contact">Contact</, `${file} missing Contact`);
+    assert.match(afterResources, /href="\/decoder-tool" class="nav-cta">[\s\S]*?Serial Number Decoder</, `${file} missing Serial Number Decoder button`);
     assert.doesNotMatch(flatTopLevel, /Large Loss Decoder/, `${file}: Large Loss Decoder must not be a top-level nav item`);
     assert.doesNotMatch(flatTopLevel, /AI Assistant/, `${file}: AI Assistant must not be a top-level nav item`);
     assert.doesNotMatch(flatTopLevel, /RCV \/ ACV Calculator/, `${file}: RCV/ACV Calculator must not be a top-level nav item`);

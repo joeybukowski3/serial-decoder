@@ -13,9 +13,9 @@ const decoderBundleManifest = fs.existsSync(decoderBundleManifestPath)
   : {};
 
 const navLinks = `
-  <li><a href="/">Home</a></li>
-  <li><a href="/decoder-tool">Serial Number Decoder</a></li>
+  <li class="nav-home-item"><a href="/">Home</a></li>
   <li><a href="/smart-lookup">Smart Lookup</a></li>
+  <li><a href="/item-history-guides">Item History Guides</a></li>
   <li class="nav-dropdown-item">
     <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">
       Resources <span class="nav-chevron" aria-hidden="true">&#9662;</span>
@@ -23,41 +23,41 @@ const navLinks = `
     <div class="nav-dropdown-panel" role="menu">
       <div class="nav-dropdown-col">
         <p class="nav-dropdown-label">Tools</p>
-        <a href="/large-loss-decoder" role="menuitem">Large Loss Decoder</a>
-        <a href="/assistant" role="menuitem">AI Assistant</a>
-        <a href="/rcv-acv-calculator" role="menuitem">RCV / ACV Calculator</a>
-        <a href="/sales-tax-decalculator" role="menuitem">Sales Tax De-Calculator</a>
+        <a data-icon="inventory_2" data-desc="Date many items for a claim at once" href="/large-loss-decoder" role="menuitem">Large Loss Decoder</a>
+        <a data-icon="smart_toy" data-desc="Ask questions about an item" href="/assistant" role="menuitem">AI Assistant</a>
+        <a data-icon="calculate" data-desc="Estimate depreciation and actual cash value" href="/rcv-acv-calculator" role="menuitem">RCV / ACV Calculator</a>
+        <a data-icon="receipt_long" data-desc="Remove sales tax from a total" href="/sales-tax-decalculator" role="menuitem">Sales Tax De-Calculator</a>
       </div>
       <div class="nav-dropdown-col">
         <p class="nav-dropdown-label">Age Research</p>
-        <a href="/how-old-is-my-appliance" role="menuitem">How Old Is My Appliance?</a>
-        <a href="/how-old-is-my-hvac" role="menuitem">How Old Is My HVAC?</a>
-        <a href="/how-old-is-my-plumbing" role="menuitem">How Old Is My Water Heater?</a>
-        <a href="/how-old-is-my-electronics" role="menuitem">How Old Is My Electronics?</a>
+        <a data-icon="kitchen" data-desc="Refrigerators, washers, ranges and more" href="/how-old-is-my-appliance" role="menuitem">How Old Is My Appliance?</a>
+        <a data-icon="mode_fan" data-desc="Furnaces, AC units and heat pumps" href="/how-old-is-my-hvac" role="menuitem">How Old Is My HVAC?</a>
+        <a data-icon="water_heater" data-desc="Tank and tankless water heaters" href="/how-old-is-my-plumbing" role="menuitem">How Old Is My Water Heater?</a>
+        <a data-icon="tv" data-desc="TVs, computers and devices" href="/how-old-is-my-electronics" role="menuitem">How Old Is My Electronics?</a>
       </div>
       <div class="nav-dropdown-col">
         <p class="nav-dropdown-label">Item History Guides</p>
-        <a href="/item-history-guides" role="menuitem" class="nav-dropdown-featured">All History Guides &#8594;</a>
-        <a href="/electrical-service-panel-history" role="menuitem">Electrical Panels</a>
-        <a href="/electrical-wiring-history" role="menuitem">Electrical Wiring</a>
-        <a href="/hvac-system-history" role="menuitem">HVAC Systems</a>
-        <a href="/water-heater-history" role="menuitem">Water Heaters</a>
-        <a href="/major-appliances-history" role="menuitem">Major Appliances</a>
-        <a href="/tv-history" role="menuitem">TVs</a>
-        <a href="/computer-history" role="menuitem">Computers</a>
+        <a data-icon="electrical_services" href="/electrical-service-panel-history" role="menuitem">Electrical Panels</a>
+        <a data-icon="cable" href="/electrical-wiring-history" role="menuitem">Electrical Wiring</a>
+        <a data-icon="heat_pump" href="/hvac-system-history" role="menuitem">HVAC Systems</a>
+        <a data-icon="water_drop" href="/water-heater-history" role="menuitem">Water Heaters</a>
+        <a data-icon="countertops" href="/major-appliances-history" role="menuitem">Major Appliances</a>
+        <a data-icon="live_tv" href="/tv-history" role="menuitem">TVs</a>
+        <a data-icon="computer" href="/computer-history" role="menuitem">Computers</a>
       </div>
       <div class="nav-dropdown-col">
         <p class="nav-dropdown-label">Reference</p>
-        <a href="/serial-number-location-guide" role="menuitem">Serial Number Locations</a>
-        <a href="/appliance-age-for-insurance-and-replacement" role="menuitem">Appliance Age for Insurance</a>
-        <a href="/how-to-read-serial-number" role="menuitem">How to Read a Serial Number</a>
-        <a href="/methodology" role="menuitem">Methodology</a>
-        <a href="/about" role="menuitem">About</a>
+        <a data-icon="pin_drop" data-desc="Where to find the label" href="/serial-number-location-guide" role="menuitem">Serial Number Locations</a>
+        <a data-icon="shield" data-desc="Using item age in claims" href="/appliance-age-for-insurance-and-replacement" role="menuitem">Appliance Age for Insurance</a>
+        <a data-icon="menu_book" data-desc="Model vs. serial, date codes" href="/how-to-read-serial-number" role="menuitem">How to Read a Serial Number</a>
+        <a data-icon="science" href="/methodology" role="menuitem">Methodology</a>
+        <a data-icon="info" href="/about" role="menuitem">About</a>
+        <a data-icon="lock" href="/security" role="menuitem">Security &amp; Data</a>
       </div>
     </div>
   </li>
   <li><a href="/contact">Contact</a></li>
-  <li><a href="/security" class="nav-cta">Security &amp; Data</a></li>
+  <li class="nav-cta-item"><a href="/decoder-tool" class="nav-cta"><span class="material-symbols-outlined" aria-hidden="true">qr_code_scanner</span>Serial Number Decoder</a></li>
 `;
 
 const applianceBrandLinks = [

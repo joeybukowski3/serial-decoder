@@ -1,5 +1,133 @@
-/* The complete shared desktop link set needs more than 1290px. */
-@media (min-width: 769px) and (max-width: 1290px) {
+/* Site header: full-width bar, primary links, Resources mega-menu, decoder CTA.
+   Desktop bar from 1081px; below that the links move into a full-screen drawer. */
+nav {
+  padding: 0 clamp(16px, 3vw, 44px);
+  min-height: 72px;
+  gap: 24px;
+  background: rgba(11, 19, 38, .96);
+  border-bottom: 1px solid rgba(68, 229, 194, .14);
+  box-shadow: 0 6px 24px rgba(2, 6, 23, .25);
+}
+nav .logo { gap: 12px; flex-shrink: 0; }
+nav .logo .material-symbols-outlined { font-size: 30px !important; }
+nav .logo-text { font-size: 20px; }
+nav .logo-sub { font-size: 10px; letter-spacing: 1.8px; }
+
+@media (min-width: 1081px) {
+  nav > ul { gap: 4px; margin-left: auto; }
+  nav > ul > li > a,
+  .nav-dropdown-toggle {
+    position: relative;
+    font-size: 14px;
+    font-weight: 500;
+    color: #c7d2e8;
+    padding: 24px 14px;
+    border-radius: 0;
+    background: none;
+  }
+  nav > ul > li > a::after,
+  .nav-dropdown-toggle::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    height: 2px;
+    border-radius: 2px;
+    background: #44e5c2;
+    transform: scaleX(0);
+    transition: transform .2s;
+  }
+  nav > ul > li > a:hover,
+  .nav-dropdown-toggle:hover,
+  .nav-dropdown-toggle[aria-expanded=true] { color: #fff; background: none; }
+  nav > ul > li > a:hover::after,
+  nav > ul > li > a.active::after,
+  .nav-dropdown-toggle[aria-expanded=true]::after { transform: scaleX(1); }
+  nav > ul > li > a.active { background: none; color: #fff; font-weight: 600; }
+
+  .nav-dropdown-item { position: static; }
+  .nav-dropdown-panel {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: clamp(16px, 3vw, 44px);
+    right: clamp(16px, 3vw, 44px);
+    min-width: 0;
+    max-width: none;
+    display: none;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    padding: 28px 32px;
+    background: #0d1e35;
+    border: 1px solid rgba(68, 229, 194, .2);
+    border-top: 0;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 24px 48px rgba(2, 6, 23, .45);
+  }
+  .nav-dropdown-panel.open { display: grid; }
+}
+
+.nav-dropdown-panel a {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  column-gap: 10px;
+  align-items: center;
+  padding: 8px 8px;
+  margin: 0 -8px;
+  border-radius: 10px;
+  color: #dae2fd;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: normal;
+}
+.nav-dropdown-panel a:hover { background: rgba(68, 229, 194, .08); color: #fff; }
+.nav-dropdown-panel a::before {
+  content: attr(data-icon);
+  grid-row: span 2;
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-size: 20px;
+  line-height: 34px;
+  width: 34px;
+  height: 34px;
+  text-align: center;
+  border-radius: 9px;
+  color: #44e5c2;
+  background: rgba(68, 229, 194, .1);
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+}
+.nav-dropdown-panel a[data-desc]::after {
+  content: attr(data-desc);
+  grid-column: 2;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #8ea3bf;
+}
+.nav-dropdown-label { font-size: 11px; margin-bottom: 10px; }
+
+.nav-cta-item { margin-left: 10px; }
+nav > ul > li > a.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px !important;
+  border-radius: 999px;
+  border: 0 !important;
+  background: linear-gradient(135deg, #44e5c2, #22c4e8) !important;
+  color: #04261f !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 20px rgba(68, 229, 194, .28);
+}
+nav > ul > li > a.nav-cta::after { display: none; }
+nav > ul > li > a.nav-cta:hover { filter: brightness(1.06); opacity: 1; }
+nav > ul > li > a.nav-cta .material-symbols-outlined { font-size: 20px; }
+
+/* Drawer: tablets and phones. */
+@media (max-width: 1080px) {
+  nav { min-height: 64px; }
+  nav .logo-text { font-size: 18px; }
   .hamburger {
     display: flex;
     position: relative;
@@ -21,13 +149,13 @@
     inset: 0;
     width: 100vw;
     height: 100vh;
-    padding: 84px 24px 28px;
-    gap: 10px;
+    padding: 84px 20px 28px;
+    gap: 8px;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
     overflow-y: auto;
-    background: var(--navy);
+    background: #0b1326;
     box-shadow: none;
     z-index: 9999;
   }
@@ -36,22 +164,23 @@
   body.nav-menu-open { overflow: hidden; }
   nav > ul li, .nav-dropdown-item { width: 100%; }
 
-  nav > ul li a,
+  nav > ul > li > a,
   .nav-dropdown-toggle {
     display: flex;
     width: 100%;
-    min-height: 48px;
-    padding: 14px 16px;
+    min-height: 52px;
+    padding: 14px 18px;
     align-items: center;
-    border-radius: 12px;
-    font-size: 16px;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
     color: #e2e8f0;
     background: rgba(255, 255, 255, .04);
   }
 
   .nav-dropdown-toggle { justify-content: space-between; }
   .nav-dropdown-toggle:hover,
-  .nav-dropdown-toggle[aria-expanded=true] { color: var(--teal); background: rgba(68, 229, 194, .08); }
+  .nav-dropdown-toggle[aria-expanded=true] { color: #44e5c2; background: rgba(68, 229, 194, .08); }
 
   .nav-dropdown-panel {
     position: static;
@@ -59,19 +188,43 @@
     width: 100%;
     min-width: 0;
     margin-top: 6px;
-    padding: 14px 16px;
+    padding: 16px;
     gap: 0;
     transform: none;
     flex-direction: column;
     background: rgba(68, 229, 194, .04);
     border: 1px solid rgba(68, 229, 194, .12);
-    border-radius: 12px;
+    border-radius: 14px;
     box-shadow: none;
     animation: none;
   }
 
   .nav-dropdown-panel.open { display: flex; }
-  .nav-dropdown-col { margin-bottom: 14px; }
+  .nav-dropdown-col { margin-bottom: 16px; }
   .nav-dropdown-col:last-child { margin-bottom: 0; }
-  .nav-dropdown-panel a { padding: 6px 0; font-size: 15px; color: #c0cfe8; }
+  .nav-dropdown-panel a { margin: 0; }
+  .nav-dropdown-panel a[data-desc]::after { display: none; }
+  .nav-dropdown-panel a::before { grid-row: auto; }
+
+  .nav-cta-item { margin: 10px 0 0; order: 10; }
+  nav > ul > li > a.nav-cta { justify-content: center; min-height: 54px; font-size: 17px; }
+}
+
+/* Material Symbols cold load: keep ligature names from spilling out before the font arrives. */
+nav .material-symbols-outlined { display: inline-block; width: 1em; overflow: hidden; white-space: nowrap; flex-shrink: 0; }
+.nav-dropdown-panel a::before { overflow: hidden; white-space: nowrap; }
+
+/* Home is the logo on desktop; the drawer covers the logo, so it lists Home. */
+@media (min-width: 1081px) { .nav-home-item { display: none; } }
+
+/* Narrow desktop: tighten spacing so the bar fits from 1081px. */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  nav { gap: 12px; }
+  nav > ul > li > a,
+  .nav-dropdown-toggle { padding-left: 9px; padding-right: 9px; font-size: 13.5px; }
+  nav > ul > li > a::after,
+  .nav-dropdown-toggle::after { left: 9px; right: 9px; }
+  .nav-cta-item { margin-left: 4px; }
+  nav > ul > li > a.nav-cta { padding: 10px 14px !important; }
+  nav .logo-sub { display: none; }
 }

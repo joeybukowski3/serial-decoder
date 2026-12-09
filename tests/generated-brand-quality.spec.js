@@ -1,7 +1,7 @@
 import { test, expect } from './helpers/playwright.mjs';
 
 const baseUrl = 'http://localhost:3001';
-const widths = [320, 375, 430, 768, 1024, 1140, 1141, 1440];
+const widths = [320, 375, 430, 768, 1024, 1080, 1081, 1140, 1440];
 const representativePages = [
   { route: '/refrigerator-serial-number.html', category: 'appliances' },
   { route: '/dryer-serial-number.html', category: 'appliances' },
@@ -47,7 +47,7 @@ for (const width of widths) {
     }
 
     await page.goto(`${baseUrl}/whirlpool-serial-number-lookup.html`, { waitUntil: 'domcontentloaded' });
-    if (width <= 1290) {
+    if (width <= 1080) {
       await expect(page.locator('#hamburgerBtn')).toBeVisible();
       await expect(page.locator('body > nav > ul')).toBeHidden();
     } else {
