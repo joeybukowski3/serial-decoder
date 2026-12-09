@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-labelledby="t"><title id="t">Cutaway illustration of a tank water heater</title>
+<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".55" stop-color="#ffc278"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#1b2a44"/><stop offset=".5" stop-color="#2b3d5e"/><stop offset="1" stop-color="#1b2a44"/></linearGradient>
+<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#44e5c2" stop-opacity=".35"/><stop offset="1" stop-color="#44e5c2" stop-opacity="0"/></radialGradient></defs>
+<circle cx="260" cy="210" r="200" fill="url(#g)"/>
+<g stroke="#44e5c2" stroke-width="2" fill="none" opacity=".35"><path d="M40 360h440"/><path d="M70 380h380" stroke-dasharray="4 8"/></g>
+<rect x="180" y="40" width="160" height="300" rx="34" fill="url(#s)" stroke="#44e5c2" stroke-width="3"/>
+<path d="M260 40v300" stroke="#0b1326" stroke-width="2" opacity=".4"/>
+<clipPath id="c"><rect x="260" y="56" width="66" height="268" rx="22"/></clipPath>
+<rect x="260" y="56" width="66" height="268" rx="22" fill="url(#w)" opacity=".9"/>
+<g clip-path="url(#c)" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"><path d="M268 90q12-10 24 0t24 0"/><path d="M268 130q12-10 24 0t24 0"/><path d="M268 170q12-10 24 0t24 0"/></g>
+<path d="M296 70v230" stroke="#dae2fd" stroke-width="4" stroke-linecap="round"/>
+<path d="M288 300h16" stroke="#dae2fd" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(230 312)"><path d="M0 18c-10-8-6-20 0-28 3 8 10 10 10 18 0 6-4 10-10 10z" fill="#ffc278"/><path d="M0 18c-5-4-3-10 0-14 2 4 5 6 5 9 0 3-2 5-5 5z" fill="#ff8a5c"/></g>
+<rect x="206" y="210" width="40" height="54" rx="6" fill="#0b1326" stroke="#44e5c2" stroke-width="2"/>
+<g stroke="#44e5c2" stroke-width="2"><path d="M214 224h24M214 236h24M214 248h14"/></g>
+<path d="M220 40V14h-26M300 40V14h26" stroke="#bacac3" stroke-width="6" stroke-linecap="round" fill="none"/>
+<circle cx="194" cy="14" r="6" fill="#38bdf8"/><circle cx="326" cy="14" r="6" fill="#ff8a5c"/>
+<g font-family="Sora,sans-serif" font-size="13" fill="#dae2fd"><path d="M246 236h-90" stroke="#44e5c2" stroke-dasharray="3 4"/><text x="44" y="240">Data plate</text>
+<path d="M326 120h80" stroke="#44e5c2" stroke-dasharray="3 4"/><text x="410" y="124">Hot water</text>
+<path d="M300 300h106" stroke="#44e5c2" stroke-dasharray="3 4"/><text x="410" y="304">Dip tube</text>
+<path d="M226 330h-70" stroke="#44e5c2" stroke-dasharray="3 4"/><text x="70" y="334">Burner</text></g>
+</svg>
