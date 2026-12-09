@@ -178,6 +178,7 @@
     }
   </style>
   <link rel="stylesheet" href="/guide-pages.css">
+  <link rel="stylesheet" href="/guide-magazine.css">
 </head>
 <body>
   <nav>
@@ -238,104 +239,71 @@
 </ul>
 </nav>
 
-  <main role="main">
-    <div class="guides-hero">
-      <h1>Item History Guides</h1>
-      <p>Learn the history, evolution, and characteristics of property systems and common household items through timeline-based educational guides.</p>
-    </div>
+  <main role="main" class="mag-light">
+    <div class="mag">
+      <header class="mag-hero">
+        <div>
+          <div class="mag-kicker">Decode My Item Library</div>
+          <h1>Item History <em>Guides</em></h1>
+          <p class="mag-dek">Learn the history, evolution, and characteristics of property systems and common household items through timeline-based educational guides.</p>
+          <div class="mag-meta"><span>7 guides</span><span>3 categories</span><span>Pre-1900s to today</span></div>
+        </div>
+        <div class="mag-hub-mosaic" aria-hidden="true">
+          <img src="/assets/guides/hvac/hero.svg" width="260" height="210" alt="">
+          <img src="/assets/guides/tv/hero.svg" width="260" height="210" alt="">
+          <img src="/assets/guides/water-heater/hero.svg" width="260" height="210" alt="">
+          <img src="/assets/guides/appliances/hero.svg" width="260" height="210" alt="">
+        </div>
+      </header>
 
-    <div class="guides-container">
-      <div class="guides-intro">
-        <h2>What Are Item History Guides?</h2>
-        <p>
-          Item History Guides are educational resources that explain how common home systems and property components have evolved over time. 
-          These timeline-based guides help property owners, insurance professionals, home inspectors, and researchers understand:
-        </p>
-        <ul style="margin: 12px 0; padding-left: 20px;">
+      <section class="mag-section mag-split" id="about">
+        <div>
+          <h2>What Are Item History Guides?</h2>
+          <p>Item History Guides are educational resources that explain how common home systems and property components have evolved over time. These timeline-based guides help property owners, insurance professionals, home inspectors, and researchers understand:</p>
+          <p class="mag-note">These guides are <strong>educational only</strong> and do not provide repair instructions. For any modifications, repairs, or professional evaluations, consult qualified professionals such as licensed electricians, plumbers, or contractors.</p>
+        </div>
+        <ul class="mag-checklist mag-checklist--one">
           <li>When different systems or equipment styles became common</li>
           <li>Why designs and materials changed over the decades</li>
           <li>Visual characteristics that identify era-specific equipment</li>
           <li>How to document systems for insurance, inspections, or property research</li>
           <li>What common brands were used and how they evolved</li>
         </ul>
-        <p>
-          These guides are <strong>educational only</strong> and do not provide repair instructions. For any modifications, repairs, or 
-          professional evaluations, consult qualified professionals such as licensed electricians, plumbers, or contractors.
-        </p>
-      </div>
+      </section>
 
-      <!-- ── Property Systems ── -->
-      <div class="guides-section-title">🔌 Electrical Systems</div>
-      <div class="guides-grid">
-        <a href="/electrical-service-panel-history" class="guide-card">
-          <div class="guide-card-icon">⚡</div>
-          <h3>Electrical Service Panel History</h3>
-          <p>Explore the evolution of electrical panels from early fuse boxes to modern breaker systems, common brands, and era-specific characteristics.</p>
-          <div style="margin-top: auto;"><span class="guide-card-status status-available">Available</span></div>
-          <div class="guide-card-link">Read Guide →</div>
-        </a>
-        <a href="/electrical-wiring-history" class="guide-card">
-          <div class="guide-card-icon">🔌</div>
-          <h3>Electrical Wiring History</h3>
-          <p>Learn about wiring evolution from knob-and-tube to modern NM-B cable, including cloth wiring, aluminum wiring concerns, and grounding standards.</p>
-          <div style="margin-top: auto;"><span class="guide-card-status status-available">Available</span></div>
-          <div class="guide-card-link">Read Guide →</div>
-        </a>
-      </div>
+      <section class="mag-section" id="electrical">
+        <h2>Electrical Systems</h2>
+        <div class="mag-guides">
+          <a href="/electrical-service-panel-history" class="mag-guide"><img src="/assets/guides/electrical-panel/hero.svg" width="520" height="420" alt="" loading="lazy"><div><h3>Electrical Service Panel History</h3><p>Explore the evolution of electrical panels from early fuse boxes to modern breaker systems, common brands, and era-specific characteristics.</p><span class="mag-guide-link">Read Guide →</span></div></a>
+          <a href="/electrical-wiring-history" class="mag-guide"><img src="/assets/guides/electrical-wiring/hero.svg" width="520" height="420" alt="" loading="lazy"><div><h3>Electrical Wiring History</h3><p>Learn about wiring evolution from knob-and-tube to modern NM-B cable, including cloth wiring, aluminum wiring concerns, and grounding standards.</p><span class="mag-guide-link">Read Guide →</span></div></a>
+        </div>
+      </section>
 
-      <div class="guides-section-title">🏠 Mechanical Systems</div>
-      <div class="guides-grid">
-        <a href="/hvac-system-history" class="guide-card">
-          <div class="guide-card-icon">❄️</div>
-          <h3>HVAC System History</h3>
-          <p>From gravity furnaces and early air conditioning to modern heat pumps, mini-splits, and smart climate control systems.</p>
-          <div style="margin-top: auto;"><span class="guide-card-status status-available">Available</span></div>
-          <div class="guide-card-link">Read Guide →</div>
-        </a>
-        <a href="/water-heater-history" class="guide-card">
-          <div class="guide-card-icon">🚿</div>
-          <h3>Water Heater History</h3>
-          <p>How water heaters evolved from early storage tanks to gas, electric, tankless, power vent, and heat pump systems.</p>
-          <div style="margin-top: auto;"><span class="guide-card-status status-available">Available</span></div>
-          <div class="guide-card-link">Read Guide →</div>
-        </a>
-      </div>
+      <section class="mag-section" id="mechanical">
+        <h2>Mechanical Systems</h2>
+        <div class="mag-guides">
+          <a href="/hvac-system-history" class="mag-guide"><img src="/assets/guides/hvac/hero.svg" width="520" height="420" alt="" loading="lazy"><div><h3>HVAC System History</h3><p>From gravity furnaces and early air conditioning to modern heat pumps, mini-splits, and smart climate control systems.</p><span class="mag-guide-link">Read Guide →</span></div></a>
+          <a href="/water-heater-history" class="mag-guide"><img src="/assets/guides/water-heater/hero.svg" width="520" height="420" alt="" loading="lazy"><div><h3>Water Heater History</h3><p>How water heaters evolved from early storage tanks to gas, electric, tankless, power vent, and heat pump systems.</p><span class="mag-guide-link">Read Guide →</span></div></a>
+        </div>
+      </section>
 
-      <!-- ── Household Items & Technology ── -->
-      <div class="guides-section-title">📺 Household Items &amp; Technology</div>
-      <div class="guides-grid">
-        <a href="/major-appliances-history" class="guide-card">
-          <div class="guide-card-icon">🍳</div>
-          <h3>Major Appliances History</h3>
-          <p>Refrigerators, washers, dryers, ranges, and dishwashers — including finish color timelines to help date appliances by era.</p>
-          <div style="margin-top: auto;"><span class="guide-card-status status-available">Available</span></div>
-          <div class="guide-card-link">Read Guide →</div>
-        </a>
-        <a href="/tv-history" class="guide-card">
-          <div class="guide-card-icon">📺</div>
-          <h3>TV History</h3>
-          <p>From early black-and-white console sets and CRT televisions to plasma, LCD, LED, OLED, 4K, and modern smart TVs.</p>
-          <div style="margin-top: auto;"><span class="guide-card-status status-available">Available</span></div>
-          <div class="guide-card-link">Read Guide →</div>
-        </a>
-        <a href="/computer-history" class="guide-card">
-          <div class="guide-card-icon">💻</div>
-          <h3>Computer History</h3>
-          <p>Desktop PCs, laptops, monitors, and modern portable devices — how computing evolved from mainframes to ultrabooks.</p>
-          <div style="margin-top: auto;"><span class="guide-card-status status-available">Available</span></div>
-          <div class="guide-card-link">Read Guide →</div>
-        </a>
-      </div>
+      <section class="mag-section" id="household">
+        <h2>Household Items &amp; Technology</h2>
+        <div class="mag-guides mag-guides--three">
+          <a href="/major-appliances-history" class="mag-guide"><img src="/assets/guides/appliances/hero.svg" width="520" height="420" alt="" loading="lazy"><div><h3>Major Appliances History</h3><p>Refrigerators, washers, dryers, ranges, and dishwashers — including finish color timelines to help date appliances by era.</p><span class="mag-guide-link">Read Guide →</span></div></a>
+          <a href="/tv-history" class="mag-guide"><img src="/assets/guides/tv/hero.svg" width="520" height="420" alt="" loading="lazy"><div><h3>TV History</h3><p>From early black-and-white console sets and CRT televisions to plasma, LCD, LED, OLED, 4K, and modern smart TVs.</p><span class="mag-guide-link">Read Guide →</span></div></a>
+          <a href="/computer-history" class="mag-guide"><img src="/assets/guides/computers/hero.svg" width="520" height="420" alt="" loading="lazy"><div><h3>Computer History</h3><p>Desktop PCs, laptops, monitors, and modern portable devices — how computing evolved from mainframes to ultrabooks.</p><span class="mag-guide-link">Read Guide →</span></div></a>
+        </div>
+      </section>
 
-      <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 8px; padding: 20px; margin-top: 40px;">
-        <h3 style="margin-top: 0; color: #0c4a6e;">Related Tools</h3>
-        <p>
-          Looking to identify when a specific appliance or electronic device was made? Try our 
-          <a href="/decoder-tool" style="color: #44e5c2; text-decoration: none; font-weight: 600;">Serial Number Decoder</a> 
-          or <a href="/smart-lookup" style="color: #44e5c2; text-decoration: none; font-weight: 600;">Smart Lookup</a> tools 
-          to quickly determine manufacture dates for appliances, HVAC systems, and electronics.
-        </p>
-      </div>
+      <section class="mag-section" id="related">
+        <h2>Related Tools</h2>
+        <p class="mag-sub">Looking to identify when a specific appliance or electronic device was made? Try our Serial Number Decoder or Smart Lookup tools to quickly determine manufacture dates for appliances, HVAC systems, and electronics.</p>
+        <div class="mag-related">
+          <a href="/decoder-tool"><strong>Serial Number Decoder</strong><span>Decode a serial number to find the manufacture date</span></a>
+          <a href="/smart-lookup"><strong>Smart Lookup</strong><span>Research a product by model number or description</span></a>
+        </div>
+      </section>
     </div>
   </main>
 

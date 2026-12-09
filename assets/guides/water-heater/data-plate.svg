@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-labelledby="t"><title id="t">Diagram of a water heater data plate showing model number, serial number and capacity</title>
+<rect x="10" y="10" width="620" height="240" rx="18" fill="#0f1d30" stroke="#44e5c2" stroke-width="2"/>
+<g font-family="JetBrains Mono,monospace" font-size="15" fill="#dae2fd">
+<text x="36" y="52" font-family="Sora,sans-serif" font-size="18" font-weight="700" fill="#fff">RESIDENTIAL WATER HEATER</text>
+<rect x="30" y="72" width="300" height="34" rx="6" fill="rgba(68,229,194,.14)" stroke="#44e5c2"/><text x="42" y="95">MODEL  WH50E-6Y-240</text>
+<rect x="30" y="116" width="300" height="34" rx="6" fill="rgba(255,194,120,.14)" stroke="#ffc278"/><text x="42" y="139">SERIAL Q1234A56789</text>
+<text x="42" y="180">CAPACITY  50 US GAL</text><text x="42" y="206">VOLTS 240  WATTS 4500</text><text x="42" y="232" fill="#94a3b8">MFD  (often coded in the serial)</text></g>
+<g font-family="Sora,sans-serif" font-size="14" fill="#dae2fd">
+<path d="M330 89h40" stroke="#44e5c2" stroke-width="2"/><text x="378" y="85" font-weight="700" fill="#44e5c2">Model number</text><text x="378" y="104" fill="#bacac3">Identifies the product line</text>
+<path d="M330 133h40" stroke="#ffc278" stroke-width="2"/><text x="378" y="138" font-weight="700" fill="#ffc278">Serial number</text><text x="378" y="157" fill="#bacac3">Usually encodes the build date</text></g>
+</svg>
