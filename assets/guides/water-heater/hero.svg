@@ -16,7 +16,7 @@
 <g stroke="#44e5c2" stroke-width="2"><path d="M214 224h24M214 236h24M214 248h14"/></g>
 <path d="M220 40V14h-26M300 40V14h26" stroke="#bacac3" stroke-width="6" stroke-linecap="round" fill="none"/>
 <circle cx="194" cy="14" r="6" fill="#38bdf8"/><circle cx="326" cy="14" r="6" fill="#ff8a5c"/>
-<g font-family="Sora,sans-serif" font-size="13" fill="#dae2fd"><path d="M246 236h-90" stroke="#44e5c2" stroke-dasharray="3 4"/><text x="44" y="240">Data plate</text>
+<g font-family="Sora,sans-serif" font-size="13" font-weight="600" fill="#7c8ba1"><path d="M246 236h-90" stroke="#44e5c2" stroke-dasharray="3 4"/><text x="44" y="240">Data plate</text>
 <path d="M326 120h80" stroke="#44e5c2" stroke-dasharray="3 4"/><text x="410" y="124">Hot water</text>
 <path d="M300 300h106" stroke="#44e5c2" stroke-dasharray="3 4"/><text x="410" y="304">Dip tube</text>
 <path d="M226 330h-70" stroke="#44e5c2" stroke-dasharray="3 4"/><text x="70" y="334">Burner</text></g>
