@@ -69,8 +69,8 @@ uncertainty, next_step.
 - Year is optional. An identification without a date is a success.
 
 ### 6. Escalation to OpenAI (rare)
-Only when: result is insufficient_evidence or multiple_candidates **and** the input has a model-like token **and** the
-escalation caps allow it. gpt-5.4-mini + web_search, ~$0.03. Benchmark: 6/6 correct on hard cases.
+Only when: result is insufficient_evidence or multiple_candidates **and** a brand is known (typed or identified)
+**and** the input has a model-like token **and** the escalation caps allow it. gpt-5.4-mini + web_search, ~$0.03. Benchmark: 6/6 correct on hard cases.
 Estimated use: under 5% of paid lookups.
 
 ## Expected cost
@@ -79,6 +79,9 @@ Estimated use: under 5% of paid lookups.
 - At current traffic (~100 Smart Lookups/week): about $0.20/week. Worst-case abuse is capped by the $2/day ceiling.
 
 ## Presentation
+Analytics: V2 results send the existing `smart_lookup_complete` event with `route_mode=v2` and
+`outcome_reason` like `v2-research-confirmed_product`, `v2-card-number-only` or `v2-limit-visitor-daily`.
+
 Render from result_state: direct answer first, then identification (if any), facts with "Verified · source" /
 "Estimated" labels, uncertainty, one next step, sources. Hide empty fields. Never label an input echo as identified.
 

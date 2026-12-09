@@ -746,6 +746,45 @@
     return classifySmartOutcome(data, bucket).resultStatus;
   }
 
+  // V2 results use the same smart_lookup_complete event; route_mode 'v2' tells them apart.
+  var V2_ANALYTICS_STATUS = {
+    confirmed_product: 'resolved', likely_product: 'resolved', product_family: 'resolved', general_answer: 'resolved',
+    multiple_candidates: 'partial', insufficient_evidence: 'needs-detail',
+  };
+
+  function completeV2AnalyticsAttempt(attempt, data) {
+    var analytics = window.DecodeMyItemAnalytics;
+    if (!analytics || typeof analytics.completeSmartAttempt !== 'function') return false;
+    var id = data.identification || {};
+    var facts = Array.isArray(data.facts) ? data.facts : [];
+    var dated = facts.some(function (fact) { return fact.field === 'manufacture_date' || fact.field === 'release_period'; });
+    var status = data.kind === 'card' ? 'no-result'
+      : data.kind === 'limit' || data.error ? 'error'
+        : (V2_ANALYTICS_STATUS[data.result_state] || 'needs-detail');
+    var reason = data.kind === 'limit' ? 'v2-limit-' + ((data.limit && data.limit.reason) || 'unknown')
+      : data.kind === 'card' ? 'v2-card-' + ((data.card && data.card.kind) || 'unknown')
+        : 'v2-' + (data.kind || 'research') + '-' + (data.result_state || 'unknown');
+    return analytics.completeSmartAttempt(attempt, {
+      result_status: status,
+      outcome_reason: reason,
+      year_signal: dated ? 'year' : 'none',
+      route_mode: 'v2',
+      identity_level: id.model ? 'exact-model' : (id.product_type || id.product_name ? 'product-family' : (id.brand ? 'brand-category' : 'weak-description')),
+      brand: id.brand || 'unknown',
+      category: id.product_type || 'unknown',
+      evidence_type: data.cached ? 'cache' : (data.provider || 'none'),
+      local_evidence_hit: false,
+      grounded_result: Array.isArray(data.sources) && data.sources.length > 0,
+      deterministic_fallback_used: data.kind === 'decoded',
+      provider_attempted: data.kind === 'research' && !data.cached,
+      age_result_available: dated,
+      replacement_result_available: false,
+      clarification_recommended: data.result_state === 'insufficient_evidence',
+      conflict_detected: false,
+      timeout_with_useful_fallback: false,
+    });
+  }
+
   function completeAnalyticsAttempt(attempt, data, bucket) {
     var analytics = window.DecodeMyItemAnalytics;
     if (!analytics || typeof analytics.completeSmartAttempt !== 'function') return false;
@@ -1525,6 +1564,7 @@
       if (data && data.v2 === true) {
         state.age = { status: 'v2', data: data, error: null, copy: null };
         render(query);
+        completeV2AnalyticsAttempt(analyticsAttempt, data);
         return;
       }
       var bucket = classifyAgeOutcome(data);
