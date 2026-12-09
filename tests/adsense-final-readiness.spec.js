@@ -1,7 +1,7 @@
 import { test, expect } from './helpers/playwright.mjs';
 
 const baseUrl = 'http://localhost:3001';
-const widths = [320, 375, 430, 768, 1024, 1140, 1141, 1440];
+const widths = [320, 375, 430, 768, 1024, 1080, 1081, 1140, 1440];
 const representativePages = [
   '/index.html',
   '/privacy-policy.html',
@@ -43,7 +43,7 @@ for (const width of widths) {
     await page.goto(`${baseUrl}/index.html`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.editorial-trust')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Read the Methodology' })).toHaveAttribute('href', '/methodology');
-    if (width <= 1290) {
+    if (width <= 1080) {
       const toggle = page.locator('#hamburgerBtn');
       await expect(toggle).toBeVisible();
       await expect(toggle).toHaveAttribute('aria-expanded', 'false');

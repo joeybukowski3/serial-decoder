@@ -216,3 +216,15 @@ nav .material-symbols-outlined { display: inline-block; width: 1em; overflow: hi
 
 /* Home is the logo on desktop; the drawer covers the logo, so it lists Home. */
 @media (min-width: 1081px) { .nav-home-item { display: none; } }
+
+/* Narrow desktop: tighten spacing so the bar fits from 1081px. */
+@media (min-width: 1081px) and (max-width: 1240px) {
+  nav { gap: 12px; }
+  nav > ul > li > a,
+  .nav-dropdown-toggle { padding-left: 9px; padding-right: 9px; font-size: 13.5px; }
+  nav > ul > li > a::after,
+  .nav-dropdown-toggle::after { left: 9px; right: 9px; }
+  .nav-cta-item { margin-left: 4px; }
+  nav > ul > li > a.nav-cta { padding: 10px 14px !important; }
+  nav .logo-sub { display: none; }
+}
