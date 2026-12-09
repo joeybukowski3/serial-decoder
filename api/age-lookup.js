@@ -5,6 +5,8 @@ import { chooseSmartLookupRoute, ROUTE_MODES } from '../lib/smart-lookup/route-m
 import { buildGeneralGuidance } from '../lib/smart-lookup/guidance.js';
 import { callGuidanceProvider, getGuidanceModel, isGuidanceEnrichmentEnabled } from '../lib/smart-lookup/guidance-provider.js';
 import { classifySmartOutcome } from '../lib/smart-lookup/outcome.js';
+import { shouldUseV2 } from '../lib/smart-lookup/v2/config.js';
+import { handleSmartLookupV2 } from '../lib/smart-lookup/v2/handler.js';
 import { buildOutcomeCounterEntries } from '../lib/smart-lookup/outcome-counters.js';
 import { sharedEvidenceToSmartLookupInput } from '../lib/model-evidence/adapters.js';
 import { lookupModelEvidence } from '../lib/model-evidence/service.js';
@@ -1922,6 +1924,18 @@ export function createAgeLookupHandler(dependencies = {}) {
       return handleDiagnosticAuditAck(req, res, {
         env: ackEnv,
         getRedis: () => dependencies.auditRedis || dependencies.redis || redisFactory(ackEnv),
+      });
+    }
+    // Smart Lookup V2 (SMART_LOOKUP_V2=preview|on). Self-contained, with its own limits and
+    // spend ceiling; the pipeline below stays the control and the rollback.
+    if (shouldUseV2(req, dependencies.env || process.env)) {
+      return handleSmartLookupV2(req, res, {
+        env: dependencies.env || process.env,
+        redis: dependencies.redis,
+        redisFactory: dependencies.redisFactory,
+        fetchImpl: dependencies.fetchImpl,
+        now,
+        logger,
       });
     }
     let audit = null;
