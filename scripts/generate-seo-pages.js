@@ -3334,6 +3334,7 @@ const pages = [
       ['What should I do with an older unsupported Trane format?', 'Keep the full model and serial, check official warranty or manual records, or use Smart Lookup without forcing it into the modern numeric rule.']
     ],
     relatedLinks: [
+      ['trane-history', 'Trane Brand History'],
       ['how-old-is-my-hvac', 'How Old Is My HVAC?'],
       ['how-to-find-hvac-age', 'How to Find HVAC Age'],
       ['hvac-age-by-serial-number', 'HVAC Age by Serial Number'],
@@ -4121,6 +4122,7 @@ const sitemapEntries = [
   ['/ge-appliances-history', 'monthly', '0.7'],
   ['/carrier-history', 'monthly', '0.7'],
   ['/rheem-history', 'monthly', '0.7'],
+  ['/trane-history', 'monthly', '0.7'],
   ['/large-loss-decoder', 'weekly', '0.9'],
   ['/vizio', 'monthly', '0.6'],
   ['/disclaimer', 'yearly', '0.3']

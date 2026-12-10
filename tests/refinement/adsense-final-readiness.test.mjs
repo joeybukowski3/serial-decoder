@@ -41,7 +41,8 @@ const approvedSitemapAdditions = [
   '/maytag-history',
   '/ge-appliances-history',
   '/carrier-history',
-  '/rheem-history'
+  '/rheem-history',
+  '/trane-history'
 ];
 
 function count(html, pattern) {
