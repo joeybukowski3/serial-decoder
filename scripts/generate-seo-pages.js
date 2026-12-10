@@ -2295,6 +2295,7 @@ const pages = [
       ['What happens when the week is 54 or 99?', 'The decoder rejects it. Supported production weeks must be between 01 and 53.']
     ],
     relatedLinks: [
+      ['whirlpool-history', 'Whirlpool Brand History'],
       ['how-old-is-my-appliance', 'How Old Is My Appliance?'],
       ['refrigerator-serial-number', 'Refrigerator Serial Number Lookup'],
       ['washer-serial-number', 'Washer Serial Number Lookup'],
@@ -4111,6 +4112,7 @@ const sitemapEntries = [
   ['/major-appliances-history', 'monthly', '0.7'],
   ['/tv-history', 'monthly', '0.7'],
   ['/computer-history', 'monthly', '0.7'],
+  ['/whirlpool-history', 'monthly', '0.7'],
   ['/large-loss-decoder', 'weekly', '0.9'],
   ['/vizio', 'monthly', '0.6'],
   ['/disclaimer', 'yearly', '0.3']
