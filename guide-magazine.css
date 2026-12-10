@@ -128,3 +128,13 @@
 .mag-light .mag-guide:hover{box-shadow:0 16px 36px rgba(15,23,42,.12);border-color:#0b9e85}
 .mag-light .mag-guide-link{color:#0b7d69}
 @media (max-width:860px){.mag-guides,.mag-guides--three{grid-template-columns:1fr}.mag-hub-mosaic{max-width:460px}}
+/* Brand history pages: fun-fact cards */
+.mag-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.mag-fact{background:var(--mag-card);border:1px solid var(--mag-line);border-radius:18px;padding:18px 18px 16px;position:relative;overflow:hidden}
+.mag-fact b{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#0b1326;background:#44e5c2;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.mag-fact h3{font-size:1.05rem;margin:0 0 6px}
+.mag-fact p{font-size:.9rem;margin:0}
+.mag-light .mag-fact{box-shadow:0 8px 24px rgba(15,23,42,.05)}
+.mag-light .mag-fact:nth-child(4n+2) b{background:#7dd3fc}.mag-light .mag-fact:nth-child(4n+3) b{background:#fcd34d}.mag-light .mag-fact:nth-child(4n+4) b{background:#c4b5fd}
+.mag .era-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.8rem;font-weight:600}
+.mag .feature-box{border-left:4px solid #44e5c2;padding:12px 16px;border-radius:4px;font-size:.95rem}

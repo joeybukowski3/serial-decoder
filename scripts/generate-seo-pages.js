@@ -2295,6 +2295,7 @@ const pages = [
       ['What happens when the week is 54 or 99?', 'The decoder rejects it. Supported production weeks must be between 01 and 53.']
     ],
     relatedLinks: [
+      ['whirlpool-history', 'Whirlpool Brand History'],
       ['how-old-is-my-appliance', 'How Old Is My Appliance?'],
       ['refrigerator-serial-number', 'Refrigerator Serial Number Lookup'],
       ['washer-serial-number', 'Washer Serial Number Lookup'],
@@ -2435,6 +2436,7 @@ const pages = [
       ['When was General Electric founded?', 'General Electric was formed in 1892 from the merger of the Edison General Electric Company and the Thomson-Houston Electric Company. This is background information and is separate from the technical serial-number rule documented on this page.']
     ],
     relatedLinks: [
+      ['ge-appliances-history', 'GE Appliances Brand History'],
       ['how-old-is-my-appliance', 'How Old Is My Appliance?'],
       ['refrigerator-serial-number', 'Refrigerator Serial Number Lookup'],
       ['whirlpool-serial-number-lookup', 'Whirlpool'],
@@ -2868,6 +2870,7 @@ const pages = [
       ['Where are Maytag laundry labels located?', 'Official Maytag guidance lists the washer lid/rear control area and dryer door, rear cabinet, or gas-access locations depending on product.']
     ],
     relatedLinks: [
+      ['maytag-history', 'Maytag Brand History'],
       ['how-old-is-my-appliance', 'How Old Is My Appliance?'],
       ['washer-serial-number', 'Washer Serial Number Lookup'],
       ['dryer-serial-number', 'Dryer Serial Number Lookup'],
@@ -3249,6 +3252,7 @@ const pages = [
       ['What if my Carrier serial is unsupported?', 'Confirm the full serial matches the rating plate, verify the opening two digits form a valid week number (1-53), and try Smart Lookup if the format still does not resolve.']
     ],
     relatedLinks: [
+      ['carrier-history', 'Carrier Brand History'],
       ['how-old-is-my-hvac', 'How Old Is My HVAC?'],
       ['trane-serial-number-lookup', 'Trane'],
       ['rheem-serial-number-lookup', 'Rheem'],
@@ -3330,6 +3334,7 @@ const pages = [
       ['What should I do with an older unsupported Trane format?', 'Keep the full model and serial, check official warranty or manual records, or use Smart Lookup without forcing it into the modern numeric rule.']
     ],
     relatedLinks: [
+      ['trane-history', 'Trane Brand History'],
       ['how-old-is-my-hvac', 'How Old Is My HVAC?'],
       ['how-to-find-hvac-age', 'How to Find HVAC Age'],
       ['hvac-age-by-serial-number', 'HVAC Age by Serial Number'],
@@ -3412,6 +3417,7 @@ const pages = [
       ['What if the HVAC serial is not letter plus WWYY?', 'Treat it as unsupported on this route and use official records or Smart Lookup. Do not rearrange characters to fit the example.']
     ],
     relatedLinks: [
+      ['rheem-history', 'Rheem Brand History'],
       ['how-old-is-my-hvac', 'How Old Is My HVAC?'],
       ['how-to-find-hvac-age', 'How to Find HVAC Age'],
       ['hvac-age-by-serial-number', 'HVAC Age by Serial Number'],
@@ -4111,6 +4117,12 @@ const sitemapEntries = [
   ['/major-appliances-history', 'monthly', '0.7'],
   ['/tv-history', 'monthly', '0.7'],
   ['/computer-history', 'monthly', '0.7'],
+  ['/whirlpool-history', 'monthly', '0.7'],
+  ['/maytag-history', 'monthly', '0.7'],
+  ['/ge-appliances-history', 'monthly', '0.7'],
+  ['/carrier-history', 'monthly', '0.7'],
+  ['/rheem-history', 'monthly', '0.7'],
+  ['/trane-history', 'monthly', '0.7'],
   ['/large-loss-decoder', 'weekly', '0.9'],
   ['/vizio', 'monthly', '0.6'],
   ['/disclaimer', 'yearly', '0.3']

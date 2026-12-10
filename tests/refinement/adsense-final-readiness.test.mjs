@@ -36,7 +36,13 @@ const consolidatedFiles = [
 const BASELINE_INDEXABLE_LOC_COUNT = 54;
 const approvedSitemapAdditions = [
   '/rcv-acv-calculator',
-  '/sales-tax-decalculator'
+  '/sales-tax-decalculator',
+  '/whirlpool-history',
+  '/maytag-history',
+  '/ge-appliances-history',
+  '/carrier-history',
+  '/rheem-history',
+  '/trane-history'
 ];
 
 function count(html, pattern) {
