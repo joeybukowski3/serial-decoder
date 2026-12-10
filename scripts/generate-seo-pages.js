@@ -3252,6 +3252,7 @@ const pages = [
       ['What if my Carrier serial is unsupported?', 'Confirm the full serial matches the rating plate, verify the opening two digits form a valid week number (1-53), and try Smart Lookup if the format still does not resolve.']
     ],
     relatedLinks: [
+      ['carrier-history', 'Carrier Brand History'],
       ['how-old-is-my-hvac', 'How Old Is My HVAC?'],
       ['trane-serial-number-lookup', 'Trane'],
       ['rheem-serial-number-lookup', 'Rheem'],
@@ -4117,6 +4118,7 @@ const sitemapEntries = [
   ['/whirlpool-history', 'monthly', '0.7'],
   ['/maytag-history', 'monthly', '0.7'],
   ['/ge-appliances-history', 'monthly', '0.7'],
+  ['/carrier-history', 'monthly', '0.7'],
   ['/large-loss-decoder', 'weekly', '0.9'],
   ['/vizio', 'monthly', '0.6'],
   ['/disclaimer', 'yearly', '0.3']

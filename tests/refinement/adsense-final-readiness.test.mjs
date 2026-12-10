@@ -39,7 +39,8 @@ const approvedSitemapAdditions = [
   '/sales-tax-decalculator',
   '/whirlpool-history',
   '/maytag-history',
-  '/ge-appliances-history'
+  '/ge-appliances-history',
+  '/carrier-history'
 ];
 
 function count(html, pattern) {
