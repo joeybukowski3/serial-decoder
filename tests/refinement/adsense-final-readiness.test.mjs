@@ -40,7 +40,8 @@ const approvedSitemapAdditions = [
   '/whirlpool-history',
   '/maytag-history',
   '/ge-appliances-history',
-  '/carrier-history'
+  '/carrier-history',
+  '/rheem-history'
 ];
 
 function count(html, pattern) {

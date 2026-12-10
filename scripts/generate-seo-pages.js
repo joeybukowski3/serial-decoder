@@ -3416,6 +3416,7 @@ const pages = [
       ['What if the HVAC serial is not letter plus WWYY?', 'Treat it as unsupported on this route and use official records or Smart Lookup. Do not rearrange characters to fit the example.']
     ],
     relatedLinks: [
+      ['rheem-history', 'Rheem Brand History'],
       ['how-old-is-my-hvac', 'How Old Is My HVAC?'],
       ['how-to-find-hvac-age', 'How to Find HVAC Age'],
       ['hvac-age-by-serial-number', 'HVAC Age by Serial Number'],
@@ -4119,6 +4120,7 @@ const sitemapEntries = [
   ['/maytag-history', 'monthly', '0.7'],
   ['/ge-appliances-history', 'monthly', '0.7'],
   ['/carrier-history', 'monthly', '0.7'],
+  ['/rheem-history', 'monthly', '0.7'],
   ['/large-loss-decoder', 'weekly', '0.9'],
   ['/vizio', 'monthly', '0.6'],
   ['/disclaimer', 'yearly', '0.3']
