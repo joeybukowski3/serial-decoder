@@ -27,7 +27,8 @@
     "test:refinement-hardening": "node --test tests/lib/failure-taxonomy.test.mjs tests/lib/refinement-telemetry-budgets.test.mjs tests/lib/cross-workflow-parity.test.mjs tests/api/refinement-mode-parity.test.mjs tests/canary/lookup-canary.test.mjs",
     "test:evidence-store": "node --test --test-concurrency=1 tests/model-evidence-store/*.test.mjs",
     "db:migrate:evidence-store": "node scripts/model-evidence-store-migrate.mjs",
-    "db:verify:evidence-store": "node scripts/model-evidence-store-migrate.mjs --verify"
+    "db:verify:evidence-store": "node scripts/model-evidence-store-migrate.mjs --verify",
+    "build:feed": "node scripts/build-feed.mjs"
   },
   "dependencies": {
     "@upstash/ratelimit": "^2.0.8",
