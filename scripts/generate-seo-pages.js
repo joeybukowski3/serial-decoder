@@ -2869,6 +2869,7 @@ const pages = [
       ['Where are Maytag laundry labels located?', 'Official Maytag guidance lists the washer lid/rear control area and dryer door, rear cabinet, or gas-access locations depending on product.']
     ],
     relatedLinks: [
+      ['maytag-history', 'Maytag Brand History'],
       ['how-old-is-my-appliance', 'How Old Is My Appliance?'],
       ['washer-serial-number', 'Washer Serial Number Lookup'],
       ['dryer-serial-number', 'Dryer Serial Number Lookup'],
@@ -4113,6 +4114,7 @@ const sitemapEntries = [
   ['/tv-history', 'monthly', '0.7'],
   ['/computer-history', 'monthly', '0.7'],
   ['/whirlpool-history', 'monthly', '0.7'],
+  ['/maytag-history', 'monthly', '0.7'],
   ['/large-loss-decoder', 'weekly', '0.9'],
   ['/vizio', 'monthly', '0.6'],
   ['/disclaimer', 'yearly', '0.3']

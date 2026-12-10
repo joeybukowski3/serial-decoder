@@ -37,7 +37,8 @@ const BASELINE_INDEXABLE_LOC_COUNT = 54;
 const approvedSitemapAdditions = [
   '/rcv-acv-calculator',
   '/sales-tax-decalculator',
-  '/whirlpool-history'
+  '/whirlpool-history',
+  '/maytag-history'
 ];
 
 function count(html, pattern) {
