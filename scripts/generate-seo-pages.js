@@ -2436,6 +2436,7 @@ const pages = [
       ['When was General Electric founded?', 'General Electric was formed in 1892 from the merger of the Edison General Electric Company and the Thomson-Houston Electric Company. This is background information and is separate from the technical serial-number rule documented on this page.']
     ],
     relatedLinks: [
+      ['ge-appliances-history', 'GE Appliances Brand History'],
       ['how-old-is-my-appliance', 'How Old Is My Appliance?'],
       ['refrigerator-serial-number', 'Refrigerator Serial Number Lookup'],
       ['whirlpool-serial-number-lookup', 'Whirlpool'],
@@ -4115,6 +4116,7 @@ const sitemapEntries = [
   ['/computer-history', 'monthly', '0.7'],
   ['/whirlpool-history', 'monthly', '0.7'],
   ['/maytag-history', 'monthly', '0.7'],
+  ['/ge-appliances-history', 'monthly', '0.7'],
   ['/large-loss-decoder', 'weekly', '0.9'],
   ['/vizio', 'monthly', '0.6'],
   ['/disclaimer', 'yearly', '0.3']

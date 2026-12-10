@@ -38,7 +38,8 @@ const approvedSitemapAdditions = [
   '/rcv-acv-calculator',
   '/sales-tax-decalculator',
   '/whirlpool-history',
-  '/maytag-history'
+  '/maytag-history',
+  '/ge-appliances-history'
 ];
 
 function count(html, pattern) {
