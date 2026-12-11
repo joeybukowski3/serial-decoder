@@ -3527,6 +3527,7 @@ const pages = [
       ['What if my Goodman serial format is not supported?', 'Confirm the serial was copied exactly from the rating plate, watch for commonly misread characters, and try Smart Lookup with the model number if the standard decoder cannot resolve the format.']
     ],
     relatedLinks: [
+      ['goodman-history', 'Goodman Brand History'],
       ['how-old-is-my-hvac', 'How Old Is My HVAC?'],
       ['carrier-serial-number-lookup', 'Carrier'],
       ['smart-lookup', 'Smart Lookup'],
@@ -4124,6 +4125,7 @@ const sitemapEntries = [
   ['/rheem-history', 'monthly', '0.7'],
   ['/trane-history', 'monthly', '0.7'],
   ['/lennox-history', 'monthly', '0.7'],
+  ['/goodman-history', 'monthly', '0.7'],
   ['/large-loss-decoder', 'weekly', '0.9'],
   ['/vizio', 'monthly', '0.6'],
   ['/disclaimer', 'yearly', '0.3']
