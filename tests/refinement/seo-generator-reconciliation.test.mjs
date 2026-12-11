@@ -143,7 +143,8 @@ for (const file of generatedPages) {
   });
 
   test(`${file} uses Decode My Item branding, not Item Assist`, () => {
-    const html = readPage(file);
+    // The one intended mention is the Item Assist service card (data-ia-static-card) under the decoder.
+    const html = readPage(file).replace(/<aside class="ia-card[\s\S]*?<\/aside>/g, '');
     assert.doesNotMatch(html, /Item Assist/, `${file} should not contain stale Item Assist branding`);
   });
 

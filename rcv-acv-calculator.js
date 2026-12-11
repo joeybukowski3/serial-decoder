@@ -157,6 +157,32 @@ function initRcvAcvCalculator() {
     }
   }
 
+  // Item Assist full claim report card (approved design board 2), shown under the estimate once there is one.
+  // Its links go to the Item Assist services page; only placement and service are tracked, never the figures.
+  const itemAssistCard = document.getElementById('iaRcvCard');
+  let itemAssistViewed = false;
+  function trackItemAssist(name, extra) {
+    try {
+      if (window.ItemAssistAnalytics && typeof window.ItemAssistAnalytics.track === 'function') {
+        window.ItemAssistAnalytics.track(name, Object.assign({ context: 'item-assist-static', placement: 'rcv-calculator', service: 'full_claim_report' }, extra || {}));
+      }
+    } catch (error) { /* analytics is optional */ }
+  }
+  function showItemAssistCard() {
+    if (!itemAssistCard) return;
+    itemAssistCard.hidden = false;
+    if (!itemAssistViewed) {
+      itemAssistViewed = true;
+      trackItemAssist('item_assist_upsell_viewed');
+    }
+  }
+  if (itemAssistCard) {
+    const cta = document.getElementById('iaRcvCardCta');
+    const sub = document.getElementById('iaRcvCardSub');
+    if (cta) cta.addEventListener('click', () => trackItemAssist('item_assist_upsell_clicked'));
+    if (sub) sub.addEventListener('click', () => trackItemAssist('item_assist_upsell_clicked', { cta: 'quote', service: 'professional' }));
+  }
+
   function render() {
     const result = calculateRcvAcv({
       replacementCost: els.replacementCost.value,
@@ -181,6 +207,7 @@ function initRcvAcvCalculator() {
     els.errorBox.hidden = true;
     els.resultBody.hidden = false;
     els.resultsPanel.classList.remove('is-empty');
+    showItemAssistCard();
     els.copyBtn.disabled = false;
 
     els.primaryValue.textContent = formatCurrency(result.acv);
@@ -241,6 +268,7 @@ function initRcvAcvCalculator() {
     els.emptyState.hidden = false;
     els.errorBox.hidden = true;
     els.resultBody.hidden = true;
+    if (itemAssistCard) itemAssistCard.hidden = true;
     els.resultsPanel.classList.add('is-empty');
     els.copyBtn.disabled = true;
     els.replacementCost.focus();

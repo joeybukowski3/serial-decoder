@@ -1,5 +1,5 @@
 // Live cross-site handoff validation: DecodeMyItem (local static server) ->
-// the real, deployed https://itemassist.com/request-age-verification.
+// the real, deployed https://itemassist.com/services (live once the ItemAssist services PR is merged).
 //
 // SAFETY: these tests read/observe the live destination page only. They
 // never click #avr-submit-btn or otherwise submit the remote form -- doing
@@ -11,8 +11,8 @@ test.setTimeout(60000);
 
 const BASE_URL = process.env.UPSELL_BASE_URL || 'http://localhost:4173';
 const ITEM_ASSIST_ORIGIN = 'https://itemassist.com';
-const ITEM_ASSIST_PATH = '/request-age-verification';
-const ALLOWED_PARAMS = ['brand', 'model', 'category', 'result_id', 'source', 'result_status'];
+const ITEM_ASSIST_PATH = '/services';
+const ALLOWED_PARAMS = ['service', 'brand', 'model', 'category', 'result_id', 'source', 'result_status', 'placement'];
 
 function isIgnoredConsoleError(message) {
   return /content security policy|err_name_not_resolved|err_blocked_by_client|adtrafficquality|googlesyndication|doubleclick|google-analytics|googletagmanager/i.test(String(message || ''));

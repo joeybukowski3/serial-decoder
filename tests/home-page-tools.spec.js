@@ -34,7 +34,7 @@ test.describe('home page immediate tool access', () => {
     await expect(page.locator('#resultEstimatedAge')).toHaveText('—');
     await expect(page.locator('#serialResults #itemAssistUpsellCard')).toHaveCount(1);
     await expect(page.locator('#serialResults .ia-upsell-card')).toHaveCount(1);
-    await expect(page.locator('#serialResults .ia-upsell-cta')).toHaveText('Request Expert Review');
+    await expect(page.locator('#serialResults .ia-upsell-cta')).toHaveText('Start my review · $25');
     await expect(page.locator('#serialResults .ia-upsell-card details')).toHaveCount(0);
     await expect(page.locator('#serialResults')).not.toContainText('Pricing & details');
     await page.evaluate(() => renderSerialSummaryLayer());

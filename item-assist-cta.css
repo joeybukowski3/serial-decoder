@@ -1,0 +1,80 @@
+/* Item Assist cards on content pages (approved design board 2, light theme).
+   --large: RCV / ACV calculator, under the estimate. --medium: serial lookup
+   pages, under the decoder box. --soft: brand history pages, after "How to date". */
+.ia-card {
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 24px auto;
+  background: #ffffff;
+  border: 1px solid #f3c58a;
+  border-radius: 18px;
+  padding: 24px;
+  color: #0b1326;
+  font-family: Sora, Inter, system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+.ia-card[hidden] { display: none !important; }
+.ia-card-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #9a4a06;
+}
+.ia-card p.ia-card-eyebrow { color: #9a4a06; }
+.ia-card-eyebrow svg { flex: 0 0 auto; color: #c2410c; }
+.ia-card .ia-card-title { margin: 0 0 10px; font-size: 20px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em; color: #0b1326; }
+.ia-card .ia-card-text { margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: #475569; }
+.ia-card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+.ia-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffc278, #f97316);
+  color: #1a0f02 !important;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none !important;
+  text-align: center;
+}
+.ia-card-btn:hover { filter: brightness(1.04); }
+.ia-card-note { font-size: 12px; color: #475569; }
+.ia-card-note[hidden] { display: none; }
+.ia-card-link { font-size: 15px; font-weight: 800; color: #0a6f5e !important; text-decoration: none; }
+.ia-card-link:hover { text-decoration: underline; }
+.ia-card a:focus-visible { outline: 3px solid #0a6f5e; outline-offset: 2px; }
+
+.ia-card--soft { background: #fff7ed; box-shadow: none; max-width: none; margin: 0; }
+
+.ia-card--large {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px 32px;
+  align-items: center;
+  padding: 28px 32px;
+  margin: 20px 0;
+  max-width: none;
+}
+.ia-card--large .ia-card-title { font-size: 24px; }
+.ia-card--large .ia-card-text { margin: 0; }
+.ia-card-buy { display: flex; flex-direction: column; gap: 12px; }
+.ia-card-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0; }
+.ia-card-price strong { font-size: 30px; font-weight: 800; color: #0b1326; line-height: 1; }
+.ia-card-price span { font-size: 13px; color: #475569; }
+.ia-card--large .ia-card-btn { min-height: 50px; font-size: 15px; }
+.ia-card-sub { font-size: 13px; font-weight: 700; text-align: center; color: #0a6f5e !important; text-decoration: none; }
+.ia-card-sub:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .ia-card { margin: 20px 16px; padding: 20px; }
+  .ia-card--soft { margin: 0; }
+  .ia-card--large { grid-template-columns: minmax(0, 1fr); padding: 22px 20px; margin: 20px 0; }
+  .ia-card-btn { width: 100%; }
+}

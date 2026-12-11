@@ -124,7 +124,7 @@ function loadUpsellContext() {
 test('buildItemAssistReportUrl omits empty fields but always includes source', () => {
   const { ctx } = loadUpsellContext();
   const url = vm.runInContext('buildItemAssistReportUrl({})', ctx);
-  assert.equal(url, 'https://itemassist.com/request-age-verification?source=decodemyitem');
+  assert.equal(url, 'https://itemassist.com/services?source=decodemyitem');
 });
 
 test('buildItemAssistReportUrl never emits a serial param, even if one is passed in', () => {
@@ -140,13 +140,13 @@ test('buildItemAssistReportUrl never emits a serial param, even if one is passed
 test('buildItemAssistReportUrl only ever includes the approved param set', () => {
   const { ctx } = loadUpsellContext();
   const url = vm.runInContext(
-    'buildItemAssistReportUrl({ brand: "GE", model: "ABC123", category: "appliances", resultId: "r1", resultStatus: "resolved" })',
+    'buildItemAssistReportUrl({ service: "age_verification", brand: "GE", model: "ABC123", category: "appliances", resultId: "r1", resultStatus: "resolved", placement: "result-decoder", serial: "X" })',
     ctx
   );
   const params = new URL(url).searchParams;
   assert.deepEqual(
     [...params.keys()].sort(),
-    ['brand', 'category', 'model', 'result_id', 'result_status', 'source']
+    ['brand', 'category', 'model', 'placement', 'result_id', 'result_status', 'service', 'source']
   );
   assert.equal(params.get('source'), 'decodemyitem');
 });
@@ -252,10 +252,13 @@ test('none of the upsell copy variants promise a specific manufacture year', () 
   }
 });
 
-test('the card has the review CTA and disclaimer without pricing details', () => {
+test('the card follows the approved design: label, checklist, price, 10-item link and disclaimer', () => {
   const { ctx } = loadUpsellContext();
   const card = vm.runInContext('ensureUpsellCard()', ctx);
-  assert.ok(card.innerHTML.includes('Request Expert Review'));
+  assert.ok(card.innerHTML.includes('Item Assist &middot; our expert service'));
+  assert.ok(card.innerHTML.includes('<strong>$25</strong>'));
+  assert.ok(card.innerHTML.includes('Several items? Get the 10-item rate'));
+  assert.ok(card.innerHTML.includes('Secure checkout with Stripe'));
   assert.ok(!card.innerHTML.includes('Pricing &amp; details'));
   assert.ok(!card.innerHTML.includes('<details'));
   assert.ok(card.innerHTML.includes('Not a manufacturer certification'));
@@ -317,10 +320,58 @@ test('payment link is off by default and only accepts Stripe payment links', () 
   const { ctx } = loadUpsellContext();
   assert.equal(vm.runInContext('getItemAssistPaymentLink()', ctx), '');
   const card = vm.runInContext('ensureUpsellCard()', ctx);
-  assert.ok(!card._html.includes('ia-upsell-pay'), 'pay button rendered while flag is off');
-  assert.ok(card._html.includes('$25 per item'), 'price line missing');
+  assert.ok(!card._html.includes('Pay $25'), 'pay button rendered while flag is off');
+  assert.ok(card._html.includes('<strong>$25</strong>'), 'price line missing');
   vm.runInContext('ITEM_ASSIST_PAYMENT_LINK = "https://evil.example.com/pay"', ctx);
   assert.equal(vm.runInContext('getItemAssistPaymentLink()', ctx), '');
   vm.runInContext('ITEM_ASSIST_PAYMENT_LINK = "https://buy.stripe.com/test_abc123"', ctx);
   assert.equal(vm.runInContext('getItemAssistPaymentLink()', ctx), 'https://buy.stripe.com/test_abc123');
+});
+
+test('without a Stripe link the primary button starts the review on the services page; with one it pays directly', () => {
+  const { ctx } = loadUpsellContext();
+  vm.runInContext('renderUpsellCard("resolved", { brand: "Goodman", category: "hvac", resultId: "r1", serial: "SHOULD-NOT-APPEAR" })', ctx);
+  const card = vm.runInContext('ensureUpsellCard()', ctx);
+  const cta = card.querySelector('#itemAssistUpsellCta');
+  assert.equal(cta.innerHTML, 'Start my review &middot; $25');
+  assert.ok(cta.href.startsWith('https://itemassist.com/services?service=age_verification&'));
+  assert.ok(cta.href.includes('placement=result-decoder'));
+  assert.equal(card.querySelector('#itemAssistUpsellCardTitle').textContent, 'Need this backed up for a claim?');
+  vm.runInContext('ITEM_ASSIST_PAYMENT_LINK = "https://buy.stripe.com/test_abc123"', ctx);
+  vm.runInContext('renderUpsellCard("ambiguous", { brand: "Goodman", category: "hvac", resultId: "r2" })', ctx);
+  assert.equal(cta.innerHTML, 'Pay $25 and start my review');
+  assert.equal(cta.href, 'https://buy.stripe.com/test_abc123?client_reference_id=result-decoder__r2');
+  assert.ok(!cta.href.includes('SHOULD-NOT-APPEAR'));
+  assert.equal(card.querySelector('#itemAssistUpsellCardTitle').textContent, 'Let an expert pin down the exact year');
+});
+
+test('each service has its own Stripe constant, and only buy.stripe.com links are used', () => {
+  const { ctx } = loadUpsellContext();
+  for (const service of ['age_verification', 'lkq_pricing', 'full_claim_report', 'lkq_bundle']) {
+    assert.equal(vm.runInContext(`getItemAssistPaymentLink(${JSON.stringify(service)})`, ctx), '', service);
+  }
+  vm.runInContext('ITEM_ASSIST_PAYMENT_LINK_LKQ = "https://buy.stripe.com/lkq_1"; ITEM_ASSIST_PAYMENT_LINK_FULL_REPORT = "https://pay.example.com/x"', ctx);
+  assert.equal(vm.runInContext('getItemAssistPaymentLink("lkq_pricing")', ctx), 'https://buy.stripe.com/lkq_1');
+  assert.equal(vm.runInContext('getItemAssistPaymentLink("full_claim_report")', ctx), '');
+  assert.equal(vm.runInContext('getItemAssistPaymentLink("age_verification")', ctx), '');
+});
+
+test('Smart Lookup results offer the $35 LKQ service and analytics carry placement and service, never a serial', () => {
+  const { ctx, analyticsCalls } = loadUpsellContext();
+  const opts = '{ service: "lkq_pricing", placement: "result-smart-lookup" }';
+  vm.runInContext(`renderUpsellCard("resolved", { brand: "LG", model: "OLED55C3", category: "TV", resultId: "s1", serial: "SHOULD-NOT-APPEAR" }, ${opts})`, ctx);
+  const card = vm.runInContext(`ensureUpsellCard(${opts})`, ctx);
+  assert.ok(card.innerHTML.includes('<strong>$35</strong>'));
+  assert.ok(card.innerHTML.includes('LKQ replacement match'));
+  const cta = card.querySelector('#itemAssistUpsellCta');
+  assert.equal(cta.innerHTML, 'Start my review &middot; $35');
+  assert.ok(cta.href.includes('service=lkq_pricing'));
+  cta.dispatchEvent('click');
+  const names = analyticsCalls.map((call) => call.name);
+  assert.deepEqual(names, ['item_assist_upsell_viewed', 'item_assist_upsell_clicked']);
+  for (const call of analyticsCalls) {
+    assert.equal(call.props.placement, 'result-smart-lookup');
+    assert.equal(call.props.service, 'lkq_pricing');
+    assert.ok(!JSON.stringify(call.props).includes('SHOULD-NOT-APPEAR'));
+  }
 });
