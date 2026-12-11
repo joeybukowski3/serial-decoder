@@ -345,6 +345,8 @@
       cardId: 'smartLookupItemAssistCard',
       bodyId: 'smartLookupItemAssistBody',
       ctaId: 'smartLookupItemAssistCta',
+      service: 'lkq_pricing',
+      placement: 'result-smart-lookup',
     });
   }
 

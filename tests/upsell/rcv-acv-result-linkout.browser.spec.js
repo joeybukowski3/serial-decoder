@@ -118,7 +118,8 @@ test('Smart Lookup with an individual manufacture year: sidebar card has correct
   // it in the same mount, with no duplicates of either card.
   const iaCard = page.locator('#smartLookupItemAssistCard');
   await expect(iaCard).toBeVisible();
-  await expect(iaCard.locator('h4')).toHaveText('Advanced Research by a Field Expert');
+  await expect(iaCard.locator('h4')).toHaveText('Need a like-kind replacement, priced?');
+  await expect(iaCard).toContainText('$35');
   await expect(page.locator('#smartLookupItemAssistCard')).toHaveCount(1);
 
   const card = page.locator('.rcv-acv-sidebar-card').first();
@@ -201,7 +202,7 @@ test('Smart Lookup failure/no-result state does not show the RCV/ACV sidebar car
   // always run on both success and error) — it just couldn't mount before this fix. It
   // must keep showing here, with the same copy it has always used for this variant.
   await expect(page.locator('#smartLookupItemAssistCard')).toHaveCount(1);
-  await expect(page.locator('#smartLookupItemAssistBody')).toContainText("couldn't pin this down");
+  await expect(page.locator('#smartLookupItemAssistBody')).toContainText("matches a like-kind replacement and prices it");
   await browser.close();
 });
 

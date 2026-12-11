@@ -42,10 +42,13 @@ test('resolved: GE clean serial shows the resolved-variant card', async ({}, tes
   await decode(page, 'ge', 'LA208110G');
   const card = page.locator('#itemAssistUpsellCard');
   await expect(card).toBeVisible();
-  await expect(card.locator('h4')).toHaveText('Advanced Research by a Field Expert');
+  // The headline follows the decode result (this serial can decode as resolved or ambiguous).
+  await expect(card.locator('h4')).toHaveText(/^(Need this backed up for a claim\?|Let an expert pin down the exact year)$/);
+  await expect(card).toContainText('Item Assist · our expert service');
   const cta = card.locator('#itemAssistUpsellCta');
   const href = await cta.getAttribute('href');
-  expect(href).toContain('https://itemassist.com/request-age-verification');
+  expect(href).toContain('https://itemassist.com/services?service=age_verification');
+  expect(href).toContain('placement=result-decoder');
   expect(href).toContain('result_status=');
   expect(consoleErrors, `console errors: ${consoleErrors.join('\n')}`).toEqual([]);
   await browser.close();
@@ -57,7 +60,8 @@ test('ambiguous: GE serial with a repeating year code shows the ambiguous-varian
   await decode(page, 'ge', 'GM028928Q');
   const card = page.locator('#itemAssistUpsellCard');
   const body = card.locator('#itemAssistUpsellBody');
-  await expect(body).toHaveText(/narrowed this to a few possible years/i);
+  await expect(body).toHaveText(/which of the possible years is right/i);
+  await expect(card.locator('h4')).toHaveText('Let an expert pin down the exact year');
   const href = await card.locator('#itemAssistUpsellCta').getAttribute('href');
   expect(href).toContain('result_status=ambiguous');
   await browser.close();
@@ -76,7 +80,8 @@ test('no-match: an unsupported serial shows the no-match-variant card', async ()
   const card = page.locator('#itemAssistUpsellCard');
   await expect(card).toBeVisible();
   const body = card.locator('#itemAssistUpsellBody');
-  await expect(body).toHaveText(/couldn.t pin this down/i);
+  await expect(body).toHaveText(/researches the age by hand/i);
+  await expect(card.locator('h4')).toHaveText("Couldn't decode it? We'll research it by hand");
   const href = await card.locator('#itemAssistUpsellCta').getAttribute('href');
   expect(href).toContain('result_status=no_match');
   await browser.close();
@@ -97,35 +102,36 @@ test('repeated decode: a second decode updates the same card, no duplicate, no s
   await browser.close();
 });
 
-test('CTA navigation opens the Item Assist URL in a new tab with only the approved params', async () => {
+test('CTA links to the Item Assist services page in a new tab with only the approved params', async () => {
   const browser = await chromium.launch();
-  const { context, page } = await openPage(browser, { width: 1440, height: 1000 });
+  const { page } = await openPage(browser, { width: 1440, height: 1000 });
   await decode(page, 'ge', 'LA208110G', 'GFW850SSNWW');
-  const [popup] = await Promise.all([
-    context.waitForEvent('page'),
-    page.locator('#itemAssistUpsellCta').click(),
-  ]);
-  await popup.waitForLoadState('domcontentloaded').catch(() => {});
-  const url = new URL(popup.url());
-  const allowed = ['brand', 'model', 'category', 'result_id', 'source', 'result_status'];
+  // Reads the link instead of opening it, so the check does not depend on the live Item Assist site.
+  const cta = page.locator('#itemAssistUpsellCta');
+  await expect(cta).toHaveAttribute('target', '_blank');
+  const url = new URL(await cta.getAttribute('href'));
+  const allowed = ['service', 'brand', 'model', 'category', 'result_id', 'source', 'result_status', 'placement'];
   for (const key of url.searchParams.keys()) {
     expect(allowed).toContain(key);
   }
   expect(url.searchParams.get('source')).toBe('decodemyitem');
   expect(url.hostname).toBe('itemassist.com');
-  expect(url.pathname).toBe('/request-age-verification');
+  expect(url.pathname).toBe('/services');
+  expect(url.searchParams.has('serial')).toBe(false);
   await browser.close();
 });
 
-test('details expansion: "What\'s included?" opens via click and stays keyboard operable', async () => {
+test('secondary link: "Several items?" leads to the 10-item request form, and no pay button shows without a Stripe link', async () => {
   const browser = await chromium.launch();
   const { page } = await openPage(browser, { width: 1440, height: 1000 });
   await decode(page, 'ge', 'LA208110G');
-  const details = page.locator('#itemAssistUpsellCard .determination-details');
-  const summary = details.locator('summary');
-  await expect(details).not.toHaveAttribute('open', '');
-  await summary.click();
-  await expect(details).toHaveAttribute('open', '');
+  const card = page.locator('#itemAssistUpsellCard');
+  const secondary = card.locator('.ia-upsell-secondary');
+  await expect(secondary).toHaveText(/Several items\? Get the 10-item rate/);
+  const href = await secondary.getAttribute('href');
+  expect(href).toContain('https://itemassist.com/quote?service=age_verification_10');
+  await expect(card.locator('#itemAssistUpsellCta')).toHaveText('Start my review · $25');
+  await expect(card.locator('.ia-upsell-stripe')).toBeHidden();
   await browser.close();
 });
 
@@ -166,7 +172,7 @@ async function tabUntil(page, targetId, maxPresses) {
   return finalId === targetId;
 }
 
-test('keyboard navigation: CTA is Tab-reachable with a visible focus outline, and the details summary is keyboard-operable', async () => {
+test('keyboard navigation: CTA is Tab-reachable with a visible focus outline, and the 10-item link follows it', async () => {
   const browser = await chromium.launch();
   const { page } = await openPage(browser, { width: 1440, height: 1000 });
   await decode(page, 'ge', 'LA208110G');
@@ -188,10 +194,8 @@ test('keyboard navigation: CTA is Tab-reachable with a visible focus outline, an
   expect(hasVisibleOutline || hasVisibleBoxShadow, `no visible focus indicator on CTA: ${JSON.stringify(ctaOutline)}`).toBe(true);
 
   await page.keyboard.press('Tab');
-  const summaryFocused = await page.evaluate(() => document.activeElement && document.activeElement.tagName);
-  expect(summaryFocused).toBe('SUMMARY');
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#itemAssistUpsellCard .determination-details')).toHaveAttribute('open', '');
+  const nextFocused = await page.evaluate(() => document.activeElement && document.activeElement.className);
+  expect(nextFocused).toContain('ia-upsell-secondary');
 
   await browser.close();
 });

@@ -592,76 +592,117 @@
 }
 
 /* ─── Item Assist ─── */
+/* Approved design board 1: amber-bordered card, tinted label band, checklist,
+   price, orange pay button, 10-item link and Stripe note. */
 
 .ia-upsell-card {
-  background: linear-gradient(180deg, rgba(246, 169, 74, 0.08), var(--rs-navy-mid)) !important;
-  border: 1px solid rgba(246, 169, 74, 0.4) !important;
-  border-left: 4px solid var(--rs-amber-strong) !important;
-  border-radius: var(--rs-radius) !important;
-  padding: 18px !important;
+  background: var(--rs-navy-mid) !important;
+  border: 1px solid rgba(246, 169, 74, 0.45) !important;
+  border-radius: 18px !important;
+  padding: 0 !important;
+  overflow: hidden;
   height: 100%;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
 }
 
-.ia-upsell-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 12px;
-}
+.ia-upsell-card[hidden] { display: none !important; }
 
-.ia-upsell-icon {
-  flex: 0 0 auto;
-  display: inline-flex;
+.ia-upsell-band {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(246, 169, 74, 0.16);
-  color: var(--rs-amber-strong);
-  font-size: 16px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, rgba(255, 194, 120, 0.18), rgba(249, 115, 22, 0.10));
+  border-bottom: 1px solid rgba(246, 169, 74, 0.3);
 }
 
 .ia-upsell-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--rs-amber-strong);
-  margin-bottom: 3px;
+  letter-spacing: 0.1em;
+  color: #ffc278 !important;
 }
 
-.ia-upsell-card h4 {
-  font-size: 1rem !important;
+.ia-upsell-icon { flex: 0 0 auto; color: #ffc278; }
+
+.ia-upsell-reviewed {
+  font-size: 12px;
+  color: var(--rs-text-mid) !important;
+}
+
+.ia-upsell-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+
+.ia-upsell-card .ia-upsell-title {
+  text-transform: none !important;
+  font-size: 1.25rem !important;
   font-weight: 800 !important;
-  color: var(--rs-text) !important;
+  letter-spacing: -0.01em;
+  line-height: 1.25 !important;
+  color: #ffffff !important;
   margin: 0 !important;
 }
 
-.ia-upsell-intro,
-.ia-upsell-card > p {
-  font-size: 13px !important;
+.ia-upsell-card .ia-upsell-intro {
+  font-size: 14px !important;
   color: var(--rs-text-mid) !important;
-  line-height: 1.55 !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
 }
 
+.ia-upsell-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  font-size: 13px;
+  color: var(--rs-text);
+}
+
+.ia-upsell-list li { display: flex; gap: 8px; align-items: baseline; }
+.ia-upsell-list li::before { content: "\2713"; color: var(--rs-teal); font-weight: 800; }
+
+.ia-upsell-card .ia-upsell-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0 !important;
+}
+
+.ia-upsell-price strong { font-size: 32px; font-weight: 800; color: #ffffff; line-height: 1; }
+.ia-upsell-price span { font-size: 13px; color: var(--rs-text-mid); }
+
 .ia-upsell-cta {
-  display: inline-flex !important;
+  display: flex !important;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  background: linear-gradient(135deg, var(--rs-amber-strong), #f97316) !important;
+  gap: 10px;
+  min-height: 52px;
+  background: linear-gradient(135deg, #ffc278, #f97316) !important;
   color: #1a0f02 !important;
   font-weight: 800 !important;
-  font-size: 14px !important;
-  padding: 13px 20px !important;
+  font-size: 15px !important;
+  padding: 0 20px !important;
   border-radius: 12px !important;
   text-decoration: none !important;
+  text-align: center;
   box-shadow: 0 10px 24px rgba(249, 115, 22, 0.28);
-  margin: 4px 0 12px !important;
+  margin: 0 !important;
 }
 
 .ia-upsell-cta:hover {
@@ -669,10 +710,43 @@
   opacity: 1 !important;
 }
 
-.ia-upsell-trust {
+.ia-upsell-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.ia-upsell-card .ia-upsell-secondary {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--rs-teal) !important;
+  text-decoration: none;
+}
+
+.ia-upsell-card .ia-upsell-secondary:hover { text-decoration: underline; }
+
+.ia-upsell-stripe {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #94a3b8 !important;
+}
+
+.ia-upsell-stripe[hidden] { display: none; }
+
+.ia-upsell-card .ia-upsell-trust {
   font-size: 11px !important;
-  color: var(--rs-text-dim) !important;
-  margin-top: 10px !important;
+  color: #94a3b8 !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 520px) {
+  .ia-upsell-list { grid-template-columns: minmax(0, 1fr); }
+  .ia-upsell-content { padding: 18px 16px; }
+  .ia-upsell-band { padding: 12px 16px; }
 }
 
 /* ─── Bottom action bar ─── */
@@ -803,8 +877,41 @@
   color: #1a0f02 !important;
 }
 
-#smart-lookup-results.results-body .ia-upsell-trust {
-  color: var(--rs-text-dim) !important;
+#smart-lookup-results.results-body .ia-upsell-trust,
+#smart-lookup-results.results-body .ia-upsell-stripe {
+  color: #94a3b8 !important;
+}
+
+#smart-lookup-results.results-body .ia-upsell-title,
+#smart-lookup-results.results-body .ia-upsell-price strong {
+  color: #ffffff !important;
+}
+
+#smart-lookup-results.results-body .ia-upsell-card {
+  padding: 0 !important;
+}
+
+#smart-lookup-results.results-body .ia-upsell-title {
+  font-size: 1.25rem !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+}
+
+#smart-lookup-results.results-body .ia-upsell-list {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#smart-lookup-results.results-body .ia-upsell-intro,
+#smart-lookup-results.results-body .ia-upsell-reviewed,
+#smart-lookup-results.results-body .ia-upsell-price span,
+#smart-lookup-results.results-body .ia-upsell-list li {
+  color: var(--rs-text-mid) !important;
+}
+
+#smart-lookup-results.results-body .ia-upsell-eyebrow,
+#smart-lookup-results.results-body .ia-upsell-icon {
+  color: #ffc278 !important;
 }
 
 /* The year-context hero and best-available-result blocks ship their own

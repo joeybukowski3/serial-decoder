@@ -141,6 +141,24 @@ function isBrandSerialLookupPage(page) {
   return /-serial-number-lookup$/.test(page.slug);
 }
 
+// Item Assist card under the decoder box on serial lookup pages (approved design board 2, medium card).
+// It links to the services page without JavaScript; script.js swaps in the Stripe link when one is set and
+// hides this card once a decoder result shows its own card. No serial or model ever goes in the link.
+function renderItemAssistLookupCard(page) {
+  const placement = `lookup-${page.slug.replace(/-serial-number-lookup$/, '')}`;
+  const href = `https://itemassist.com/services?service=age_verification&placement=${placement}&source=decodemyitem`;
+  return `
+    <aside class="ia-card ia-card--medium" data-ia-static-card data-ia-placement="${placement}" data-ia-service="age_verification" aria-labelledby="iaLookupCardTitle">
+      <p class="ia-card-eyebrow">Item Assist &middot; our expert service</p>
+      <h2 class="ia-card-title" id="iaLookupCardTitle">Serial won&rsquo;t decode, or need proof?</h2>
+      <p class="ia-card-text">A field expert researches the item&rsquo;s age by hand and sends back a sourced answer. You send the model and serial after checkout, by email.</p>
+      <div class="ia-card-actions">
+        <a class="ia-card-btn" href="${href}" data-ia-cta target="_blank" rel="noopener">Get an expert review &middot; $25</a>
+        <span class="ia-card-note" data-ia-stripe-note hidden>Secure checkout with Stripe</span>
+      </div>
+    </aside>`;
+}
+
 function pageSiteLabel(page) {
   return 'Decode My Item';
 }
@@ -1224,7 +1242,7 @@ function renderPage(page) {
   <meta name="twitter:image" content="${siteUrl}/assets/decodemyitem-social-preview.png">
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="responsive-navigation.css">
-  <link rel="stylesheet" href="seo-landing.css">
+  <link rel="stylesheet" href="seo-landing.css">${isBrandSerialLookupPage(page) ? '\n  <link rel="stylesheet" href="item-assist-cta.css">' : ''}
   <style>
     .section, .seo-copy-wrap, .table-wrap, .bp-content-wrap, .bp-section-card { min-width: 0; }
     .conf-pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; flex-shrink: 1; }
@@ -1397,7 +1415,7 @@ ${page.wordmark ? `
         </div>
       </div>
     </div>
-${renderExtraSections(page.preGridSections)}
+${isBrandSerialLookupPage(page) ? `${renderItemAssistLookupCard(page)}\n` : ''}${renderExtraSections(page.preGridSections)}
 
     <!-- ═══ CONTENT SECTIONS ═══ -->
     <div class="bp-content-wrap">

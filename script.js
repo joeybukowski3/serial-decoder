@@ -509,14 +509,37 @@ function decodeMaytagBothEras(serialRaw, modelRaw, brandId, analyticsAttempt) {
 }
 function updateDecodeBtn(){var e=getDecodeDom(),r=e.brandEl,t=e.serialEl,a=e.btnEl;document.getElementById("kenmoreModelPrefix");if(r&&t&&a)if(hasDecoderData()){syncDecoderDataRef();var o=getSelectedBrandForCategory(currentCategory=getActiveDecoderCategory())||r.value,n=t.value.trim(),i=getSupplementalModelConfig(currentCategory,o),s=getCurrentSupplementalModelValue(currentCategory,o),l=o?resolveDecoderId(o):null;!l&&"maytag"===normalizeBrandId(o)&&isMaytagEraUnselected()&&(l="maytag-dual-era");var guided=getGuidedApplianceProfile(o);if(guided&&"whirlpool_series"!==guided.identityMode)l=l||o;var d=i.useModelAsPrimaryInput?s:n,c=!i.required||!!s;if(guided&&guided.requiresProductType&&!getHamptonBayProductTypeValue())c=!1;a.disabled=!(o&&d&&l&&c)}else a.disabled=!0}function capYear(e){if(!e)return e;var r=String(e).trim();if(/^\d{4}\/\d{4}$/.test(r)){var t=r.split("/").filter(function(e){return parseInt(e)<=CURRENT_YEAR});return 2===t.length?r:1===t.length?t[0]:r}if(/^\d{4}$/.test(r)&&parseInt(r)>CURRENT_YEAR)return CURRENT_YEAR.toString();return r}function computeEstimatedAge(e){if(!e)return"—";var r=String(e).trim(),t=parseCandidateYears(r).filter(function(e){return e>=1980&&e<=CURRENT_YEAR});if(t.length>1)return"—";if(1===t.length){var a=CURRENT_YEAR-t[0];return a>=0?a+" year"+(1!==a?"s":""):"—"}if(/^\d{4}$/.test(r)){var o=CURRENT_YEAR-parseInt(r);return o>=0?o+" year"+(1!==o?"s":""):"—"}return"—"}var DECODE_YEAR_SENTINELS=["Randomized serial — date unavailable"];function collapseImpossibleFutureYears(result){if(!result||typeof result!=="object")return result;var yearText=String(result.year||"").trim();if(!/^\d{4}(\/\d{4})+$/.test(yearText))return result;var candidates=yearText.split("/").map(Number);var plausible=candidates.filter(function(y){return y<=CURRENT_YEAR});if(!plausible.length||plausible.length===candidates.length)return result;var excluded=candidates.filter(function(y){return y>CURRENT_YEAR});var note="Candidate year"+(excluded.length>1?"s ":" ")+excluded.join(", ")+" excluded: a unit cannot have been manufactured after "+CURRENT_YEAR+".";var existingNotes=String(result.notes||"").trim();return Object.assign({},result,{year:plausible.join("/"),notes:existingNotes?existingNotes+" "+note:note})}function sanitizeDecodeResult(e){if(!e)return{valid:!1,reason:"No result from decoder"};var r=String(e.year||"").trim();if(!r)return{valid:!1,reason:"Decoder returned an empty year"};if(-1!==DECODE_YEAR_SENTINELS.indexOf(r))return{valid:!0};if(!/^\d{4}(\/\d{4}){0,3}$/.test(r))return{valid:!1,reason:"Decoder produced a non-year value \""+r+"\""};var t=r.split("/").map(Number);if(1===t.length)return t[0]<1980||t[0]>CURRENT_YEAR?{valid:!1,reason:"Decoded year "+r+" is outside plausible range (1980\u2013"+CURRENT_YEAR+")"}:{valid:!0};var a=t.some(function(e){return e>=1980&&e<=CURRENT_YEAR}),o=t.every(function(e){return e>=1900&&e<=2100});return a&&o?{valid:!0}:{valid:!1,reason:"Decoded years "+r+" outside plausible range (1980\u2013"+CURRENT_YEAR+")"}}function decodeResultAllowsYearOnly(e){var r=String(e&&e.outputType||"").toLowerCase();return "year"===r||"year only"===r||/^year\b/.test(r)&&-1===r.indexOf("month")&&-1===r.indexOf("week")}function isCompleteDecodePeriod(e,r){var t=String(e||"").trim();if(!t)return!!r;if(/^N\/A$/i.test(t)||/^Year only$/i.test(t))return!!r;var a=t.match(/^Week\s+(\d{1,2})$/i);if(a){var o=parseInt(a[1],10);return o>=1&&o<=53}return/^(January|February|March|April|May|June|July|August|September|October|November|December)$/i.test(t)||/^Model suffix:/i.test(t)||/^Determined from model year code:/i.test(t)}function classifyDecodeResult(e,r,a){if(a&&a.decoderError)return{status:"decoder_error",complete:!1,reason:a.reason||"Decoder threw an exception"};if(!e)return{status:"unsupported",complete:!1,reason:"No result from decoder"};var o=sanitizeDecodeResult(e);if(!o.valid)return{status:"invalid",complete:!1,reason:o.reason||"Sanity check failed"};var n=String(e.year||"").trim(),i=String(e.month||"").trim(),s=(n+" "+i).toLowerCase();if(-1!==DECODE_YEAR_SENTINELS.indexOf(n))return{status:"incomplete",complete:!1,reason:"Decoder returned a non-date sentinel"};if(/\b(unknown|ambiguous|unable|non-numeric)\b/.test(s)||/^code:/i.test(i)||/\boutside\b/i.test(i)||/no year suffix/i.test(s))return{status:"incomplete",complete:!1,reason:"Decoder returned an incomplete date"};if(isAmbiguousResultYear(n))return{status:"incomplete",complete:!1,ambiguousYears:!0,reason:"Decoder returned multiple possible years"};var l=decodeResultAllowsYearOnly(r);return isCompleteDecodePeriod(i,l)?{status:"complete_success",complete:!0,reason:"Complete decoded result"}:{status:"incomplete",complete:!1,reason:"Decoder returned an incomplete date period"}}function fireFallbackAlert(e,r,t,a){try{fetch("/api/alerts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:"decode",brand:e,serial:r,category:t,reason:a,timestamp:(new Date).toISOString()})}).catch(function(){})}catch(e){}}
 
-var ITEM_ASSIST_REPORT_URL = "https://itemassist.com/request-age-verification";
+var ITEM_ASSIST_SERVICES_URL = "https://itemassist.com/services";
+var ITEM_ASSIST_QUOTE_URL = "https://itemassist.com/quote";
+// Kept under its old name for existing callers: links now land on the services page.
+var ITEM_ASSIST_REPORT_URL = ITEM_ASSIST_SERVICES_URL;
 var ITEM_ASSIST_SOURCE = "decodemyitem";
-// Feature flag: leave empty to hide the "Pay now" button. Set to a Stripe
-// Payment Link (https://buy.stripe.com/...) for the $25 single-item review
-// once Joey has created it. Any other host is ignored.
-var ITEM_ASSIST_PAYMENT_LINK = "";
-function getItemAssistPaymentLink() {
-  return /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+$/.test(ITEM_ASSIST_PAYMENT_LINK) ? ITEM_ASSIST_PAYMENT_LINK : "";
+// Stripe Payment Links, one per Item Assist service. Leave a value empty to
+// hide that pay button (the card then links to the services page instead).
+// Only https://buy.stripe.com/... links are used; any other host is ignored.
+var ITEM_ASSIST_PAYMENT_LINK = "";              // Age verification, $25
+var ITEM_ASSIST_PAYMENT_LINK_LKQ = "";          // LKQ and market pricing, $35
+var ITEM_ASSIST_PAYMENT_LINK_FULL_REPORT = "";  // Full claim report, $49
+var ITEM_ASSIST_PAYMENT_LINK_LKQ_BUNDLE = "";   // LKQ bundle, $149 for up to 5 items
+function getItemAssistPaymentLink(service) {
+  var links = {
+    age_verification: ITEM_ASSIST_PAYMENT_LINK,
+    lkq_pricing: ITEM_ASSIST_PAYMENT_LINK_LKQ,
+    full_claim_report: ITEM_ASSIST_PAYMENT_LINK_FULL_REPORT,
+    lkq_bundle: ITEM_ASSIST_PAYMENT_LINK_LKQ_BUNDLE
+  };
+  var link = links[service || "age_verification"] || "";
+  return /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9_]+$/.test(link) ? link : "";
+}
+
+// A Stripe Payment Link carrying client_reference_id = placement__resultId, so a
+// payment can be traced to the card that sold it. Never the serial or model.
+function buildItemAssistPayUrl(service, context) {
+  var link = getItemAssistPaymentLink(service);
+  if (!link) return "";
+  var ctx = context || {};
+  var ref = [ctx.placement, ctx.resultId].filter(Boolean).join("__").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 200);
+  return ref ? link + "?client_reference_id=" + encodeURIComponent(ref) : link;
 }
 
 // renderSerialSummaryLayer() previously hardcoded the Model Evidence card to
@@ -557,9 +580,50 @@ function buildModelEvidenceCardHtml() {
 window.buildModelEvidenceCardHtml = buildModelEvidenceCardHtml;
 
 var UPSELL_VARIANT_COPY = {
-  resolved: "Want this backed by documentation? A human reviewer can verify this finding and provide supporting sources.",
-  ambiguous: "Our automated tool narrowed this to a few possible years. A human reviewer can dig deeper and resolve it.",
-  noMatch: "Automated decoding couldn't pin this down. Our team can do deeper manual research to find an answer."
+  resolved: "A field expert verifies this result and adds supporting sources, so you can file it with confidence.",
+  ambiguous: "A field expert works out which of the possible years is right and backs it up with sources.",
+  noMatch: "A field expert researches the age by hand and sends back a sourced answer."
+};
+
+// What each result card sells. The decoder result offers the $25 age review;
+// Smart Lookup results offer the $35 LKQ and market pricing service.
+var ITEM_ASSIST_OFFERS = {
+  age_verification: {
+    price: 25,
+    priceNote: "per item &middot; or $75 for up to 10 items",
+    headlines: {
+      resolved: "Need this backed up for a claim?",
+      ambiguous: "Let an expert pin down the exact year",
+      noMatch: "Couldn't decode it? We'll research it by hand"
+    },
+    copy: UPSELL_VARIANT_COPY,
+    features: ["Manufacture date, with sources", "Works when the serial won't decode", "Reviewed by a person", "24&ndash;48 hour turnaround"],
+    payLabel: "Pay $25 and start my review",
+    startLabel: "Start my review &middot; $25",
+    secondaryLabel: "Several items? Get the 10-item rate &rarr;",
+    secondaryUrl: ITEM_ASSIST_QUOTE_URL,
+    secondaryService: "age_verification_10"
+  },
+  lkq_pricing: {
+    price: 35,
+    priceNote: "per item &middot; or $149 for up to 5 items",
+    headlines: {
+      resolved: "Need a like-kind replacement, priced?",
+      ambiguous: "Need a like-kind replacement, priced?",
+      noMatch: "Couldn't identify it? We'll research it by hand"
+    },
+    copy: {
+      resolved: "A field expert matches a like-kind-and-quality replacement and finds about 3 current prices, each sourced and dated.",
+      ambiguous: "A field expert matches a like-kind-and-quality replacement and finds about 3 current prices, each sourced and dated.",
+      noMatch: "A field expert identifies the item, matches a like-kind replacement and prices it, with sources."
+    },
+    features: ["LKQ replacement match", "About 3 current prices, sourced and dated", "Newer model named when discontinued", "24&ndash;48 hour turnaround"],
+    payLabel: "Pay $35 and start my review",
+    startLabel: "Start my review &middot; $35",
+    secondaryLabel: "Several items? Get the 5-item bundle &rarr;",
+    secondaryUrl: ITEM_ASSIST_SERVICES_URL,
+    secondaryService: "lkq_bundle"
+  }
 };
 
 function generateDecodeResultId() {
@@ -574,17 +638,19 @@ function upsellResultStatusFromVariant(variant) {
 }
 
 // Only non-sensitive identifiers belong here. The serial number is deliberately
-// excluded — Item Assist's intake form collects/confirms it securely on their end.
-function buildItemAssistReportUrl(context) {
+// excluded: Item Assist asks for it by email after checkout, never in a link.
+function buildItemAssistReportUrl(context, baseUrl) {
   var ctx = context || {};
   var params = new URLSearchParams();
+  if (ctx.service) params.set("service", ctx.service);
   if (ctx.brand) params.set("brand", ctx.brand);
   if (ctx.model) params.set("model", ctx.model);
   if (ctx.category) params.set("category", ctx.category);
   if (ctx.resultId) params.set("result_id", ctx.resultId);
   if (ctx.resultStatus) params.set("result_status", ctx.resultStatus);
+  if (ctx.placement) params.set("placement", ctx.placement);
   params.set("source", ITEM_ASSIST_SOURCE);
-  return ITEM_ASSIST_REPORT_URL + "?" + params.toString();
+  return (baseUrl || ITEM_ASSIST_REPORT_URL) + "?" + params.toString();
 }
 
 // Serial Decoder results re-render #serialSummaryLayer's innerHTML wholesale
@@ -632,23 +698,37 @@ function ensureUpsellCard(opts) {
     lastUpsellCards[resultsContainerId] = existing;
     return existing;
   }
-  var card = document.createElement("div");
+  var service = opts.service || "age_verification";
+  var offer = ITEM_ASSIST_OFFERS[service] || ITEM_ASSIST_OFFERS.age_verification;
+  var titleId = cardId + "Title";
+  var card = document.createElement("section");
   card.className = "info-block ia-upsell-card";
   card.id = cardId;
+  card.setAttribute("aria-labelledby", titleId);
+  card.setAttribute("data-ia-service", service);
   card.innerHTML =
-    "<div class=\"ia-upsell-header\">" +
-      "<span class=\"ia-upsell-icon\" aria-hidden=\"true\">&#9733;</span>" +
-      "<div>" +
-        "<div class=\"ia-upsell-eyebrow\">Item Assist</div>" +
-        "<h4>Advanced Research by a Field Expert</h4>" +
-      "</div>" +
+    "<div class=\"ia-upsell-band\">" +
+      "<span class=\"ia-upsell-eyebrow\">" +
+        "<svg class=\"ia-upsell-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z\"/><path d=\"M9 12l2 2 4-4\"/></svg>" +
+        "Item Assist &middot; our expert service" +
+      "</span>" +
+      "<span class=\"ia-upsell-reviewed\">Reviewed by a person</span>" +
     "</div>" +
-    "<p class=\"ia-upsell-intro\">Advanced Research for Item Age Verification, Replacement Value, and ACV/RCV Calculation by a field expert.</p>" +
-    "<p id=\"" + bodyId + "\"></p>" +
-    "<p class=\"ia-upsell-pricing\">$25 per item &middot; $75 for up to 10 items</p>" +
-    "<a href=\"" + ITEM_ASSIST_REPORT_URL + "\" id=\"" + ctaId + "\" class=\"ia-upsell-cta\" target=\"_blank\" rel=\"noopener\">Request Expert Review</a>" +
-    (getItemAssistPaymentLink() ? " <a href=\"" + getItemAssistPaymentLink() + "\" class=\"ia-upsell-pay\" target=\"_blank\" rel=\"noopener\">Pay $25 now</a>" : "") +
-    "<p class=\"ia-upsell-trust\">Reviewed by a person. 24&ndash;48 hour turnaround. Not a manufacturer certification.</p>";
+    "<div class=\"ia-upsell-content\">" +
+      "<h4 class=\"ia-upsell-title\" id=\"" + titleId + "\"></h4>" +
+      "<p id=\"" + bodyId + "\" class=\"ia-upsell-intro\"></p>" +
+      "<ul class=\"ia-upsell-list\">" + offer.features.map(function (item) { return "<li>" + item + "</li>"; }).join("") + "</ul>" +
+      "<p class=\"ia-upsell-price\"><strong>$" + offer.price + "</strong> <span>" + offer.priceNote + "</span></p>" +
+      "<a href=\"" + ITEM_ASSIST_SERVICES_URL + "\" id=\"" + ctaId + "\" class=\"ia-upsell-cta\" target=\"_blank\" rel=\"noopener\"></a>" +
+      "<div class=\"ia-upsell-subrow\">" +
+        "<a href=\"" + offer.secondaryUrl + "\" class=\"ia-upsell-secondary\" target=\"_blank\" rel=\"noopener\">" + offer.secondaryLabel + "</a>" +
+        "<span class=\"ia-upsell-stripe\" hidden>" +
+          "<svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>" +
+          "Secure checkout with Stripe" +
+        "</span>" +
+      "</div>" +
+      "<p class=\"ia-upsell-trust\">Not a manufacturer certification.</p>" +
+    "</div>";
   // Mounted into the primary-row mount point (alongside the primary result
   // card) when the caller's summary layer has built that mount point;
   // falls back to the end of .results-body otherwise (e.g. if called before
@@ -665,23 +745,27 @@ function ensureUpsellCard(opts) {
   if (cta) {
     cta.addEventListener("click", function () {
       var c = card._itemAssistContext || {};
-      trackAnalyticsEvent("item_assist_upsell_clicked", {
+      var paying = cta.getAttribute("data-ia-pay") === "1";
+      trackAnalyticsEvent(paying ? "item_assist_checkout_started" : "item_assist_upsell_clicked", Object.assign({
         context: "item-assist-upsell",
+        placement: c.placement,
+        service: c.service,
         category: c.category,
         resultStatus: c.resultStatus
-      });
+      }, paying ? { value: offer.price, currency: "USD" } : {}));
     });
   }
-  var payLink = card.querySelector(".ia-upsell-pay");
-  if (payLink) {
-    payLink.addEventListener("click", function () {
+  var secondary = card.querySelector(".ia-upsell-secondary");
+  if (secondary) {
+    secondary.addEventListener("click", function () {
       var c = card._itemAssistContext || {};
-      trackAnalyticsEvent("item_assist_checkout_started", {
+      trackAnalyticsEvent("item_assist_upsell_clicked", {
         context: "item-assist-upsell",
+        cta: "multi_item",
+        placement: c.placement,
+        service: offer.secondaryService,
         category: c.category,
-        resultStatus: c.resultStatus,
-        value: 25,
-        currency: "USD"
+        resultStatus: c.resultStatus
       });
     });
   }
@@ -689,21 +773,50 @@ function ensureUpsellCard(opts) {
   return card;
 }
 
+// At most one Item Assist card per page: once a result card is showing, any
+// other result card and the page's static content card are hidden.
+function hideOtherItemAssistCards(card) {
+  if (typeof document.querySelectorAll !== "function") return;
+  var others = document.querySelectorAll(".ia-upsell-card, [data-ia-static-card]");
+  for (var i = 0; i < others.length; i++) {
+    if (others[i] !== card) others[i].hidden = true;
+  }
+  card.hidden = false;
+}
+
 function renderUpsellCard(variant, context, opts) {
-  if(!opts||!opts.resultsContainerId||"serialResults"===opts.resultsContainerId)completeDecodeFromVariant(variant);
+  opts = opts || {};
+  if(!opts.resultsContainerId||"serialResults"===opts.resultsContainerId)completeDecodeFromVariant(variant);
   var card = ensureUpsellCard(opts);
   if (!card) return;
-  var bodyId = (opts && opts.bodyId) || "itemAssistUpsellBody";
-  var ctaId = (opts && opts.ctaId) || "itemAssistUpsellCta";
+  var bodyId = opts.bodyId || "itemAssistUpsellBody";
+  var ctaId = opts.ctaId || "itemAssistUpsellCta";
+  var service = opts.service || "age_verification";
+  var offer = ITEM_ASSIST_OFFERS[service] || ITEM_ASSIST_OFFERS.age_verification;
+  var copyKey = offer.headlines[variant] ? variant : "noMatch";
   var resultStatus = upsellResultStatusFromVariant(variant);
   var ctx = Object.assign({}, context);
   delete ctx.serial; // defense-in-depth: never forward a serial number to Item Assist or analytics
   ctx.resultStatus = resultStatus;
+  ctx.service = service;
+  ctx.placement = opts.placement || "result-decoder";
   card._itemAssistContext = ctx;
+  var titleEl = card.querySelector("#" + card.id + "Title");
+  if (titleEl) titleEl.textContent = offer.headlines[copyKey];
   var bodyEl = card.querySelector("#" + bodyId);
-  if (bodyEl) bodyEl.textContent = UPSELL_VARIANT_COPY[variant] || UPSELL_VARIANT_COPY.noMatch;
+  if (bodyEl) bodyEl.textContent = offer.copy[copyKey];
+  var payUrl = buildItemAssistPayUrl(service, ctx);
   var cta = card.querySelector("#" + ctaId);
-  if (cta) cta.href = buildItemAssistReportUrl(ctx);
+  if (cta) {
+    cta.href = payUrl || buildItemAssistReportUrl(ctx);
+    cta.innerHTML = payUrl ? offer.payLabel : offer.startLabel;
+    cta.setAttribute("data-ia-pay", payUrl ? "1" : "0");
+  }
+  var stripeNote = card.querySelector(".ia-upsell-stripe");
+  if (stripeNote) stripeNote.hidden = !payUrl;
+  var secondary = card.querySelector(".ia-upsell-secondary");
+  if (secondary) secondary.href = buildItemAssistReportUrl(Object.assign({}, ctx, { service: offer.secondaryService }), offer.secondaryUrl);
+  hideOtherItemAssistCards(card);
 
   // Guard against firing a duplicate "viewed" analytics event when
   // renderUpsellCard() is invoked more than once for the same decoded result
@@ -714,11 +827,58 @@ function renderUpsellCard(variant, context, opts) {
     card._lastUpsellViewSignature = viewSignature;
     trackAnalyticsEvent("item_assist_upsell_viewed", {
       context: "item-assist-upsell",
+      placement: ctx.placement,
+      service: service,
       category: ctx.category,
       resultStatus: resultStatus
     });
   }
 }
+
+// Static cards and text links on content pages (serial lookup and brand history
+// pages) link to the services page without JavaScript. When a Stripe link is
+// set for the card's service, its button goes straight to checkout instead.
+// Views (once, when the card scrolls into view) and clicks are tracked with the
+// card's placement and service; nothing about the item is sent.
+function initItemAssistStaticCards() {
+  if (typeof document.querySelectorAll !== "function") return;
+  var nodes = document.querySelectorAll("[data-ia-placement]");
+  Array.prototype.forEach.call(nodes, function (node) {
+    if (node.getAttribute("data-ia-bound") === "1") return;
+    node.setAttribute("data-ia-bound", "1");
+    var placement = node.getAttribute("data-ia-placement");
+    var service = node.getAttribute("data-ia-service") || "age_verification";
+    var link = node.matches && node.matches("a") ? node : node.querySelector("a[data-ia-cta]");
+    var payUrl = buildItemAssistPayUrl(service, { placement: placement });
+    if (link && payUrl && node.hasAttribute("data-ia-static-card")) {
+      link.href = payUrl;
+      link.setAttribute("data-ia-pay", "1");
+      var note = node.querySelector("[data-ia-stripe-note]");
+      if (note) note.hidden = false;
+    }
+    if (link) {
+      link.addEventListener("click", function () {
+        var paying = link.getAttribute("data-ia-pay") === "1";
+        var price = (ITEM_ASSIST_OFFERS[service] || {}).price;
+        trackAnalyticsEvent(paying ? "item_assist_checkout_started" : "item_assist_upsell_clicked", Object.assign({
+          context: "item-assist-static",
+          placement: placement,
+          service: service
+        }, paying && price ? { value: price, currency: "USD" } : {}));
+      });
+    }
+    if (node.hasAttribute("data-ia-static-card") && typeof window.IntersectionObserver === "function") {
+      var observer = new window.IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; }) || node.hidden) return;
+        observer.disconnect();
+        trackAnalyticsEvent("item_assist_upsell_viewed", { context: "item-assist-static", placement: placement, service: service });
+      }, { threshold: 0.5 });
+      observer.observe(node);
+    }
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initItemAssistStaticCards);
+else initItemAssistStaticCards();
 function showDecodeFallback(e,r,t,a){hideGuidedBrandActions();var o=document.querySelector(".narrow-date-panel");o&&o.classList.add("hidden");var n=document.getElementById("resultMonthRow");n&&(n.style.display="none");var i=document.getElementById("resultYear");if(i&&(i.textContent="",i.closest)){var s=i.closest(".result-row");s&&(s.style.display="none")}var l=document.getElementById("resultEstimatedAge");if(l&&(l.textContent="—",l.closest)){var d=l.closest(".result-row");d&&(d.style.display="none")}document.getElementById("resultBrand").textContent=getResultBrandDisplayName(t,e.name,null),document.getElementById("resultMethod").textContent=e.method||e.serialLengthNote||"Check the product label and ensure the full serial number is entered.",document.getElementById("resultNotes").textContent=sanitizeAlertText("We’re sorry, our system is having trouble decoding that number. Please refer to the decoding method above.\n\nSerial entered: "+r),updateSearchQueryLine(),updateResultWarning({year:"Unknown",month:""},t),showBrandLogo("serialBrandLogo",t,e.name),currentFeedbackContext={brand:e.name,serial:r},fireFallbackAlert(e.name,r,currentCategory,a),pulseGuidedSearchButton(),renderUpsellCard("noMatch",{brand:e.name,model:(document.getElementById("modelNumber")||{}).value,category:currentCategory,resultId:generateDecodeResultId()}),setLoadingSuccess(function(){document.getElementById("serialResults").classList.remove("hidden"),document.getElementById("serialResults").scrollIntoView({behavior:"smooth",block:"nearest"})})}function filterYearsByEra(e,r){var t,a=parseCandidateYears(e);if(!a.length)return e;if("post"===r)t=a.filter(function(e){return e>=2006});else{if("pre"!==r)return e;t=a.filter(function(e){return e<=2005})}return t.length?1===t.length?String(t[0]):t.join("/"):null}function parseCandidateYears(e){if(/\brandomized\b/i.test(String(e||"")))return[];var r=String(e||"").match(/\b(19|20)\d{2}\b/g)||[],t={};return r.map(function(e){return parseInt(e,10)}).filter(function(e){return!t[e]&&(t[e]=!0,!0)})}function isAmbiguousResultYear(e){return parseCandidateYears(e).length>1||-1!==String(e||"").indexOf("/")||/\bor\b/i.test(String(e||""))}function hasSingleResolvedYear(e){return 1===parseCandidateYears(e).length&&/^\d{4}$/.test(String(e||"").trim())}function formatPossibleYearsList(e){var r=(e||[]).map(function(e){return String(e)});return r.length?1===r.length?r[0]:2===r.length?r[0]+" or "+r[1]:r.slice(0,-1).join(", ")+", or "+r[r.length-1]:""}function buildAmbiguousYearMessage(e,r){var t=r||{},a="Possible manufacture years: "+formatPossibleYearsList(e)+".";return t.modelAttempted?a+" Model number could not confidently narrow this repeating serial cycle.":a+" Add a model number to narrow the date."}function setEstimatedAgeVisibility(e,r){var t=document.getElementById("resultEstimatedAge");if(t&&(t.textContent=e?r||"—":"",t.closest)){var a=t.closest(".result-row");a&&(a.style.display=e?"":"none")}}function buildModelLookupQuery(e,r,t,a){var o=[e,r].map(function(e){return String(e||"").trim()}).filter(Boolean);if(!o.length)return"";if(a&&a.length>1){var n=a.join(", ");return o.join(" ")+". Manufacture year is one of: "+n+". Based on the model number and product era, which single year is most likely correct?"}return o.concat([String(t||"").trim()]).filter(Boolean).join(" ")}function foldOZeroForClientMatching(e){var r=String(e||"");return/\d/.test(r)?r.replace(/[oO]/g,"0"):r}function normalizeClientModelLookupValue(e){return foldOZeroForClientMatching(String(e||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,""))}function findClientModelEvidence(e,r){var t=normalizeBrandId(e).toLowerCase(),a=normalizeClientModelLookupValue(r);if(!t||!a)return null;for(var o=0;o<CLIENT_MODEL_EVIDENCE.length;o++){var n=CLIENT_MODEL_EVIDENCE[o],i=[n.model].concat(n.aliases||[]);if(normalizeBrandId(n.brand).toLowerCase()===t)for(var s=0;s<i.length;s++)if(normalizeClientModelLookupValue(i[s])===a)return{brand:n.brand,model:n.model,estimatedYear:n.estimatedYear,yearRange:n.yearRange,source:"Client model evidence"}}return null}
 var CLIENT_MODEL_FAMILY_EVIDENCE = [
   {
