@@ -42,7 +42,8 @@ const approvedSitemapAdditions = [
   '/ge-appliances-history',
   '/carrier-history',
   '/rheem-history',
-  '/trane-history'
+  '/trane-history',
+  '/lennox-history'
 ];
 
 function count(html, pattern) {

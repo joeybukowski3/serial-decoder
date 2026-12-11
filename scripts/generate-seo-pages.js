@@ -4123,6 +4123,7 @@ const sitemapEntries = [
   ['/carrier-history', 'monthly', '0.7'],
   ['/rheem-history', 'monthly', '0.7'],
   ['/trane-history', 'monthly', '0.7'],
+  ['/lennox-history', 'monthly', '0.7'],
   ['/large-loss-decoder', 'weekly', '0.9'],
   ['/vizio', 'monthly', '0.6'],
   ['/disclaimer', 'yearly', '0.3']
