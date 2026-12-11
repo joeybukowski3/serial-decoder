@@ -43,7 +43,8 @@ const approvedSitemapAdditions = [
   '/carrier-history',
   '/rheem-history',
   '/trane-history',
-  '/lennox-history'
+  '/lennox-history',
+  '/goodman-history'
 ];
 
 function count(html, pattern) {
