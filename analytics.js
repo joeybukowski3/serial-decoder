@@ -10,6 +10,7 @@
     era_used: true,
     entry_page: true,
     failure_type: true,
+    serial_shape: true,
     source: true,
     lookup_mode: true,
     result_type: true,

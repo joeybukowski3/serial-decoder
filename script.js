@@ -302,7 +302,7 @@ function showGuidedBrandResult(profile,serial,brandId,model,opts){
 }
 var currentDecodeAnalyticsAttempt=null, pendingDecodePartial=false, legacySmartAnalyticsAttempt=null;
 function beginDecodeLifecycle(brand,category){var analytics=window.DecodeMyItemAnalytics;return analytics&&"function"==typeof analytics.beginDecodeAttempt?analytics.beginDecodeAttempt({brand:brand||"unknown",category:category||"unknown"}):null;}
-function completeDecodeLifecycle(attempt,outcome){var analytics=window.DecodeMyItemAnalytics;return !!(analytics&&"function"==typeof analytics.completeDecodeAttempt)&&analytics.completeDecodeAttempt(attempt,outcome||{});}
+function serialShapeForAnalytics(){try{var el=document.getElementById("serial");var v=el?String(el.value||"").replace(/[^A-Za-z0-9]/g,""):"";return v?v.slice(0,24).replace(/[0-9]/g,"9").replace(/[A-Za-z]/g,"A"):"none"}catch(_){return "none"}}function completeDecodeLifecycle(attempt,outcome){var analytics=window.DecodeMyItemAnalytics;if(outcome&&("unsupported"===outcome.result_status||"invalid"===outcome.result_status))outcome=Object.assign({},outcome,{serial_shape:serialShapeForAnalytics()});return !!(analytics&&"function"==typeof analytics.completeDecodeAttempt)&&analytics.completeDecodeAttempt(attempt,outcome||{});}
 function completeDecodeFromVariant(variant){
   if(!currentDecodeAnalyticsAttempt)return;
   var state=lastSerialResolutionState||{},raw=state.rawResult||{},years=Array.isArray(state.candidates)?state.candidates:parseCandidateYears(raw.year),chosen=!!state.chosenYear,status="resolved";

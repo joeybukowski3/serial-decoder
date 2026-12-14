@@ -2384,3 +2384,26 @@ test('Crystal Tips / SinkGuard / Coolerator product categories are identity-corr
   assert.equal(api.decoderData.appliances.decoders.jordan.productCategory, 'unverified_brand');
 });
 
+
+test('GE water heater serials with a GE or GENG prefix decode as MMYY', () => {
+  const ge = api.decoderData.waterHeaters.decoders.ge_water_heaters;
+  assert.equal(ge.decode('GE0902224688').year, '2002');
+  assert.equal(ge.decode('GE0902224688').month, 'September');
+  assert.equal(ge.decode('GENG0601D13586').year, '2001');
+  assert.equal(ge.decode('Q082116285'), null);
+});
+
+test('Samsung TV 14-character serials read the year at character 8', () => {
+  const tv = api.decoderData.electronics.decoders.samsung_tv;
+  const out = tv.decode('0BFT3CAL601234');
+  assert.equal(out.yearCode, 'L');
+  assert.equal(out.year, '2006');
+  assert.equal(out.month, 'June');
+});
+
+test('Vizio model-year letters cover 2015-2018 (C-F)', () => {
+  const vizio = api.decoderData.electronics.decoders.vizio;
+  assert.equal(vizio.decode('D24hn-D1').year, '2016');
+  assert.equal(vizio.decode('E55-E2').year, '2017');
+  assert.equal(vizio.decode('P65-F1').year, '2018');
+});

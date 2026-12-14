@@ -70,6 +70,7 @@
       result_status: 1,
       failure_type: 1,
       evidence_type: 1,
+      serial_shape: 1,
     },
     smart_lookup_complete: {
       event_version: 1,
