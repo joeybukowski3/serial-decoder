@@ -6,4 +6,31 @@ Disallow: /brand-page-template
 Disallow: /brand-page-template.html
 Disallow: /api/
 
+# AI search and answer engines: allowed, so ChatGPT, Claude, Perplexity
+# and Gemini can find, cite and link to these guides.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Bingbot
+Allow: /
+Disallow: /analytics-report
+Disallow: /analytics-report.html
+Disallow: /brand-page-template
+Disallow: /brand-page-template.html
+Disallow: /api/
+
+# Crawlers that only collect data for AI model training: not allowed.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /
+
 Sitemap: https://www.decodemyitem.com/sitemap.xml
