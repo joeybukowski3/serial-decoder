@@ -73,6 +73,14 @@ Only when: result is insufficient_evidence or multiple_candidates **and** a bran
 **and** the input has a model-like token **and** the escalation caps allow it. gpt-5.4-mini + web_search, ~$0.03. Benchmark: 6/6 correct on hard cases.
 Estimated use: under 5% of paid lookups.
 
+### 7. Production-year follow-up (cheap, cited)
+Only when the result is confirmed_product/likely_product, names a model (with a brand or product name) and has no dated
+fact, and today's spend stays under the ceiling: one Serper query (`"<brand> <model>" release date introduced year`) and
+one small Gemini pick of a result number + start/end year. Code keeps the year only if the cited result was retrieved
+and its own title/snippet contains the model and every year (1950–this year, start ≤ end); it is then added as a
+verified `release_period` fact with its source. Otherwise nothing is added. About $0.0014 when it runs.
+`SMART_LOOKUP_V2_YEAR_FOLLOWUP=off` turns it off.
+
 ## Expected cost
 - Paid lookup: Serper $0.001 + synthesis ~$0.001 (+ planning/second query on ~30%) ≈ **$0.0023**.
 - With the free gate, decoder and cache absorbing an estimated 30–40% of requests: ≈ $0.0015 per request on average.
