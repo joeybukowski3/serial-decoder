@@ -6,6 +6,7 @@ import { checkClaims } from '../../lib/smart-lookup/v2/claims.js';
 import { readV2Mode, shouldUseV2 } from '../../lib/smart-lookup/v2/config.js';
 import { reservePaidLookup, recordSpend } from '../../lib/smart-lookup/v2/limits.js';
 import { handleSmartLookupV2 } from '../../lib/smart-lookup/v2/handler.js';
+import { checkYearPick, needsYearFollowup } from '../../lib/smart-lookup/v2/years.js';
 import { createAgeLookupHandler } from '../../api/age-lookup.js';
 
 function fakeRedis() {
@@ -192,4 +193,61 @@ test('age-lookup dispatches to V2 only when the flag allows it', async () => {
   const out = res();
   await handler(req('Dell P2419H', { v2: true }), out);
   assert.equal(out.payload.v2, true);
+});
+
+const UNDATED = { ...ANSWER, facts: [ANSWER.facts[0]] };
+const YEAR_HIT = { title: 'Dell P2419H review', link: 'https://reviews.example/p2419h', snippet: 'Dell launched the P2419H in 2018; it sold until 2021.' };
+
+test('year follow-up: only for an identified model with no year; picks must match the cited snippet', () => {
+  assert.equal(needsYearFollowup(UNDATED), true);
+  assert.equal(needsYearFollowup(ANSWER), false, 'already has a year');
+  assert.equal(needsYearFollowup({ ...UNDATED, result_state: 'insufficient_evidence' }), false);
+  assert.equal(needsYearFollowup({ ...UNDATED, identification: { ...UNDATED.identification, model: null } }), false);
+  const ev = [{ title: 'Other', link: 'https://x.example', snippet: 'Monitors 2015' }, YEAR_HIT];
+  assert.deepEqual(checkYearPick({ result: 2, start_year: 2018, end_year: 2021 }, ev, 'P2419H', 2026),
+    { field: 'release_period', value: '2018–2021', status: 'verified', source_url: 'https://reviews.example/p2419h' });
+  assert.equal(checkYearPick({ result: 2, start_year: 2017, end_year: null }, ev, 'P2419H', 2026), null, 'year not in snippet');
+  assert.equal(checkYearPick({ result: 1, start_year: 2015, end_year: null }, ev, 'P2419H', 2026), null, 'model not in result');
+  assert.equal(checkYearPick({ result: 9, start_year: 2018 }, ev, 'P2419H', 2026), null, 'result not retrieved');
+  assert.equal(checkYearPick({ result: 2, start_year: 2021, end_year: 2018 }, ev, 'P2419H', 2026), null, 'reversed range');
+  assert.equal(checkYearPick({ result: 2, start_year: 2030 }, ev, 'P2419H', 2026), null, 'future year');
+});
+
+function yearFetch(pick) {
+  const calls = { serper: 0, gemini: 0 };
+  const fetchImpl = async (url) => {
+    const target = String(url);
+    if (target.includes('serper.dev')) {
+      calls.serper += 1;
+      return reply(200, { organic: calls.serper === 1 ? [{ title: 'Dell P2419H', link: 'https://www.dell.com/p2419h', snippet: '23.8 in monitor' }, { title: 'a', link: 'https://a.example', snippet: '' }, { title: 'b', link: 'https://b.example', snippet: '' }] : [YEAR_HIT] });
+    }
+    calls.gemini += 1;
+    const text = JSON.stringify(calls.gemini === 1 ? UNDATED : pick);
+    return reply(200, { candidates: [{ content: { parts: [{ text }] } }], usageMetadata: { promptTokenCount: 500, candidatesTokenCount: 30 } });
+  };
+  return { fetchImpl, calls };
+}
+
+test('handler: identified model without a year gets one cited follow-up, never an unsupported year', async () => {
+  const good = yearFetch({ result: 1, start_year: 2018, end_year: 2021 });
+  const out = res();
+  await handleSmartLookupV2(req('Dell P2419H'), out, { env: ENV, redis: fakeRedis(), fetchImpl: good.fetchImpl, logger: quiet });
+  assert.deepEqual(good.calls, { serper: 2, gemini: 2 });
+  assert.deepEqual(out.payload.facts.at(-1), { field: 'release_period', value: '2018–2021', status: 'verified', source_url: YEAR_HIT.link });
+  assert.ok(out.payload.sources.some((s) => s.url === YEAR_HIT.link));
+
+  const bad = yearFetch({ result: 1, start_year: 2016, end_year: null });
+  const out2 = res();
+  await handleSmartLookupV2(req('Dell P2419H'), out2, { env: ENV, redis: fakeRedis(), fetchImpl: bad.fetchImpl, logger: quiet });
+  assert.equal(out2.payload.facts.some((f) => f.field === 'release_period'), false);
+
+  const off = yearFetch({ result: 1, start_year: 2018 });
+  await handleSmartLookupV2(req('Dell P2419H'), res(), { env: { ...ENV, SMART_LOOKUP_V2_YEAR_FOLLOWUP: 'off' }, redis: fakeRedis(), fetchImpl: off.fetchImpl, logger: quiet });
+  assert.deepEqual(off.calls, { serper: 1, gemini: 1 });
+
+  const broke = yearFetch({ result: 1, start_year: 2018 });
+  const redis = fakeRedis();
+  await recordSpend(redis, 5, Date.now());
+  await handleSmartLookupV2(req('Dell P2419H'), res(), { env: ENV, redis, fetchImpl: broke.fetchImpl, logger: quiet });
+  assert.equal(broke.calls.serper, 0, 'over the daily $ ceiling: no paid calls at all');
 });
