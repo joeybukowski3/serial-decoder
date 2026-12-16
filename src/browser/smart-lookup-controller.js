@@ -784,6 +784,8 @@
       clarification_recommended: data.result_state === 'insufficient_evidence',
       conflict_detected: false,
       timeout_with_useful_fallback: false,
+      input_shape: data.input_shape || 'unknown',
+      search_hits: typeof data.search_hits === 'number' ? data.search_hits : undefined,
     });
   }
 
