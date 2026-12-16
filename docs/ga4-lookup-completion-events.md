@@ -63,6 +63,8 @@ Fields are:
 - `year_signal` (`exact-unit`, `candidates`, `range`, `open-ended`, `year`, `none`)
 - `route_mode` (`general_guidance`, `precision_research`, `none`)
 - `refinement_of_needs_detail` (boolean, only when a different query follows a `needs-detail` result within 10 minutes)
+- `input_shape` (V2 only: `mac-address`, `digits-only`, `code-only`, `code-words`, `brand-code`, `brand-words`, `words-only`; describes the input, never contains it)
+- `search_hits` (V2 research only: number of web results the answer used, 0–14)
 
 `replacement_result_available` is derived from structured controller/result state. It is never inferred from rendered copy.
 

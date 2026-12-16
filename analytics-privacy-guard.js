@@ -41,7 +41,9 @@
     outcome_reason: true,
     year_signal: true,
     route_mode: true,
-    refinement_of_needs_detail: true
+    refinement_of_needs_detail: true,
+    input_shape: true,
+    search_hits: true
   });
 
   function isSafeScalar(value) {

@@ -56,8 +56,18 @@ Optional later: Cloudflare Turnstile (free) only after an IP passes 10 paid look
    (brand spelling fixes, model-vs-serial split, 0↔O, i↔1). Max 2 Serper queries.
 3. One synthesis call to Gemini 3.5 Flash-Lite with: original query, parser hints marked "may be wrong", retrieved
    results. JSON mode with schema; one retry on parse failure (fixes the 2 parse errors seen in D).
+4. Second pass (Dec 2026): if the checked answer is still insufficient_evidence and step 2 did not run, one more
+   planning call → one reformulated Serper query → one more synthesis over both result sets (new results first, up to 14).
+   It replaces the first answer only if it is no longer insufficient_evidence; the same claim checks apply, so citations
+   still come only from retrieved links. About $0.004 when it runs, only while today's spend is under the ceiling.
+   `SMART_LOOKUP_V2_SECOND_PASS=off` turns it off. Reason: in GA4 for Dec 10–13, 18 of 38 V2 lookups ended
+   insufficient_evidence, all without a brand (so escalation never ran) and all after a single search.
 Output schema (as in the benchmark): answer, result_state, identification, facts[] with status and source_url,
 uncertainty, next_step.
+
+Diagnostics: every V2 response and the `smart_v2_lookup` log line carry `input_shape` (`mac-address`, `digits-only`,
+`code-only`, `code-words`, `brand-code`, `brand-words`, `words-only`; never the text itself); research answers also carry
+`search_hits` (results the answer was based on). Both go to GA4 on `smart_lookup_complete`.
 
 ### 5. Claim checks (rule-based, replaces the all-or-nothing identity gate)
 - A `source_url` not among the retrieved links is removed and the fact is downgraded to "estimated".
@@ -116,3 +126,4 @@ Requests for more usage arrive through the existing contact form email.
 | `SMART_LOOKUP_V2_OPENAI_MODEL` / `_GEMINI_MODEL` | gpt-5.4-mini / gemini-3.5-flash-lite |
 | `SMART_LOOKUP_V2_ESCALATION_DAILY` / `_ESCALATION_IP_DAILY` | 25 / 2 |
 | `SMART_LOOKUP_V2_CACHE_TTL_SECONDS` | 7776000 (90 days) |
+| `SMART_LOOKUP_V2_SECOND_PASS` | on; `off` disables the second search on insufficient answers |

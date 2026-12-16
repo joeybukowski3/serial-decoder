@@ -94,6 +94,8 @@
       clarification_recommended: 1,
       conflict_detected: 1,
       timeout_with_useful_fallback: 1,
+      input_shape: 1,
+      search_hits: 1,
     },
   };
   var sequence = 0;

@@ -165,6 +165,8 @@ test('outcome_reason, year_signal, route_mode and refinement flag are sent; free
     outcome_reason: 'general-guidance',
     year_signal: 'open-ended',
     route_mode: 'general_guidance',
+    input_shape: 'brand-words',
+    search_hits: 7,
     query: 'samsung refrigerator',
     model: 'RF28R7551SR',
     notes: 'free text',
@@ -174,6 +176,8 @@ test('outcome_reason, year_signal, route_mode and refinement flag are sent; free
   assert.equal(params.year_signal, 'open-ended');
   assert.equal(params.route_mode, 'general_guidance', 'underscores in route_mode are preserved');
   assert.equal(params.refinement_of_needs_detail, true);
+  assert.equal(params.input_shape, 'brand-words');
+  assert.equal(params.search_hits, 7);
   for (const forbidden of ['query', 'model', 'notes']) assert.equal(forbidden in params, false, forbidden);
 });
 

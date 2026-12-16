@@ -5,7 +5,8 @@ import { gateQuery } from '../../lib/smart-lookup/v2/gate.js';
 import { checkClaims } from '../../lib/smart-lookup/v2/claims.js';
 import { readV2Mode, shouldUseV2 } from '../../lib/smart-lookup/v2/config.js';
 import { reservePaidLookup, recordSpend } from '../../lib/smart-lookup/v2/limits.js';
-import { handleSmartLookupV2 } from '../../lib/smart-lookup/v2/handler.js';
+import { handleSmartLookupV2, inputShape } from '../../lib/smart-lookup/v2/handler.js';
+import { classifySmartLookupQuery } from '../../lib/smart-lookup/normalize.js';
 import { checkYearPick, needsYearFollowup } from '../../lib/smart-lookup/v2/years.js';
 import { createAgeLookupHandler } from '../../api/age-lookup.js';
 
@@ -250,4 +251,87 @@ test('handler: identified model without a year gets one cited follow-up, never a
   await recordSpend(redis, 5, Date.now());
   await handleSmartLookupV2(req('Dell P2419H'), res(), { env: ENV, redis, fetchImpl: broke.fetchImpl, logger: quiet });
   assert.equal(broke.calls.serper, 0, 'over the daily $ ceiling: no paid calls at all');
+});
+
+test('inputShape describes the input without keeping it', () => {
+  const shape = (q) => inputShape(q, classifySmartLookupQuery(q));
+  assert.equal(shape('00:1A:2B:3C:4D:5E'), 'mac-address');
+  assert.equal(shape('001a2b3c4d5e'), 'mac-address');
+  assert.equal(shape('1234 5678 9012'), 'digits-only');
+  assert.equal(shape('XQ71D0212'), 'code-only');
+  assert.equal(shape('what is XQ71D0212'), 'code-words');
+  assert.equal(shape('old fridge'), 'words-only');
+  assert.equal(inputShape('Dell P2419H', { brand: 'Dell' }), 'brand-code');
+  assert.equal(inputShape('dell monitor', { brand: 'Dell' }), 'brand-words');
+});
+
+const WEAK = { ...ANSWER, result_state: 'insufficient_evidence', identification: {}, facts: [] };
+const RETRY_HIT = { title: 'Dell P2419H specs', link: 'https://retry.example/p2419h', snippet: 'Dell P2419H 24 monitor' };
+const FOUND = { ...ANSWER, facts: [{ field: 'specs', value: '23.8-inch', status: 'verified', source_url: RETRY_HIT.link }, { field: 'other', value: 'x', status: 'verified', source_url: 'https://invented.example/x' }] };
+
+function secondPassFetch({ plan = { query: 'XQ71D0212 model number' }, second = FOUND, firstOrganic = makeFetch.defaultOrganic, geminiReplies = [WEAK, plan, second] } = {}) {
+  const calls = { serper: 0, gemini: 0, openai: 0 };
+  const fetchImpl = async (url) => {
+    const target = String(url);
+    if (target.includes('serper.dev')) {
+      calls.serper += 1;
+      return reply(200, { organic: calls.serper === 1 ? firstOrganic : [RETRY_HIT] });
+    }
+    if (target.includes('api.openai.com')) { calls.openai += 1; return reply(200, { output: [] }); }
+    const text = JSON.stringify(geminiReplies[Math.min(calls.gemini, geminiReplies.length - 1)]);
+    calls.gemini += 1;
+    return reply(200, { candidates: [{ content: { parts: [{ text }] } }], usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 200 } });
+  };
+  return { fetchImpl, calls };
+}
+makeFetch.defaultOrganic = [{ title: 'x', link: 'https://x.example', snippet: '' }, { title: 'a', link: 'https://a.example', snippet: '' }, { title: 'b', link: 'https://b.example', snippet: '' }];
+
+test('second pass: one reformulated search upgrades a failed answer, citing only retrieved links', async () => {
+  const { fetchImpl, calls } = secondPassFetch();
+  const out = res();
+  await handleSmartLookupV2(req('XQ71D0212'), out, { env: { ...ENV, SMART_LOOKUP_V2_YEAR_FOLLOWUP: 'off' }, redis: fakeRedis(), fetchImpl, logger: quiet });
+  assert.deepEqual(calls, { serper: 2, gemini: 3, openai: 0 });
+  assert.equal(out.payload.result_state, 'confirmed_product');
+  assert.equal(out.payload.facts[0].source_url, RETRY_HIT.link);
+  assert.equal(out.payload.facts[1].source_url, null, 'invented link removed');
+  assert.ok(out.payload.sources.some((s) => s.url === RETRY_HIT.link));
+  assert.equal(out.payload.search_hits, 4);
+  assert.equal(out.payload.input_shape, 'code-only');
+});
+
+test('second pass: keeps the first answer when it still finds nothing, and is skipped when not allowed', async () => {
+  const still = secondPassFetch({ second: WEAK });
+  const out = res();
+  await handleSmartLookupV2(req('XQ71D0212'), out, { env: ENV, redis: fakeRedis(), fetchImpl: still.fetchImpl, logger: quiet });
+  assert.deepEqual(still.calls, { serper: 2, gemini: 3, openai: 0 });
+  assert.equal(out.payload.result_state, 'insufficient_evidence');
+  assert.equal(out.payload.search_hits, 3);
+
+  const off = secondPassFetch();
+  await handleSmartLookupV2(req('XQ71D0212'), res(), { env: { ...ENV, SMART_LOOKUP_V2_SECOND_PASS: 'off' }, redis: fakeRedis(), fetchImpl: off.fetchImpl, logger: quiet });
+  assert.deepEqual(off.calls, { serper: 1, gemini: 1, openai: 0 });
+
+  const broke = secondPassFetch();
+  const redis = fakeRedis();
+  await recordSpend(redis, 1.9999, Date.now());
+  await handleSmartLookupV2(req('XQ71D0212'), res(), { env: ENV, redis, fetchImpl: broke.fetchImpl, logger: quiet });
+  assert.deepEqual(broke.calls, { serper: 1, gemini: 1, openai: 0 }, 'no second pass past the daily ceiling');
+
+  const thin = secondPassFetch({ firstOrganic: [], geminiReplies: [{ query: 'XQ71D0212 model number' }, WEAK] });
+  await handleSmartLookupV2(req('XQ71D0212'), res(), { env: ENV, redis: fakeRedis(), fetchImpl: thin.fetchImpl, logger: quiet });
+  assert.deepEqual(thin.calls, { serper: 2, gemini: 2, openai: 0 }, 'thin first results already got their one reformulated query');
+
+  const same = secondPassFetch({ plan: { query: 'xq71d0212' } });
+  await handleSmartLookupV2(req('XQ71D0212'), res(), { env: ENV, redis: fakeRedis(), fetchImpl: same.fetchImpl, logger: quiet });
+  assert.deepEqual(same.calls, { serper: 1, gemini: 2, openai: 0 }, 'no search when the plan repeats the input');
+});
+
+test('responses carry input_shape on every path', async () => {
+  const card = res();
+  await handleSmartLookupV2(req('asdfghjkl'), card, { env: ENV, redis: fakeRedis(), fetchImpl: makeFetch().fetchImpl, logger: quiet });
+  assert.equal(typeof card.payload.input_shape, 'string');
+  const found = res();
+  await handleSmartLookupV2(req('Dell P2419H'), found, { env: ENV, redis: fakeRedis(), fetchImpl: makeFetch().fetchImpl, logger: quiet });
+  assert.equal(found.payload.input_shape, 'brand-code');
+  assert.equal(found.payload.search_hits, 3);
 });
