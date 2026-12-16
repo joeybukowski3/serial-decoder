@@ -4088,7 +4088,6 @@ const sitemapEntries = [
   ['/assistant', 'weekly', '0.7'],
   ['/brands', 'monthly', '0.6'],
   ['/contact', 'yearly', '0.4'],
-  ['/decoder-tool', 'weekly', '0.9'],
   ['/feedback', 'monthly', '0.4'],
   ['/find-model-serial-number', 'monthly', '0.8'],
   ['/how-old-is-my-appliance', 'monthly', '0.9'],

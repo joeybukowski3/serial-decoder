@@ -46,6 +46,8 @@ const approvedSitemapAdditions = [
   '/lennox-history',
   '/goodman-history'
 ];
+// Pages deliberately taken out of the sitemap after the baseline (noindex, follow).
+const approvedSitemapRemovals = ['/decoder-tool'];
 
 function count(html, pattern) {
   return (html.match(pattern) || []).length;
@@ -60,9 +62,12 @@ test('all eight weak-route dispositions are explicit and approval-facing invento
   for (const route of approvedSitemapAdditions) {
     assert.ok(sitemap.includes(`<loc>https://www.decodemyitem.com${route}</loc>`), `${route} is a recorded approved addition and must be present in the sitemap`);
   }
+  for (const route of approvedSitemapRemovals) {
+    assert.ok(!sitemap.includes(`<loc>https://www.decodemyitem.com${route}</loc>`), `${route} is a recorded removal and must be absent from the sitemap`);
+  }
   assert.equal(
     [...sitemap.matchAll(/<loc>/g)].length,
-    BASELINE_INDEXABLE_LOC_COUNT + approvedSitemapAdditions.length,
+    BASELINE_INDEXABLE_LOC_COUNT + approvedSitemapAdditions.length - approvedSitemapRemovals.length,
     'sitemap inventory must equal the baseline plus only the explicitly approved additions above — unexplained growth or shrinkage should fail this test'
   );
 });
