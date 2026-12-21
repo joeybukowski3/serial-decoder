@@ -1172,13 +1172,24 @@ test('Bryant year code 27 in WWYY position returns 2027', () => {
   assert.equal(out.year, '2027');
 });
 
-test('Trane year code 27 returns 2027 not 1927', () => {
+test('Trane reads the year before the week (2010+ YYWW and 2002-2009 YWW)', () => {
   const trane = api.decoderData.hvac.decoders.trane;
-  // PR-1 strict parsing requires the documented leading WWYY digits, so the
-  // fixture uses week 14 instead of the old XX placeholder prefix.
-  const out = trane.decode('1427XXXXXX');
-  assert.ok(out);
-  assert.equal(out.year, '2027');
+  const cases = [
+    ['130313596L', '2013', 'Week 03'],
+    ['10161KEDAA', '2010', 'Week 16'],
+    // Regression: the old WWYY reading returned 2012 for this 2025 serial.
+    ['2512K12345', '2025', 'Week 12'],
+    ['2241A12345', '2022', 'Week 41'],
+    ['91531S41F', '2009', 'Week 15'],
+  ];
+  for (const [serial, year, month] of cases) {
+    const out = trane.decode(serial);
+    assert.ok(out, serial + ' should decode');
+    assert.equal(out.year, year, serial);
+    assert.equal(out.month, month, serial);
+  }
+  // Letter-first 1983-2001 serials are not decoded rather than guessed.
+  assert.equal(trane.decode('R1742DWBF'), null);
 });
 
 test('Lennox modern PPYYM decodes plant/year/month and never returns a week', () => {
@@ -1573,17 +1584,20 @@ test('Trane and American Standard reject malformed serials instead of decoding t
 });
 
 test('Carrier/Trane/American Standard reject implausible far-future year codes', () => {
-  // 1234567890 reads as week 12, year code 34 (2034) — beyond tolerance.
-  for (const brandId of ['carrier', 'trane', 'american_standard']) {
+  // Carrier 1234567890 reads as week 12, year code 34 (2034) — beyond tolerance.
+  assert.equal(api.decoderData.hvac.decoders.carrier.decode('1234567890'), null, 'carrier should reject year 2034');
+  // Trane-family 9912A12345 reads as year 2099 — beyond tolerance.
+  for (const brandId of ['trane', 'american_standard']) {
     const decoder = api.decoderData.hvac.decoders[brandId];
-    assert.equal(decoder.decode('1234567890'), null, brandId + ' should reject year 2034');
+    assert.equal(decoder.decode('9912A12345'), null, brandId + ' should reject year 2099');
   }
 });
 
-test('American Standard still decodes a conforming WWYY serial', () => {
-  const out = api.decoderData.hvac.decoders.american_standard.decode('1419XXXX');
+test('American Standard decodes a conforming Trane-family YYWW serial', () => {
+  const out = api.decoderData.hvac.decoders.american_standard.decode('2241A12345');
   assert.ok(out);
-  assert.equal(out.year, '2019');
+  assert.equal(out.year, '2022');
+  assert.equal(out.month, 'Week 41');
 });
 
 test('Rheem and Ruud HVAC no longer decode GE refrigerator serial GM028928Q', () => {
@@ -1872,7 +1886,7 @@ test('classifyDecodeResult distinguishes complete, incomplete, unsupported, inva
     'complete_success'
   );
   assert.equal(
-    api.classifyDecodeResult(trane.decode('1419XXXX'), trane).status,
+    api.classifyDecodeResult(trane.decode('130313596L'), trane).status,
     'complete_success',
     'legitimate year-only decoders remain clean successes'
   );

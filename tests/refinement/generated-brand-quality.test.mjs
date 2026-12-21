@@ -85,7 +85,7 @@ test('brand pages expose the tested format boundaries that distinguish them', ()
     ['frigidaire-serial-number-lookup.html', [/factory prefix BA/i, /week 05 of 2021/i, /weeks 01 through 53/i]],
     ['maytag-serial-number-lookup.html', [/pre-2006 path/i, /post-2006 path/i, /1999, 2013, or 2043/i]],
     ['kenmore-serial-number-lookup.html', [/prefix 795/i, /LG-built Kenmore/i, /Whirlpool-family fallback/i]],
-    ['trane-serial-number-lookup.html', [/year-only/i, /1427XXXXXX/i, /one-year future tolerance/i]],
+    ['trane-serial-number-lookup.html', [/production week/i, /130313596L/i, /one-year future tolerance/i]],
     ['rheem-serial-number-lookup.html', [/Rheem HVAC/i, /X4502XXXX/i, /water-heater decoder/i]],
     ['asus-serial-number-decoder.html', [/2010-2025/i, /E5N0CV123456/i, /skipping I, O, and Q/i]]
   ]);
@@ -108,7 +108,7 @@ test('worked-example identifiers are tied to repository regression fixtures', ()
     'W10123456',
     '410KR00219',
     'A00843ESC00128',
-    '1427XXXXXX',
+    '130313596L',
     'X4502XXXX',
     'E5N0CV123456',
     'FD8605123456'
