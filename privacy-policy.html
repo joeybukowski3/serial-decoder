@@ -149,7 +149,7 @@
         <div class="static-card">
             <div class="static-card-header">
                 <h1 style="font-size:1.5em;margin:.83em 0">&#128274; Privacy Policy</h1>
-                <p>How we handle data collected through our tools. Last updated: February 27, 2026.</p>
+                <p>How we handle data collected through our tools. Last updated: December 21, 2026.</p>
             </div>
             <div class="static-card-body">
 
@@ -171,8 +171,8 @@
                         <h3>1. Data We Collect</h3>
 
                         <p class="policy-sub">a) Search Inputs</p>
-                        <p>When you use the <strong>Serial Number Decoder</strong>, the serial number and brand you select are processed <strong>entirely within your browser</strong>. No serial number is transmitted to our servers during a successful rule-based decode. If the decoder cannot produce a result, a brief alert is sent to our internal monitoring system containing the brand name, serial number entered, product category, and a failure reason. This is used solely to improve decode accuracy.</p>
-                        <p>When you use <strong>Smart Lookup</strong>, the free-text query you submit (maximum 200 characters) is sent to our server and forwarded to an external AI inference service to generate a response. See the Security &amp; Data Protection tab for full details on how AI providers handle this data.</p>
+                        <p>When you use the <strong>Serial Number Decoder</strong>, the serial number and brand you select are decoded <strong>within your browser</strong>. After each decode, a search log entry is sent to our server containing the brand, serial number and model number you entered, the product category, and whether the decode succeeded. If the decoder cannot produce a result, a brief alert with the same details and a failure reason is also sent to our internal monitoring system. We use this information solely to improve decode accuracy and site features. It does not include your IP address.</p>
+                        <p>When you use <strong>Smart Lookup</strong>, the free-text query you submit (maximum 200 characters) is sent to our server and forwarded to an external AI inference service to generate a response. The exact text you submit is also saved in our search log, with the date and the type of result, so we can improve Smart Lookup. See the Security &amp; Data Protection tab for full details on how AI providers handle this data.</p>
 
                         <p class="policy-sub">b) Contact and Feedback Forms</p>
                         <p>If you use our contact form or submit a decoder error report, we collect the information you voluntarily provide: your name (optional), email address (optional), and your message or feedback. This information is delivered to us via email and is not stored in any application database.</p>
@@ -311,6 +311,11 @@
                                         <td>Smart Lookup query text (cache key)</td>
                                         <td>Upstash Redis</td>
                                         <td><strong>14 days</strong>, then automatically deleted</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Search log (exact Smart Lookup text, or brand, serial and model entered in the decoder)</td>
+                                        <td>Upstash Redis</td>
+                                        <td><strong>90 days</strong>, then automatically deleted</td>
                                     </tr>
                                     <tr>
                                         <td>AI response data (cached result)</td>

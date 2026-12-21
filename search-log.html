@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Search Log | Decode My Item</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f5f7fb; color: #1f2937; }
+    main { max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    .muted { color: #6b7280; font-size: 0.9rem; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); padding: 16px; margin-top: 16px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, select, button { font: inherit; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; }
+    button { background: #2563eb; color: #fff; border-color: #2563eb; cursor: pointer; }
+    button.secondary { background: #fff; color: #2563eb; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+    th { background: #f9fafb; position: sticky; top: 0; }
+    td.q { font-family: ui-monospace, Menlo, monospace; word-break: break-word; }
+    .err { color: #b91c1c; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Search Log</h1>
+  <p class="muted">Exact text visitors typed into Smart Lookup and the serial decoder. Kept 90 days. Times are in your local time zone.</p>
+
+  <form id="login" class="card controls">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Show searches</button>
+    <span id="loginError" class="err"></span>
+  </form>
+
+  <section id="viewer" class="hidden">
+    <div class="card controls">
+      <label>Range
+        <select id="days">
+          <option value="1">Today</option>
+          <option value="7" selected>Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </label>
+      <label>Tool
+        <select id="tool">
+          <option value="">All</option>
+          <option value="smart-lookup">Smart Lookup</option>
+          <option value="serial-decoder">Serial decoder</option>
+        </select>
+      </label>
+      <input id="filter" type="search" placeholder="Filter text">
+      <button id="refresh" type="button" class="secondary">Refresh</button>
+      <button id="download" type="button">Download CSV</button>
+      <span id="count" class="muted"></span>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Time</th><th>Tool</th><th>Exact query</th><th>Brand</th><th>Model</th><th>Category</th><th>Result</th><th>Page</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var entries = [];
+  var password = sessionStorage.getItem('searchLogPassword') || '';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function queryText(e) {
+    return e.tool === 'smart-lookup' ? (e.query || '') : (e.serial || '');
+  }
+
+  function visible() {
+    var tool = $('tool').value;
+    var text = $('filter').value.trim().toLowerCase();
+    return entries.filter(function (e) {
+      if (tool && e.tool !== tool) return false;
+      if (!text) return true;
+      return [queryText(e), e.brand, e.model, e.category, e.outcome].join(' ').toLowerCase().indexOf(text) !== -1;
+    });
+  }
+
+  function cell(value, cls) {
+    var td = document.createElement('td');
+    if (cls) td.className = cls;
+    td.textContent = value || '';
+    return td;
+  }
+
+  function render() {
+    var list = visible();
+    var body = $('rows');
+    body.textContent = '';
+    list.forEach(function (e) {
+      var tr = document.createElement('tr');
+      tr.appendChild(cell(new Date(e.at).toLocaleString()));
+      tr.appendChild(cell(e.tool === 'smart-lookup' ? 'Smart Lookup' : 'Serial decoder'));
+      tr.appendChild(cell(queryText(e), 'q'));
+      tr.appendChild(cell(e.brand));
+      tr.appendChild(cell(e.model));
+      tr.appendChild(cell(e.category));
+      tr.appendChild(cell(e.outcome));
+      tr.appendChild(cell(e.page));
+      body.appendChild(tr);
+    });
+    $('count').textContent = list.length + ' of ' + entries.length + ' searches';
+  }
+
+  function load() {
+    return fetch('/api/alerts?view=search-log&days=' + encodeURIComponent($('days').value), {
+      headers: { Authorization: 'Bearer ' + password },
+      cache: 'no-store',
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) throw new Error(data.error || 'Could not load searches');
+        entries = data.entries || [];
+        sessionStorage.setItem('searchLogPassword', password);
+        $('login').classList.add('hidden');
+        $('viewer').classList.remove('hidden');
+        render();
+      });
+    }).catch(function (err) {
+      sessionStorage.removeItem('searchLogPassword');
+      $('viewer').classList.add('hidden');
+      $('login').classList.remove('hidden');
+      $('loginError').textContent = err.message;
+    });
+  }
+
+  function csvValue(value) {
+    var text = String(value == null ? '' : value);
+    if (/^[=+\-@]/.test(text)) text = "'" + text; // keep spreadsheets from running it as a formula
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+
+  function downloadCsv() {
+    var header = ['time_utc', 'tool', 'exact_query', 'brand', 'model', 'category', 'result', 'page'];
+    var lines = [header.join(',')].concat(visible().map(function (e) {
+      return [e.at, e.tool, queryText(e), e.brand, e.model, e.category, e.outcome, e.page].map(csvValue).join(',');
+    }));
+    var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'searches-' + new Date().toISOString().slice(0, 10) + '.csv';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  $('login').addEventListener('submit', function (event) {
+    event.preventDefault();
+    password = $('password').value;
+    $('loginError').textContent = '';
+    load();
+  });
+  $('days').addEventListener('change', load);
+  $('refresh').addEventListener('click', load);
+  $('tool').addEventListener('change', render);
+  $('filter').addEventListener('input', render);
+  $('download').addEventListener('click', downloadCsv);
+  if (password) load();
+})();
+</script>
+</body>
+</html>

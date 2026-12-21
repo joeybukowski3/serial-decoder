@@ -1498,6 +1498,24 @@
     } catch (_) { /* audit must never affect the result */ }
   }
 
+  // Saves the exact text the visitor typed for the owner's search log.
+  function logSearchQuery(rawQuery, outcome) {
+    try {
+      fetch('/api/alerts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({
+          type: 'search',
+          tool: 'smart-lookup',
+          query: String(rawQuery == null ? '' : rawQuery).slice(0, 300),
+          outcome: outcome,
+          page: window.location.pathname,
+        }),
+      }).catch(function () {});
+    } catch (_) { /* logging must never affect the result */ }
+  }
+
   function fetchJson(url, body, signal) {
     var key = url + '|' + JSON.stringify(body || {});
     if (inflight.has(key)) return inflight.get(key);
@@ -1569,6 +1587,7 @@
         state.age = { status: 'v2', data: data, error: null, copy: null };
         render(query);
         completeV2AnalyticsAttempt(analyticsAttempt, data);
+        logSearchQuery(rawQuery, 'answered');
         return;
       }
       var bucket = classifyAgeOutcome(data);
@@ -1585,12 +1604,14 @@
       render(query);
       acknowledgeRenderedResult(data, rawQuery);
       completeAnalyticsAttempt(analyticsAttempt, data, bucket);
+      logSearchQuery(rawQuery, bucket);
     }).catch(function (error) {
       if (sequence !== state.sequence || error.name === 'AbortError') return;
       clearAgeStageTimers();
       state.age = { status: 'error', data: null, error: null, copy: AGE_OUTCOME_COPY['network-error'] };
       render(query);
       completeAnalyticsAttempt(analyticsAttempt, null, 'network-error');
+      logSearchQuery(rawQuery, 'network-error');
     }).finally(function () {
       if (sequence === state.sequence && state.fingerprint === nextFingerprint) setBusy(false);
     });
