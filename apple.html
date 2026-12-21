@@ -272,7 +272,7 @@
             <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">manage_search</span>
             <h2>Legacy serials versus randomized serials</h2>
           </div>
-          <p>The current decoder has a limited legacy path for 12-character serials: character 4 is treated as a repeating year code and characters 5-6 as a production-week field. Ten-character serials are treated as randomized and do not return a decoded date. A legacy result is still a candidate range, not proof of one exact manufacturing year.</p>
+          <p>Older Apple serials have 12 characters and can be partly read: character 4 is treated as a repeating year code and characters 5-6 as a production-week field. Ten-character serials are treated as randomized and do not return a decoded date. A legacy result is still a candidate range, not proof of one exact manufacturing year.</p>
         </div>
         <div class="bp-section-card">
           <div class="bp-section-card-head">
@@ -331,10 +331,10 @@
           <span class="ex-dot ex-dot-red"></span>
           <span class="ex-dot ex-dot-amber"></span>
           <span class="ex-dot ex-dot-green"></span>
-          <span class="ex-eyebrow">Legacy-format decoder regression</span>
+          <span class="ex-eyebrow">Older 12-character serial</span>
         </div>
         <code class="ex-serial">C02X12ABCDEF</code>
-        <p class="ex-note">The current tested rule reads X as candidate years 2019 or 2029 and reads 12 as the week field. It cannot choose the correct cycle without model-era evidence.</p>
+        <p class="ex-note">The decoder reads X as candidate years 2019 or 2029 and reads 12 as the week field. It cannot choose the correct cycle without model-era evidence.</p>
       </div>
       <div class="ex-terminal">
         <div class="ex-terminal-bar">

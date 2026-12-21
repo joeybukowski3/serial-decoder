@@ -16,14 +16,14 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <title>Trane Serial Number Decoder | Decode My Item</title>
-  <meta name="description" content="Decode modern Trane HVAC serials: the year comes first, then the production week. Covers 2002-present numeric serials, with model/nameplate help when the format differs.">
+  <meta name="description" content="Read the year and production week from a Trane or American Standard serial number. Covers numeric serials from 2002 to today.">
   <link rel="canonical" href="https://www.decodemyitem.com/trane-serial-number-lookup">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Decode My Item">
   <meta property="og:title" content="Trane Serial Number Decoder | Decode My Item">
-  <meta property="og:description" content="Decode modern Trane HVAC serials: the year comes first, then the production week. Covers 2002-present numeric serials, with model/nameplate help when the format differs.">
+  <meta property="og:description" content="Read the year and production week from a Trane or American Standard serial number. Covers numeric serials from 2002 to today.">
   <meta property="og:url" content="https://www.decodemyitem.com/trane-serial-number-lookup">
   <meta property="og:image" content="https://www.decodemyitem.com/assets/decodemyitem-social-preview.png">
   <meta property="og:image:type" content="image/png">
@@ -32,7 +32,7 @@
   <meta property="og:image:alt" content="Decode My Item — Serial Number Decoder &amp; Age Lookup">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Trane Serial Number Decoder | Decode My Item">
-  <meta name="twitter:description" content="Decode modern Trane HVAC serials: the year comes first, then the production week. Covers 2002-present numeric serials, with model/nameplate help when the format differs.">
+  <meta name="twitter:description" content="Read the year and production week from a Trane or American Standard serial number. Covers numeric serials from 2002 to today.">
   <meta name="twitter:image" content="https://www.decodemyitem.com/assets/decodemyitem-social-preview.png">
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="responsive-navigation.css">
@@ -124,21 +124,21 @@
         </span>
 
         <h1 class="bp-hero-title">Trane Serial Number Decoder</h1>
-        <p class="bp-hero-sub">Use this Trane serial number decoder when you already know the brand and want the fastest supported HVAC age path from the rating plate.</p>
+        <p class="bp-hero-sub">Trane writes the year first and the week second. Enter the serial from the nameplate and this page works out which digits are which.</p>
 
         <ol class="bp-steps">
 
           <li class="bp-step">
             <span class="bp-step-num" style="background:#9fcaff20;color:#9fcaff;">1</span>
-            <span>Choose the matching category and brand.</span>
+            <span>Find the nameplate on the outdoor cabinet or behind the furnace door.</span>
           </li>
           <li class="bp-step">
             <span class="bp-step-num" style="background:#9fcaff20;color:#9fcaff;">2</span>
-            <span>Enter the full serial number exactly as printed on the label.</span>
+            <span>Count the characters. Ten means 2010 or later, and nine means 2002 to 2009.</span>
           </li>
           <li class="bp-step">
             <span class="bp-step-num" style="background:#9fcaff20;color:#9fcaff;">3</span>
-            <span>Review the date estimate, notes, and fallback links if the serial does not decode.</span>
+            <span>Enter the full serial, including any letters at the end.</span>
           </li>
         </ol>
 
@@ -151,7 +151,7 @@
 
     <!-- ═══ SUPPORTING INTRO ═══ -->
     <div class="bp-intro-strip">
-      <p>The current decoder supports Trane numeric serials from 2002 on, not every historical Trane serial era. Trane puts the year first and the production week second, so a 10-character serial such as 130313596L reads as 2013, week 03.</p>
+      <p>130313596L was built in 2013, week 03. Read it in the wrong order and you would get 2003, which is an easy way to call a unit ten years older than it is.</p>
     </div>
 
     <!-- ═══ DECODER TOOL ═══ -->
@@ -275,7 +275,7 @@
     <section class="section" id="trane-worked-example">
       <div class="seo-copy-wrap">
         <h2>Verified Trane format example</h2>
-        <p>This sanitized fixture exercises the supported numeric path and its validation boundaries.</p>
+        <p>Four serials showing what is and is not readable.</p>
         <div class="table-wrap">
           <table class="format-table">
             <thead>
@@ -287,24 +287,24 @@
             </thead>
             <tbody>
             <tr>
-              <td>Serial 130313596L</td>
-              <td>Year 13; week 03</td>
-              <td>A 10-character serial: digits 1-2 give 2013 and digits 3-4 give production week 03.</td>
+              <td>130313596L</td>
+              <td>2013, week 03</td>
+              <td>Ten characters, so digits 1-2 are the year and 3-4 are the week. Mid-January 2013.</td>
             </tr>
             <tr>
-              <td>Serial 91531S41F</td>
-              <td>Year 9; week 15</td>
-              <td>A 9-character serial from 2002-2009: digit 1 gives 2009 and digits 2-3 give week 15.</td>
+              <td>91531S41F</td>
+              <td>2009, week 15</td>
+              <td>Nine characters, so digit 1 is the year and 2-3 are the week. Around the second week of April 2009.</td>
             </tr>
             <tr>
-              <td>Serial AB1234567</td>
-              <td>Does not match numeric opening</td>
-              <td>The decoder rejects it rather than misreading digits later in the string as a year.</td>
+              <td>AB1234567</td>
+              <td>No date</td>
+              <td>It starts with letters. Trane used a year letter from about 1983 to 2001, and that system is not covered here.</td>
             </tr>
             <tr>
-              <td>Serial 9912A12345</td>
-              <td>Would imply 2099</td>
-              <td>The decoder rejects a year beyond its supported one-year future tolerance.</td>
+              <td>9912A12345</td>
+              <td>No date</td>
+              <td>It would mean 2099. Recheck the first two digits.</td>
             </tr></tbody>
           </table>
         </div>
@@ -312,8 +312,8 @@
     </section>
     <section class="section" id="trane-supported-boundary">
       <div class="seo-copy-wrap">
-        <h2>What this Trane page does not cover</h2>
-        <p>Trane has used more than one identifier style across product families and eras. Letter-first serials from about 1983-2001 use a year letter and are not decoded here; treat them as unsupported rather than reshaping them to fit the numeric example.</p><p>Use the complete model and serial from each HVAC component. Trane registration and warranty support treat those as separate identifiers, and indoor and outdoor units may need to be researched individually.</p>
+        <h2>American Standard units and older Tranes</h2>
+        <p>American Standard heating and cooling equipment is made by Trane, a link that goes back to American Standard's purchase of the company in 1984. The serials are read the same way, so either badge works here.</p><p>If the serial starts with a letter, the unit is probably from before 2002 and more than 20 years old. For an exact year, a Trane dealer may be able to look up the serial. The <a href="/trane-history">Trane brand history</a> has design clues that help with older equipment.</p>
       </div>
     </section>
 
@@ -327,14 +327,14 @@
             <span class="material-symbols-outlined bp-section-icon" style="color:#9fcaff;">manage_search</span>
             <h2>How to decode a Trane serial number</h2>
           </div>
-          <p>On 10-character serials (2010 on), digits 1-2 are the year and digits 3-4 are the production week (01-53). On 9-character serials (2002-2009), digit 1 is the year and digits 2-3 are the week. The output is a year and production week; it does not claim an exact day. Years beyond the current one-year future tolerance are rejected.</p>
+          <p>A 10-character serial starts with a two-digit year and a two-digit production week. A 9-character serial starts with a single year digit and then the week. Years past a one-year future tolerance are rejected, because they mean a digit was misread.</p>
         </div>
         <div class="bp-section-card">
           <div class="bp-section-card-head">
             <span class="material-symbols-outlined bp-section-icon" style="color:#9fcaff;">category</span>
             <h2>What the model number can tell you</h2>
           </div>
-          <p>The model identifies the component and equipment family. It is useful for manuals, warranty records, and replacement research, but this page does not decode tonnage or manufacture date from the model.</p>
+          <p>The model number identifies the type of equipment and is what a contractor needs for parts or a matching replacement. This page does not read capacity or age from it.</p>
         </div>
       </div>
 
@@ -342,33 +342,33 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#9fcaff;">barcode_scanner</span>
-          <h2>Common Trane serial number formats</h2>
+          <h2>Trane serials by period</h2>
         </div>
         <div class="fmt-cards-grid">
 
       <div class="fmt-card">
         <div class="fmt-card-top">
-          <span class="fmt-label">Trane serials from 2010 on</span>
-          <span class="conf-pill conf-med">~ Moderate to high confidence when the label matches the supported path.</span>
+          <span class="fmt-label">2010 to today</span>
+          <span class="conf-pill conf-high">✓ Reliable on 10-character serials.</span>
         </div>
-        <code class="fmt-serial">YYWW + 6 characters (10 total)</code>
-        <p class="fmt-meaning">Digits 1-2 are the year and digits 3-4 are the production week.</p>
+        <code class="fmt-serial">YYWW, 10 characters</code>
+        <p class="fmt-meaning">2241 at the front means week 41 of 2022.</p>
       </div>
       <div class="fmt-card">
         <div class="fmt-card-top">
-          <span class="fmt-label">Trane serials from 2002-2009</span>
-          <span class="conf-pill conf-med">~ Moderate to high confidence.</span>
+          <span class="fmt-label">2002 to 2009</span>
+          <span class="conf-pill conf-high">✓ Reliable on 9-character serials.</span>
         </div>
-        <code class="fmt-serial">YWW + 6 characters (9 total)</code>
-        <p class="fmt-meaning">Digit 1 is the year (2002-2009) and digits 2-3 are the production week.</p>
+        <code class="fmt-serial">YWW, 9 characters</code>
+        <p class="fmt-meaning">The first digit runs from 2 to 9.</p>
       </div>
       <div class="fmt-card">
         <div class="fmt-card-top">
-          <span class="fmt-label">Older letter-first serials</span>
-          <span class="conf-pill conf-med">~ Unsupported.</span>
+          <span class="fmt-label">About 1983 to 2001</span>
+          <span class="conf-pill conf-med">~ Not covered.</span>
         </div>
-        <code class="fmt-serial">Year letter first (about 1983-2001)</code>
-        <p class="fmt-meaning">Not decoded here. Use the model, nameplate records, or Smart Lookup.</p>
+        <code class="fmt-serial">Starts with a year letter</code>
+        <p class="fmt-meaning">Recognizable by the leading letter, but not decoded here.</p>
       </div>
         </div>
       </div>
@@ -377,7 +377,7 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#9fcaff;">terminal</span>
-          <h2>Trane serial number examples</h2>
+          <h2>Trane serials worked through</h2>
         </div>
         <div class="ex-terminals-grid">
 
@@ -386,20 +386,20 @@
           <span class="ex-dot ex-dot-red"></span>
           <span class="ex-dot ex-dot-amber"></span>
           <span class="ex-dot ex-dot-green"></span>
-          <span class="ex-eyebrow">Verified supported fixture</span>
+          <span class="ex-eyebrow">Ten characters</span>
         </div>
         <code class="ex-serial">130313596L</code>
-        <p class="ex-note">The Trane regression reads 13 as the year and 03 as the week, returning 2013, week 03.</p>
+        <p class="ex-note">13 is 2013 and 03 is the third week of January.</p>
       </div>
       <div class="ex-terminal">
         <div class="ex-terminal-bar">
           <span class="ex-dot ex-dot-red"></span>
           <span class="ex-dot ex-dot-amber"></span>
           <span class="ex-dot ex-dot-green"></span>
-          <span class="ex-eyebrow">Verified 2002-2009 fixture</span>
+          <span class="ex-eyebrow">Nine characters</span>
         </div>
         <code class="ex-serial">91531S41F</code>
-        <p class="ex-note">The Trane regression reads 9 as the year and 15 as the week, returning 2009, week 15.</p>
+        <p class="ex-note">9 is 2009 and 15 is the second week of April.</p>
       </div>
         </div>
       </div>
@@ -408,30 +408,30 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#9fcaff;">pin_drop</span>
-          <h2>Where to find the model and serial number</h2>
+          <h2>Where Trane puts the nameplate</h2>
         </div>
         <div class="loc-cards-grid">
 
       <div class="loc-card">
         <div class="loc-card-head">
           <span class="material-symbols-outlined loc-icon">ac_unit</span>
-          <h3 class="loc-card-title">Outdoor condensers and heat pumps</h3>
+          <h3 class="loc-card-title">Outdoor units</h3>
         </div>
-        <ul class="loc-list"><li>Side cabinet rating plate near service valves</li><li>Exterior panel near refrigerant line connections</li></ul>
+        <ul class="loc-list"><li>Metal plate or sticker on the cabinet, often by the refrigerant connections</li><li>Look low on the panel if plants are in the way</li></ul>
       </div>
       <div class="loc-card">
         <div class="loc-card-head">
           <span class="material-symbols-outlined loc-icon">heat_pump</span>
           <h3 class="loc-card-title">Furnaces</h3>
         </div>
-        <ul class="loc-list"><li>Inside the front service door</li><li>Side cabinet plate near burner or blower area</li></ul>
+        <ul class="loc-list"><li>Inside the upper or lower front door</li><li>Switch off the power before opening it</li></ul>
       </div>
       <div class="loc-card">
         <div class="loc-card-head">
           <span class="material-symbols-outlined loc-icon">heat_pump</span>
-          <h3 class="loc-card-title">Air handlers and indoor units</h3>
+          <h3 class="loc-card-title">Air handlers</h3>
         </div>
-        <ul class="loc-list"><li>Access panel or blower compartment label</li><li>Exterior cabinet sticker near electrical specs</li></ul>
+        <ul class="loc-list"><li>On the front of the cabinet or just inside the access panel</li><li>Attic units may need a phone camera to reach the label</li></ul>
       </div>
         </div>
       </div>
@@ -441,29 +441,29 @@
         <div class="bp-section-card">
           <div class="bp-section-card-head">
             <span class="material-symbols-outlined bp-section-icon" style="color:#9fcaff;">troubleshoot</span>
-            <h2>If the serial number does not decode</h2>
+            <h2>If your Trane serial gives no date</h2>
           </div>
           <ul class="bp-check-list">
 
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Use the full rating-plate serial rather than a partial copied string.</span>
+        <span>Count the characters. The first digits are read differently on 9- and 10-character serials.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Confirm that the product is Trane-family equipment (Trane or American Standard) before assuming the year-first position.</span>
+        <span>Copy the serial line, not the model line above it.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Use the model number to confirm the family after the year is estimated.</span>
+        <span>A leading letter means an older unit that this page does not cover.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Try Smart Lookup if the label is damaged or if the serial does not match the supported Trane structure.</span>
+        <span>Check the coil and the outdoor unit separately, since they are often from different years.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Do not apply appliance-style month/year rules to HVAC serials.</span>
+        <span>If the plate is unreadable, look for an installer's sticker or a permit, or try <a href="/smart-lookup">Smart Lookup</a> with the model.</span>
       </li>
           </ul>
         </div>
@@ -476,45 +476,45 @@
 
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Which Trane format is supported here?</span>
+          <span>How do I find the age of a Trane unit?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>Numeric serials from 2002 on. On 10-character serials digits 1-2 are the year and 3-4 the week; on 9-character serials digit 1 is the year and 2-3 the week.</p></div>
+        <div class="bp-faq-body"><p>On a 10-character serial, the first two digits are the year. On a 9-character serial, the first digit is the last digit of a year from 2002 to 2009.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Does the supported Trane result include a production week?</span>
+          <span>Why did another website give me a different year?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>Yes. The result shows the production year and week (01-53). It does not claim an exact day.</p></div>
+        <div class="bp-faq-body"><p>Some guides read Trane serials as week then year. Trane's own year table puts the year first, and that is the order used here.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Why is an alphabetic Trane serial rejected?</span>
+          <span>Does this work for American Standard?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>It falls outside this bounded numeric path. The tool does not scan later digits and invent a year.</p></div>
+        <div class="bp-faq-body"><p>Yes. American Standard furnaces, air conditioners and heat pumps are made by Trane and use the same serial layout.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Should I combine indoor and outdoor unit serials?</span>
+          <span>My serial starts with a letter. How old is the unit?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>No. Photograph and research each component nameplate separately because a split system can contain components from different production dates.</p></div>
+        <div class="bp-faq-body"><p>Most likely from about 1983 to 2001. A Trane dealer may be able to look up the exact year.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Where does Trane say to find the serial?</span>
+          <span>Should the indoor and outdoor units match?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>Trane identifies the unit nameplate, metal tag, or sticker as the source for registration identifiers.</p></div>
+        <div class="bp-faq-body"><p>Not necessarily. Each has its own nameplate, and it is common to replace one before the other.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>What should I do with an older unsupported Trane format?</span>
+          <span>Is the week in the serial the installation week?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>Keep the full model and serial, check official warranty or manual records, or use Smart Lookup without forcing it into the modern numeric rule.</p></div>
+        <div class="bp-faq-body"><p>No. It is when the unit was built. Installation can follow weeks or months later.</p></div>
       </details>
           </div>
         </div>
@@ -752,11 +752,11 @@
   <script defer src="responsive-navigation.js"></script>
   <script defer src="/serial-refinement-controller.js"></script>
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.decodemyitem.com/trane-serial-number-lookup#webpage","name":"Trane Serial Number Decoder","description":"Decode modern Trane HVAC serials: the year comes first, then the production week. Covers 2002-present numeric serials, with model/nameplate help when the format differs.","url":"https://www.decodemyitem.com/trane-serial-number-lookup","isPartOf":{"@type":"WebSite","@id":"https://www.decodemyitem.com/#website","name":"Decode My Item","url":"https://www.decodemyitem.com"},"about":{"@type":"Thing","name":"Trane Serial Number Decoder"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.decodemyitem.com/trane-serial-number-lookup#webpage","name":"Trane Serial Number Decoder","description":"Read the year and production week from a Trane or American Standard serial number. Covers numeric serials from 2002 to today.","url":"https://www.decodemyitem.com/trane-serial-number-lookup","isPartOf":{"@type":"WebSite","@id":"https://www.decodemyitem.com/#website","name":"Decode My Item","url":"https://www.decodemyitem.com"},"about":{"@type":"Thing","name":"Trane Serial Number Decoder"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://www.decodemyitem.com/trane-serial-number-lookup#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.decodemyitem.com"},{"@type":"ListItem","position":2,"name":"Trane Serial Number Decoder","item":"https://www.decodemyitem.com/trane-serial-number-lookup"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://www.decodemyitem.com/trane-serial-number-lookup#app","name":"Decode My Item Serial Number Decoder","url":"https://www.decodemyitem.com/trane-serial-number-lookup","description":"Trane is preselected. Enter the full HVAC serial number exactly as printed on the rating plate.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.decodemyitem.com/trane-serial-number-lookup#faq","mainEntity":[{"@type":"Question","name":"Which Trane format is supported here?","acceptedAnswer":{"@type":"Answer","text":"Numeric serials from 2002 on. On 10-character serials digits 1-2 are the year and 3-4 the week; on 9-character serials digit 1 is the year and 2-3 the week."}},{"@type":"Question","name":"Does the supported Trane result include a production week?","acceptedAnswer":{"@type":"Answer","text":"Yes. The result shows the production year and week (01-53). It does not claim an exact day."}},{"@type":"Question","name":"Why is an alphabetic Trane serial rejected?","acceptedAnswer":{"@type":"Answer","text":"It falls outside this bounded numeric path. The tool does not scan later digits and invent a year."}},{"@type":"Question","name":"Should I combine indoor and outdoor unit serials?","acceptedAnswer":{"@type":"Answer","text":"No. Photograph and research each component nameplate separately because a split system can contain components from different production dates."}},{"@type":"Question","name":"Where does Trane say to find the serial?","acceptedAnswer":{"@type":"Answer","text":"Trane identifies the unit nameplate, metal tag, or sticker as the source for registration identifiers."}},{"@type":"Question","name":"What should I do with an older unsupported Trane format?","acceptedAnswer":{"@type":"Answer","text":"Keep the full model and serial, check official warranty or manual records, or use Smart Lookup without forcing it into the modern numeric rule."}}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","@id":"https://www.decodemyitem.com/trane-serial-number-lookup#howto","name":"Trane Serial Number Decoder","description":"Choose the matching category and brand. Enter the full serial number exactly as printed on the label. Review the date estimate, notes, and fallback links if the serial does not decode.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Choose the matching category and brand."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Enter the full serial number exactly as printed on the label."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Review the date estimate, notes, and fallback links if the serial does not decode."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.decodemyitem.com/trane-serial-number-lookup#faq","mainEntity":[{"@type":"Question","name":"How do I find the age of a Trane unit?","acceptedAnswer":{"@type":"Answer","text":"On a 10-character serial, the first two digits are the year. On a 9-character serial, the first digit is the last digit of a year from 2002 to 2009."}},{"@type":"Question","name":"Why did another website give me a different year?","acceptedAnswer":{"@type":"Answer","text":"Some guides read Trane serials as week then year. Trane's own year table puts the year first, and that is the order used here."}},{"@type":"Question","name":"Does this work for American Standard?","acceptedAnswer":{"@type":"Answer","text":"Yes. American Standard furnaces, air conditioners and heat pumps are made by Trane and use the same serial layout."}},{"@type":"Question","name":"My serial starts with a letter. How old is the unit?","acceptedAnswer":{"@type":"Answer","text":"Most likely from about 1983 to 2001. A Trane dealer may be able to look up the exact year."}},{"@type":"Question","name":"Should the indoor and outdoor units match?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. Each has its own nameplate, and it is common to replace one before the other."}},{"@type":"Question","name":"Is the week in the serial the installation week?","acceptedAnswer":{"@type":"Answer","text":"No. It is when the unit was built. Installation can follow weeks or months later."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","@id":"https://www.decodemyitem.com/trane-serial-number-lookup#howto","name":"Trane Serial Number Decoder","description":"Find the nameplate on the outdoor cabinet or behind the furnace door. Count the characters. Ten means 2010 or later, and nine means 2002 to 2009. Enter the full serial, including any letters at the end.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Find the nameplate on the outdoor cabinet or behind the furnace door."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Count the characters. Ten means 2010 or later, and nine means 2002 to 2009."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Enter the full serial, including any letters at the end."}]}</script>
 <script type="module" src="/rcv-acv-linkout.js"></script>
 </body>
 </html>

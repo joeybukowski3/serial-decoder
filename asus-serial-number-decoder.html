@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
   <title>ASUS Serial Number Manufacture Date Decoder | Decode My Item</title>
-  <meta name="description" content="Decode supported ASUS serials whose first two characters match the documented 2010-2025 year/month table, with device-specific label and BIOS recovery.">
+  <meta name="description" content="Read the manufacture year and month from an ASUS serial number. Includes the 2010-2025 year-letter table and where to find the serial without the label.">
   <link rel="canonical" href="https://www.decodemyitem.com/asus-serial-number-decoder">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta property="og:locale" content="en_US">
@@ -123,21 +123,21 @@
         </span>
 
         <h1 class="bp-hero-title">ASUS Serial Number Lookup & Model Number Help</h1>
-        <p class="bp-hero-sub">Use this ASUS serial number lookup page when you need to find the label, estimate manufacture date, or move from an ASUS model number into the supported electronics decoder path.</p>
+        <p class="bp-hero-sub">The first two characters of an ASUS serial number are the year and the month it was made. Enter the serial to read them, or use the help below to find it.</p>
 
         <ol class="bp-steps">
 
           <li class="bp-step">
             <span class="bp-step-num" style="background:#c084fc20;color:#c084fc;">1</span>
-            <span>Use the electronics tab with ASUS selected.</span>
+            <span>Find the serial number on the label, the box or in the BIOS.</span>
           </li>
           <li class="bp-step">
             <span class="bp-step-num" style="background:#c084fc20;color:#c084fc;">2</span>
-            <span>Enter the full serial number from the laptop, motherboard, desktop, or monitor label.</span>
+            <span>Enter all of it. Serials shorter than 10 characters are not accepted.</span>
           </li>
           <li class="bp-step">
             <span class="bp-step-num" style="background:#c084fc20;color:#c084fc;">3</span>
-            <span>Use the model number when you need device-family or warranty-style identification context.</span>
+            <span>Use the model name for drivers, parts and specifications.</span>
           </li>
         </ol>
 
@@ -150,7 +150,7 @@
 
     <!-- ═══ SUPPORTING INTRO ═══ -->
     <div class="bp-intro-strip">
-      <p>This page targets ASUS electronics, not appliances. The supported table currently covers year codes A through S for 2010-2025, skipping I, O, and Q, and accepts month codes 1-9 plus A-C.</p>
+      <p>The table covers year letters A through S for 2010-2025, skipping I, O, and Q. A laptop with a serial starting N3 was made in March 2022.</p>
     </div>
 
     <!-- ═══ DECODER TOOL ═══ -->
@@ -261,10 +261,91 @@
       </div>
     </div>
 
+    <section class="section" id="asus-year-letters">
+      <div class="seo-copy-wrap">
+        <h2>ASUS year letters</h2>
+        <p>One letter for each year. If your first character is not listed, the device may be from before 2010 or after 2025, and this page will not guess.</p>
+        <div class="table-wrap">
+          <table class="format-table">
+            <thead>
+              <tr>
+                <th>First character</th>
+                <th>Possible years</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>A</td>
+              <td>2010</td>
+            </tr>
+            <tr>
+              <td>B</td>
+              <td>2011</td>
+            </tr>
+            <tr>
+              <td>C</td>
+              <td>2012</td>
+            </tr>
+            <tr>
+              <td>D</td>
+              <td>2013</td>
+            </tr>
+            <tr>
+              <td>E</td>
+              <td>2014</td>
+            </tr>
+            <tr>
+              <td>F</td>
+              <td>2015</td>
+            </tr>
+            <tr>
+              <td>G</td>
+              <td>2016</td>
+            </tr>
+            <tr>
+              <td>H</td>
+              <td>2017</td>
+            </tr>
+            <tr>
+              <td>J</td>
+              <td>2018</td>
+            </tr>
+            <tr>
+              <td>K</td>
+              <td>2019</td>
+            </tr>
+            <tr>
+              <td>L</td>
+              <td>2020</td>
+            </tr>
+            <tr>
+              <td>M</td>
+              <td>2021</td>
+            </tr>
+            <tr>
+              <td>N</td>
+              <td>2022</td>
+            </tr>
+            <tr>
+              <td>P</td>
+              <td>2023</td>
+            </tr>
+            <tr>
+              <td>R</td>
+              <td>2024</td>
+            </tr>
+            <tr>
+              <td>S</td>
+              <td>2025</td>
+            </tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
     <section class="section" id="asus-worked-example">
       <div class="seo-copy-wrap">
         <h2>Verified ASUS serial example</h2>
-        <p>This fixture exercises the exact validation and character positions used by the current electronics decoder.</p>
+        <p>Only the first two characters matter for the date.</p>
         <div class="table-wrap">
           <table class="format-table">
             <thead>
@@ -277,18 +358,18 @@
             <tbody>
             <tr>
               <td>Serial E5N0CV123456</td>
-              <td>Character 1 E; character 2 5</td>
-              <td>The supported table maps E to 2014 and 5 to May.</td>
+              <td>E = 2014, 5 = May</td>
+              <td>The device was made in May 2014.</td>
             </tr>
             <tr>
-              <td>Remaining characters</td>
-              <td>Not used for the date result</td>
-              <td>They still remain part of the complete identifier and should be preserved for support or warranty lookup.</td>
+              <td>The other ten characters</td>
+              <td>Product and unit codes</td>
+              <td>ASUS needs them for warranty checks, so record the whole serial.</td>
             </tr>
             <tr>
-              <td>Short AB1234567</td>
-              <td>Below supported length</td>
-              <td>The decoder rejects it instead of returning a date from the first two characters alone.</td>
+              <td>Short code AB1234567</td>
+              <td>No date</td>
+              <td>Nine characters is too short. It is probably a different number from the label.</td>
             </tr></tbody>
           </table>
         </div>
@@ -296,8 +377,8 @@
     </section>
     <section class="section" id="asus-identifier-recovery">
       <div class="seo-copy-wrap">
-        <h2>Recovering an ASUS serial without guessing</h2>
-        <p>ASUS documents several recovery paths: the product label, packaging box, warranty card, BIOS or system information, and MyASUS on supported devices. Motherboards, graphics cards, notebooks, desktops, monitors, and phones do not all expose the identifier in the same place.</p><p>If the first year code is outside the current 2010-2025 table, this tool returns unsupported. Use the complete model and official ASUS records rather than extending the letter sequence by assumption.</p>
+        <h2>Finding the serial when the label is gone</h2>
+        <p>Laptop labels rub off, and motherboard stickers end up behind other parts. ASUS also shows the serial in the BIOS or system information screen, in the MyASUS app on supported devices, on the retail box and on the warranty card.</p><p>On Windows, open Command Prompt and type <code>wmic bios get serialnumber</code>. On newer versions without that command, use PowerShell and type <code>(Get-CimInstance Win32_BIOS).SerialNumber</code>. Self-built PCs often return a blank or generic value.</p>
       </div>
     </section>
 
@@ -311,14 +392,14 @@
             <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">manage_search</span>
             <h2>How to decode an ASUS serial number</h2>
           </div>
-          <p>The supported ASUS serial path uses character 1 for the year code and character 2 for the month code. Month values usually run 1-9 for January through September, then A, B, and C for October through December.</p>
+          <p>The first character is the year letter. The second is the month: 1 to 9 for January to September, then A for October, B for November and C for December. Letters are not reused, so a match gives one date.</p>
         </div>
         <div class="bp-section-card">
           <div class="bp-section-card-head">
             <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">category</span>
             <h2>What the model number can tell you</h2>
           </div>
-          <p>The ASUS model number is useful for product-family identification, laptop series lookup, motherboard platform research, and warranty/support-style device matching when the serial result alone is not enough for a final conclusion.</p>
+          <p>The model name, such as a VivoBook or ROG code, is what ASUS support pages are organized by. It tells you the hardware and roughly when the line launched. The serial tells you when your own unit was built.</p>
         </div>
       </div>
 
@@ -326,33 +407,33 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">barcode_scanner</span>
-          <h2>Common ASUS serial number formats</h2>
+          <h2>The parts of an ASUS serial</h2>
         </div>
         <div class="fmt-cards-grid">
 
       <div class="fmt-card">
         <div class="fmt-card-top">
-          <span class="fmt-label">ASUS laptop serials</span>
-          <span class="conf-pill conf-med">~ Moderate confidence. Use model family to confirm full year.</span>
+          <span class="fmt-label">Character 1</span>
+          <span class="conf-pill conf-high">✓ Reliable for listed letters.</span>
         </div>
-        <code class="fmt-serial">Year code in character 1; month code in character 2</code>
-        <p class="fmt-meaning">The supported path reads the opening year and month code directly from the serial.</p>
+        <code class="fmt-serial">Year letter, A to S</code>
+        <p class="fmt-meaning">A is 2010 and S is 2025.</p>
       </div>
       <div class="fmt-card">
         <div class="fmt-card-top">
-          <span class="fmt-label">ASUS motherboard serials</span>
-          <span class="conf-pill conf-med">~ Moderate confidence.</span>
+          <span class="fmt-label">Character 2</span>
+          <span class="conf-pill conf-high">✓ Reliable month.</span>
         </div>
-        <code class="fmt-serial">Same opening year/month code logic</code>
-        <p class="fmt-meaning">Motherboards often rely on the same supported ASUS opening-code structure.</p>
+        <code class="fmt-serial">Month, 1-9 then A-C</code>
+        <p class="fmt-meaning">9 is September, A is October.</p>
       </div>
       <div class="fmt-card">
         <div class="fmt-card-top">
-          <span class="fmt-label">ASUS desktops and displays</span>
-          <span class="conf-pill conf-med">~ Moderate confidence.</span>
+          <span class="fmt-label">Characters 3 onward</span>
+          <span class="conf-pill conf-med">~ Not used for age.</span>
         </div>
-        <code class="fmt-serial">Same opening year/month code logic</code>
-        <p class="fmt-meaning">The model number is still useful for product-family identification and warranty-style lookup after the serial age estimate.</p>
+        <code class="fmt-serial">Product and unit codes</code>
+        <p class="fmt-meaning">Kept for warranty and support.</p>
       </div>
         </div>
       </div>
@@ -361,7 +442,7 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">terminal</span>
-          <h2>ASUS serial number examples</h2>
+          <h2>An ASUS serial worked through</h2>
         </div>
         <div class="ex-terminals-grid">
 
@@ -370,10 +451,10 @@
           <span class="ex-dot ex-dot-red"></span>
           <span class="ex-dot ex-dot-amber"></span>
           <span class="ex-dot ex-dot-green"></span>
-          <span class="ex-eyebrow">Verified supported fixture</span>
+          <span class="ex-eyebrow">Twelve characters</span>
         </div>
         <code class="ex-serial">E5N0CV123456</code>
-        <p class="ex-note">Character 1 E resolves to 2014 and character 2 5 resolves to May.</p>
+        <p class="ex-note">E is 2014 and 5 is May, so May 2014.</p>
       </div>
         </div>
       </div>
@@ -382,30 +463,30 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">pin_drop</span>
-          <h2>Where to find the model and serial number</h2>
+          <h2>Where ASUS puts the serial number</h2>
         </div>
         <div class="loc-cards-grid">
 
       <div class="loc-card">
         <div class="loc-card-head">
           <span class="material-symbols-outlined loc-icon">laptop</span>
-          <h3 class="loc-card-title">ASUS laptops</h3>
+          <h3 class="loc-card-title">Laptops</h3>
         </div>
-        <ul class="loc-list"><li>Bottom case label on most notebooks</li><li>System information, BIOS, or the original box when the underside label is worn</li></ul>
+        <ul class="loc-list"><li>Sticker on the underside</li><li>BIOS screen or MyASUS if the sticker is worn</li></ul>
       </div>
       <div class="loc-card">
         <div class="loc-card-head">
           <span class="material-symbols-outlined loc-icon">label</span>
-          <h3 class="loc-card-title">ASUS motherboards</h3>
+          <h3 class="loc-card-title">Motherboards and graphics cards</h3>
         </div>
-        <ul class="loc-list"><li>Board sticker near the edge or slots</li><li>Retail box barcode label if the board is already installed</li></ul>
+        <ul class="loc-list"><li>Barcode sticker on the board</li><li>End label of the retail box</li></ul>
       </div>
       <div class="loc-card">
         <div class="loc-card-head">
           <span class="material-symbols-outlined loc-icon">label</span>
-          <h3 class="loc-card-title">ASUS desktops and displays</h3>
+          <h3 class="loc-card-title">Desktops and monitors</h3>
         </div>
-        <ul class="loc-list"><li>Rear or side chassis label</li><li>Underside or stand-mount label on some monitors and all-in-ones</li></ul>
+        <ul class="loc-list"><li>Back or side of the case</li><li>Behind the monitor, near the ports or stand</li></ul>
       </div>
         </div>
       </div>
@@ -415,29 +496,25 @@
         <div class="bp-section-card">
           <div class="bp-section-card-head">
             <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">troubleshoot</span>
-            <h2>If the serial number does not decode</h2>
+            <h2>If your ASUS serial gives no date</h2>
           </div>
           <ul class="bp-check-list">
 
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Use the ASUS model number alongside the serial when the full year still needs product-era context.</span>
+        <span>Check the length. A full serial has at least 10 characters.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Do not route ASUS hardware through appliance pages or appliance serial logic.</span>
+        <span>Look again at the first character. ASUS does not use I, O or Q, so those are likely a 1 or a 0 misread.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Try Smart Lookup if the serial label is worn, missing, or blocked by a mounted display or installed motherboard.</span>
+        <span>Make sure you have the serial and not a part number or a Windows product key.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Capture the full serial because the opening year and month codes depend on the first two characters.</span>
-      </li>
-      <li class="bp-check-item">
-        <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Keep warranty/support-style lookup separate from manufacture-date estimation when documentation requires both.</span>
+        <span>Phones and some accessories may use a different layout. The model name in <a href="/smart-lookup">Smart Lookup</a> is a better route.</span>
       </li>
           </ul>
         </div>
@@ -450,45 +527,45 @@
 
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Which ASUS year codes are supported?</span>
+          <span>How do I check when my ASUS laptop was made?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>The current table covers A through S for 2010-2025 while skipping I, O, and Q. Codes beyond that table are not extrapolated.</p></div>
+        <div class="bp-faq-body"><p>Find the serial number and look at the first two characters. The letter is the year and the next character is the month.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>How are October, November, and December represented?</span>
+          <span>What does the letter S mean at the start of an ASUS serial?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>The supported second-character month table uses A for October, B for November, and C for December after numeric months 1-9.</p></div>
+        <div class="bp-faq-body"><p>2025. It is the latest letter in the table on this page.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Why is a nine-character ASUS string rejected?</span>
+          <span>Is there a letter for 2026?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>The current decoder requires at least ten alphanumeric characters before it reads the opening year and month codes.</p></div>
+        <div class="bp-faq-body"><p>Probably, but it has not been confirmed, so it is not included. A date will only be shown for letters that are known.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Where can a notebook serial be recovered?</span>
+          <span>Can I find the serial without turning the laptop over?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>ASUS identifies the product label, packaging, warranty card, BIOS or system information, and MyASUS as supported recovery locations.</p></div>
+        <div class="bp-faq-body"><p>Yes. Check the BIOS, the MyASUS app or the original box.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Does the model number provide the manufacture date?</span>
+          <span>Does the manufacture date affect the warranty?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>No. It identifies the device family and supports research, but the date result on this page comes from a supported serial format.</p></div>
+        <div class="bp-faq-body"><p>ASUS usually bases coverage on the purchase date, so keep the receipt. ASUS's own warranty checker gives the definite answer.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Does this page cover ASUS appliances?</span>
+          <span>Why is my 9-character code rejected?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>No. It is limited to supported ASUS electronics such as notebooks, desktops, motherboards, and monitors.</p></div>
+        <div class="bp-faq-body"><p>ASUS serials on supported devices have at least 10 characters. A shorter code is normally a different identifier.</p></div>
       </details>
           </div>
         </div>
@@ -729,8 +806,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.decodemyitem.com/asus-serial-number-decoder#webpage","name":"ASUS Serial Number Lookup & Model Number Help","description":"Use ASUS serial number lookup, ASUS model number lookup, and ASUS laptop serial number guidance to estimate manufacture date and identify supported ASUS device families.","url":"https://www.decodemyitem.com/asus-serial-number-decoder","isPartOf":{"@type":"WebSite","@id":"https://www.decodemyitem.com/#website","name":"Decode My Item","url":"https://www.decodemyitem.com"},"about":{"@type":"Thing","name":"ASUS Serial Number Lookup & Model Number Help"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://www.decodemyitem.com/asus-serial-number-decoder#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.decodemyitem.com"},{"@type":"ListItem","position":2,"name":"ASUS Serial Number Lookup & Model Number Help","item":"https://www.decodemyitem.com/asus-serial-number-decoder"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://www.decodemyitem.com/asus-serial-number-decoder#app","name":"Decode My Item Serial Number Decoder","url":"https://www.decodemyitem.com/asus-serial-number-decoder","description":"ASUS is preselected. Enter the full ASUS serial number exactly as shown on the device label.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.decodemyitem.com/asus-serial-number-decoder#faq","mainEntity":[{"@type":"Question","name":"Which ASUS year codes are supported?","acceptedAnswer":{"@type":"Answer","text":"The current table covers A through S for 2010-2025 while skipping I, O, and Q. Codes beyond that table are not extrapolated."}},{"@type":"Question","name":"How are October, November, and December represented?","acceptedAnswer":{"@type":"Answer","text":"The supported second-character month table uses A for October, B for November, and C for December after numeric months 1-9."}},{"@type":"Question","name":"Why is a nine-character ASUS string rejected?","acceptedAnswer":{"@type":"Answer","text":"The current decoder requires at least ten alphanumeric characters before it reads the opening year and month codes."}},{"@type":"Question","name":"Where can a notebook serial be recovered?","acceptedAnswer":{"@type":"Answer","text":"ASUS identifies the product label, packaging, warranty card, BIOS or system information, and MyASUS as supported recovery locations."}},{"@type":"Question","name":"Does the model number provide the manufacture date?","acceptedAnswer":{"@type":"Answer","text":"No. It identifies the device family and supports research, but the date result on this page comes from a supported serial format."}},{"@type":"Question","name":"Does this page cover ASUS appliances?","acceptedAnswer":{"@type":"Answer","text":"No. It is limited to supported ASUS electronics such as notebooks, desktops, motherboards, and monitors."}}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","@id":"https://www.decodemyitem.com/asus-serial-number-decoder#howto","name":"ASUS Serial Number Lookup & Model Number Help","description":"Use the electronics tab with ASUS selected. Enter the full serial number from the laptop, motherboard, desktop, or monitor label. Use the model number when you need device-family or warranty-style identification context.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Use the electronics tab with ASUS selected."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Enter the full serial number from the laptop, motherboard, desktop, or monitor label."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Use the model number when you need device-family or warranty-style identification context."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.decodemyitem.com/asus-serial-number-decoder#faq","mainEntity":[{"@type":"Question","name":"How do I check when my ASUS laptop was made?","acceptedAnswer":{"@type":"Answer","text":"Find the serial number and look at the first two characters. The letter is the year and the next character is the month."}},{"@type":"Question","name":"What does the letter S mean at the start of an ASUS serial?","acceptedAnswer":{"@type":"Answer","text":"2025. It is the latest letter in the table on this page."}},{"@type":"Question","name":"Is there a letter for 2026?","acceptedAnswer":{"@type":"Answer","text":"Probably, but it has not been confirmed, so it is not included. A date will only be shown for letters that are known."}},{"@type":"Question","name":"Can I find the serial without turning the laptop over?","acceptedAnswer":{"@type":"Answer","text":"Yes. Check the BIOS, the MyASUS app or the original box."}},{"@type":"Question","name":"Does the manufacture date affect the warranty?","acceptedAnswer":{"@type":"Answer","text":"ASUS usually bases coverage on the purchase date, so keep the receipt. ASUS's own warranty checker gives the definite answer."}},{"@type":"Question","name":"Why is my 9-character code rejected?","acceptedAnswer":{"@type":"Answer","text":"ASUS serials on supported devices have at least 10 characters. A shorter code is normally a different identifier."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","@id":"https://www.decodemyitem.com/asus-serial-number-decoder#howto","name":"ASUS Serial Number Lookup & Model Number Help","description":"Find the serial number on the label, the box or in the BIOS. Enter all of it. Serials shorter than 10 characters are not accepted. Use the model name for drivers, parts and specifications.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Find the serial number on the label, the box or in the BIOS."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Enter all of it. Serials shorter than 10 characters are not accepted."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Use the model name for drivers, parts and specifications."}]}</script>
 <script type="module" src="/rcv-acv-linkout.js"></script>
 </body>
 </html>

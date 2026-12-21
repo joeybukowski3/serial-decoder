@@ -62,7 +62,7 @@ test('narrowed pages expose accurate recovery actions and working FAQs', async (
 
   await page.goto(`${baseUrl}/dryer-serial-number.html`, { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('link', { name: 'Choose Dryer Brand' })).toBeVisible();
-  await expect(page.getByText(/does not publish a fabricated cross-brand worked example/i)).toBeVisible();
+  await expect(page.getByText(/no worked serial on this page because each dryer brand uses its own layout/i)).toBeVisible();
   await expect(page.locator('.ex-terminal')).toHaveCount(0);
 
   await page.goto(`${baseUrl}/rheem-serial-number-lookup.html`, { waitUntil: 'domcontentloaded' });
