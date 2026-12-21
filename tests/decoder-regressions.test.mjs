@@ -1911,7 +1911,9 @@ test('classifyDecodeResult distinguishes complete, incomplete, unsupported, inva
 
 test('decode pipeline only emits decode_success for complete classified results', () => {
   const src = fs.readFileSync('script.js', 'utf8');
-  assert.match(src, /classifyDecodeResult\(e,p\)/);
+  // The decode call goes through the look-alike swap helper, which classifies every reading it returns.
+  assert.match(src, /e=__lk\.result,t=__lk\.classification/);
+  assert.match(src, /classification:classifyDecodeResult\(r,p\)/);
   assert.match(src, /"complete_success"===t\.status\?trackAnalyticsEvent\("decode_success"/);
   assert.match(src, /classification:t\.status/);
 });
@@ -2406,4 +2408,18 @@ test('Vizio model-year letters cover 2015-2018 (C-F)', () => {
   assert.equal(vizio.decode('D24hn-D1').year, '2016');
   assert.equal(vizio.decode('E55-E2').year, '2017');
   assert.equal(vizio.decode('P65-F1').year, '2018');
+});
+
+test('serial look-alike swaps apply only when exactly one reading fits the format', () => {
+  const { lg, ge, samsung } = api.decoderData.appliances.decoders;
+  const lgSwap = api.decodeWithLookalikeSwaps(lg, '5O3KWXX12345', '');
+  assert.equal(lgSwap.result.month, 'March');
+  assert.deepEqual(plain(lgSwap.result.lookalikeSwap), { serial: '503KWXX12345', from: 'O', to: '0', position: 2 });
+  assert.match(lgSwap.result.notes, /^Serial read as 503KWXX12345/);
+  assert.equal(api.decodeWithLookalikeSwaps(ge, '0M028928Q', '').result.month, 'February');
+  // A serial that already fits is never changed.
+  assert.equal(api.decodeWithLookalikeSwaps(ge, 'GM028928Q', '').result.lookalikeSwap, undefined);
+  assert.equal(api.decodeWithLookalikeSwaps(samsung, '0B4K4AKG3O0123L', '').result.lookalikeSwap, undefined);
+  // No single swap fits: the original failure stands.
+  assert.equal(api.decodeWithLookalikeSwaps(api.decoderData.appliances.decoders.whirlpool, 'K5170794', '').classification.status, 'unsupported');
 });

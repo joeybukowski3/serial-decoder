@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lookupModelProduction } from '../../lib/model-era-lookup.js';
+import { lookupModelProduction, lookupTvModelYear } from '../../lib/model-era-lookup.js';
 
 const loggedCases = [
   { brand: 'GE', model: 'PFD87ESPV0RS', candidates: [1977, 1989, 2001, 2013, 2025], expected: [2025] },
@@ -47,4 +47,23 @@ test('a concrete model requires exact identity and reports medium confidence', a
 test('brand mismatch and an unapproved one-edit near-match return null', async () => {
   assert.equal(await lookupModelProduction('Samsung', 'PFD87ESPVRS', [2013, 2025]), null);
   assert.equal(await lookupModelProduction('GE', 'GFW850SPNXDG', [1984, 1996, 2008, 2020]), null);
+});
+
+test('TV model-year codes settle the serial decade for electronics only', async () => {
+  const now = Date.UTC(2026, 11, 21);
+  assert.deepEqual(lookupTvModelYear('Samsung (TVs)', 'QN65Q80T', [2000, 2020], 'electronics', now).narrowedYears, [2020]);
+  assert.deepEqual(lookupTvModelYear('LG (TVs)', 'OLED65C1PUB', [2011, 2021], 'electronics', now).narrowedYears, [2021]);
+  assert.deepEqual(lookupTvModelYear('LG', '55UR8000AUA', [2013, 2023], 'electronics', now).narrowedYears, [2023]);
+  assert.deepEqual(lookupTvModelYear('Sony', 'XR-65A80L', [2003, 2023], 'electronics', now).narrowedYears, [2023]);
+  assert.equal(lookupTvModelYear('Samsung', 'QN65Q80T', [2000, 2020], 'appliances', now), null);
+  assert.equal(lookupTvModelYear('Samsung', 'RF28R7351SR', [2006, 2016, 2026], 'electronics', now), null);
+  // LG OLED digit 6 names 2016 or 2026: neither decade is claimed.
+  assert.equal(lookupTvModelYear('LG', 'OLED65C6P', [2016, 2026], 'electronics', now), null);
+});
+
+test('the TV model-year code is only a fallback after the local database', async () => {
+  const tv = await lookupModelProduction('Samsung (TVs)', 'QN65Q80T', [2000, 2020], 'electronics');
+  assert.equal(tv.matchType, 'model-year-code');
+  assert.equal(tv.productionStartYear, 2020);
+  assert.equal(await lookupModelProduction('Samsung (TVs)', 'QN65Q80T', [2000, 2020]), null);
 });

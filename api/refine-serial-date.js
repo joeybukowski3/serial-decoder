@@ -502,7 +502,7 @@ export function createRefineSerialDateHandler(dependencies = {}) {
 
       let modelProduction = null;
       try {
-        modelProduction = await modelProductionLookup(input.brand, input.model, workingCandidateYears);
+        modelProduction = await modelProductionLookup(input.brand, input.model, workingCandidateYears, input.category);
       } catch (_) {
         modelProduction = null;
       }
