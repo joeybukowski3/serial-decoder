@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import vm from 'vm';
 import { fileURLToPath } from 'url';
 import { ensureRcvAcvAssets } from '../lib/rcv-acv-asset-tags.js';
 
@@ -345,6 +346,21 @@ function renderOrderedSteps(items) {
             <li><span class="how-list-index">${index + 1}</span><span>${item}</span></li>`).join('');
 }
 
+// Year-code tables come from decoder-data.js so the page and the tool cannot disagree.
+// Years later than the last reachable year are left out. Raise this once a year.
+const LAST_REACHABLE_YEAR = 2027;
+
+function yearCodeRows(section) {
+  const sandbox = vm.createContext({ window: {} });
+  vm.runInContext(`${fs.readFileSync(path.join(root, 'decoder-data.js'), 'utf8')}\n;globalThis.__decoderData = decoderData;`, sandbox);
+  const { yearMap } = sandbox.__decoderData[section.category].decoders[section.brand];
+  const maxYear = section.maxYear || LAST_REACHABLE_YEAR;
+  return Object.entries(yearMap)
+    .map(([code, years]) => [code, String(years).split('/').filter((year) => Number(year) <= maxYear)])
+    .filter(([, years]) => years.length)
+    .sort((a, b) => a[1][0] - b[1][0]);
+}
+
 function renderExtraSections(sections = []) {
   return sections.map((section) => {
     const sectionId = section.id ? ` id="${section.id}"` : '';
@@ -387,6 +403,31 @@ function renderExtraSections(sections = []) {
               </tr>
             </thead>
             <tbody>${renderInfoRows(section.rows)}</tbody>
+          </table>
+        </div>
+      </div>
+    </section>`;
+    }
+
+    if (section.type === 'year-codes') {
+      return `
+    <section class="section"${sectionId}>
+      <div class="seo-copy-wrap">
+        <h2>${section.title}</h2>
+        <p>${section.intro}</p>
+        <div class="table-wrap">
+          <table class="format-table">
+            <thead>
+              <tr>
+                <th>${section.codeLabel}</th>
+                <th>Possible years</th>
+              </tr>
+            </thead>
+            <tbody>${yearCodeRows(section).map(([code, years]) => `
+            <tr>
+              <td>${code}</td>
+              <td>${years.join(', ')}</td>
+            </tr>`).join('')}</tbody>
           </table>
         </div>
       </div>
@@ -1833,7 +1874,7 @@ const pages = [
     decodeSectionTitle: 'What the serial number can tell you',
     decodeSectionBody: 'A refrigerator serial number is only meaningful after the manufacturer is known. Supported Whirlpool, GE, LG, Samsung, Frigidaire, Bosch, and OEM-routed Kenmore paths use different positions and return different levels of precision.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The model number identifies the refrigerator family and may expose the original manufacturer on a private-label unit. It can also narrow an ambiguous serial cycle when the repository has matching model-era evidence.',
+    modelSectionBody: 'The model number identifies the refrigerator family and may expose the original manufacturer on a private-label unit. It can also narrow an ambiguous serial cycle when the model\'s production years are known.',
     preGridSections: [
       {
         type: 'copy-block',
@@ -1848,7 +1889,7 @@ const pages = [
         type: 'table',
         id: 'refrigerator-verified-examples',
         title: 'Verified refrigerator examples',
-        intro: 'These sanitized examples are tied to current regression fixtures and show why model context matters.',
+        intro: 'Two real label formats that show why the model number matters.',
         rows: [
           { field: 'Frigidaire BA10515647', meaning: 'Year digit 1; production week 05', why: 'Serial alone allows 1991, 2001, 2011, or 2021. Model FFTR2045VS0 narrows the tested result to week 05 of 2021.' },
           { field: 'Kenmore model prefix 795 + LG serial 410KR00219', meaning: '795 routes to LG; opening 4 + 10', why: 'The route returns October with candidate years 2004, 2014, or 2024 until model-era evidence selects a decade.' }
@@ -1916,7 +1957,7 @@ const pages = [
     decoderIntro: 'Select the washer brand and enter the serial exactly as shown.',
     decoderPlaceholder: 'Enter washer serial number',
     decodeSectionTitle: 'What the serial number can tell you',
-    decodeSectionBody: 'After the washer brand is selected, supported paths may return a production week, month, or repeating set of candidate years. A result is not exact when the manufacturer reuses its year code.',
+    decodeSectionBody: 'After the washer brand is selected, the decoder may return a production week, month, or repeating set of candidate years. A result is not exact when the manufacturer reuses its year code.',
     modelSectionTitle: 'What the model number can tell you',
     modelSectionBody: 'The model number distinguishes washer platform and OEM. It is especially important for Kenmore routing, Maytag pre/post-2006 logic, and model-assisted narrowing of an LG or Whirlpool-family year cycle.',
     preGridSections: [
@@ -1933,7 +1974,7 @@ const pages = [
         type: 'table',
         id: 'washer-verified-example',
         title: 'Verified washer example',
-        intro: 'The regression fixture below demonstrates a serial cycle that becomes useful only when the washer model is also available.',
+        intro: 'This serial matches several years until the washer\'s model number is added.',
         rows: [
           { field: 'LG 412TATG1H105', meaning: 'Opening 4 = candidate year; 12 = December', why: 'Serial-only candidates are 2004, 2014, or 2024. Model WM3470HWA narrows the tested result to December 2014.' },
           { field: 'LG model WM3470HWA', meaning: 'Front-load washer family context', why: 'The model is supporting evidence for the decade; it is not substituted into the serial decoder.' }
@@ -2010,7 +2051,7 @@ const pages = [
         title: 'Dryer configuration changes the search path',
         body: [
           'Open the dryer door and inspect the rim and cabinet edge first. On some gas dryers the identifying plate is behind an access panel; ventless models may place it near or behind the water tank; stacked laundry products often use the inside of the dryer door.',
-          'No dryer-specific serial fixture can represent every manufacturer. This guide therefore does not publish a fabricated cross-brand worked example. Choose the brand and use a verified brand page for the actual code positions.'
+          'There is no worked serial on this page because each dryer brand uses its own layout, and an example from one would mislead owners of another. Choose the brand to see a real example.'
         ]
       },
       {
@@ -2101,7 +2142,7 @@ const pages = [
         type: 'table',
         id: 'dishwasher-verified-examples',
         title: 'Verified dishwasher-format examples',
-        intro: 'These fixtures exercise current brand decoders; apply them only after the dishwasher manufacturer is confirmed.',
+        intro: 'Use these only after you know who made the dishwasher.',
         rows: [
           { field: 'Bosch FD8605123456', meaning: 'FD 86 + month 05', why: 'The tested Bosch-family path resolves to May 2006.' },
           { field: 'Whirlpool-family C21435678', meaning: 'Year code 2 + week 14', why: 'The tested nine-character path returns week 14 and a repeating Whirlpool-family year cycle rather than one assumed decade.' }
@@ -2118,8 +2159,8 @@ const pages = [
     ],
     exampleSectionTitle: 'Dishwasher serial number examples',
     examples: [
-      { label: 'Bosch-family FD fixture', serial: 'FD8605123456', note: 'The current Bosch-family regression resolves FD 86 and month 05 to May 2006.' },
-      { label: 'Whirlpool-family week fixture', serial: 'C21435678', note: 'The nine-character fixture reads year code 2 and production week 14. The year code still repeats by cycle.' }
+      { label: 'Bosch FD number', serial: 'FD8605123456', note: 'Add 1920 to the first two digits: 86 becomes 2006. The next two are the month, so this is May 2006.' },
+      { label: 'Whirlpool serial', serial: 'C21435678', note: 'The second character, 2, is the year code for 2012, and 14 is the week: early April 2012.' }
     ],
     locationSectionTitle: 'Where to find the serial number',
     locations: [
@@ -2186,7 +2227,7 @@ const pages = [
         type: 'table',
         id: 'range-verified-example',
         title: 'Verified Whirlpool range example',
-        intro: 'This fixture shows the difference between a serial candidate cycle and model-assisted narrowing.',
+        intro: 'The serial gives two possible years, and the model number picks one.',
         rows: [
           { field: 'Serial RX3026733', meaning: 'Whirlpool year code X; production week 30', why: 'The serial-only result is 1990 or 2020, not an automatic exact year.' },
           { field: 'Model WFE320M0JW0', meaning: 'Recognized Whirlpool range family', why: 'The tested model-family evidence overlaps the 2020 candidate and narrows the result to week 30 of 2020.' }
@@ -2242,75 +2283,88 @@ const pages = [
   {
     slug: 'whirlpool-serial-number-lookup',
     title: 'Whirlpool Serial Number Decoder',
-    description: 'Decode Whirlpool serial numbers, estimate Whirlpool appliance age, and use supported year/week patterns for refrigerators, washers, dryers, dishwashers, and ranges.',
+    description: 'Read the production week and year from a Whirlpool serial number. Includes the full year-code table and an explanation of codes that repeat.',
     htmlTitleOverride: 'Whirlpool Serial Number Decoder — Year Code & Week | Decode My Item',
     metaDescriptionOverride: 'Decode supported 9- and 10-character Whirlpool serial numbers into candidate years and production week, with model-era guidance for repeating cycles.',
     h1: 'Whirlpool Serial Number Decoder',
     badge: 'Brand decoder',
     category: 'appliances',
     brandValue: 'whirlpool',
-    intro: 'Use this Whirlpool serial number decoder when you already know the brand and want the fastest supported age path for Whirlpool-family appliances.',
-    supportingIntro: 'Whirlpool-family products often use a year-code-plus-week pattern. The current decoder already handles the serial-length split and flags the result as estimated when the Whirlpool year cycle repeats across decades.',
+    intro: 'Whirlpool puts a one-character year code and a two-digit week near the front of the serial. Enter yours to turn them into a date.',
+    supportingIntro: 'Count the characters first. On a 9-character serial the year code is second. On a 10-character serial it is third. Getting this wrong is the most common reason for a strange result.',
     decoderIntro: 'Whirlpool is preselected. Enter the full serial number exactly as printed on the label.',
     decoderPlaceholder: 'Enter Whirlpool serial number',
+    howToSteps: [
+      'Copy the serial number and count its letters and digits, leaving out spaces.',
+      'Enter it above to get the year code and production week.',
+      'If two years are listed, use the model number or the age of the kitchen to choose.'
+    ],
     decodeSectionTitle: 'How to decode a Whirlpool serial number',
-    decodeSectionBody: 'Most Whirlpool-family appliance serial numbers use a year code plus a production week. Nine-character serials commonly use character 2 for year and characters 3-4 for week, while ten-character serials commonly shift that year code to character 3 and the week digits to characters 4-5.',
+    decodeSectionBody: 'A 9-character serial reads: plant letter, year code, two-digit week, then a unit number. A 10-character serial has one extra character at the front, so the year code and week each move one place to the right. Weeks run between 01 and 53.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The model number helps separate product families, confirm the era, and support the final decade choice when the Whirlpool year code repeats on a 30-year cycle. It is also useful when the serial label is incomplete or damaged.',
+    modelSectionBody: 'Whirlpool model numbers start with letters for the product type and end with a digit for the engineering version. They do not carry a build date, but knowing when a model was sold separates two years that are 30 years apart.',
     preGridSections: [
+      {
+        type: 'year-codes',
+        id: 'whirlpool-year-codes',
+        title: 'Whirlpool year codes',
+        intro: 'The cycle is 30 years long. The digits 0 to 9 and the letters H to W and Y match one year so far. X and the letters A to F have been used twice, and G returns in 2027, so those need a second clue. I, N, O, Q and V are never used.',
+        category: 'appliances',
+        brand: 'whirlpool',
+        codeLabel: 'Year code'
+      },
       {
         type: 'table',
         id: 'whirlpool-worked-example',
         title: 'Worked Whirlpool range-family example',
-        intro: 'The serial and model play separate roles in this regression-backed example.',
+        intro: 'A code that has been used twice, settled by the model number.',
         rows: [
-          { field: 'RX3026733 length', meaning: '9 alphanumeric characters', why: 'The supported nine-character path reads character 2 as year code and characters 3-4 as production week.' },
-          { field: 'X + 30', meaning: 'Candidate years 1990 or 2020; week 30', why: 'The serial alone cannot select the decade.' },
-          { field: 'Model WFE320M0JW0', meaning: 'Recognized Whirlpool range family', why: 'Current model-family evidence overlaps 2020, narrowing the tested result without nearest-year guessing.' }
+          { field: 'Serial RX3026733', meaning: '9 alphanumeric characters', why: 'So the year code is the second character and the week is the third and fourth.' },
+          { field: 'X and 30', meaning: '1990 or 2020, week 30', why: 'Late July. The two years are 30 years apart, and a look at the appliance is often enough to choose.' },
+          { field: 'Model WFE320M0JW0', meaning: 'A Whirlpool electric range', why: 'This range was sold around 2020 and not in 1990, so the answer is week 30 of 2020.' }
         ]
       },
       {
         type: 'copy-block',
         id: 'whirlpool-cycle-limit',
-        title: 'Why Whirlpool results can remain ambiguous',
+        title: 'Who else uses this layout',
         body: [
-          'Whirlpool year letters repeat on a long cycle. The decoder therefore returns every supported candidate rather than treating a current-looking year as automatically correct.',
-          'A model family can narrow the cycle only when its documented era overlaps one candidate. Condition, styling, or an approximate installation date can be useful context, but they do not change the serial characters themselves.'
+          'Whirlpool bought KitchenAid in 1986, Roper in 1989 and Maytag in 2006, and it has built appliances for Sears since 1916. Many KitchenAid, Roper, newer Maytag and Whirlpool-built Kenmore serials follow the same year-and-week pattern.',
+          'That does not make the brand choice optional. An older Maytag uses a different layout, and a Kenmore could have been built by someone else entirely. Start from the badge, then the model number.'
         ]
       }
     ],
-    formatSectionTitle: 'Common Whirlpool serial number formats',
+    formatSectionTitle: 'Whirlpool serial layouts by length',
     formats: [
-      { label: '9-character Whirlpool serial', pattern: 'Year code in character 2; week digits in characters 3-4', meaning: 'The year code maps the likely year window and the next two digits point to the production week.', confidence: 'Estimated decade. Whirlpool year codes repeat.' },
-      { label: '10-character Whirlpool serial', pattern: 'Year code in character 3; week digits in characters 4-5', meaning: 'The serial length changes where Whirlpool stores the year code.', confidence: 'Estimated decade. Whirlpool year codes repeat.' },
-      { label: 'Whirlpool-family brands', pattern: 'Same core year/week logic across many related brands', meaning: 'KitchenAid, Roper, and some Kenmore OEM paths often follow similar Whirlpool-family logic.', confidence: 'Estimated until the exact family and era are clear.' }
+      { label: '9 characters', pattern: '2nd = year code, 3rd-4th = week', meaning: 'RX3026733 is year code X, week 30.', confidence: 'Reliable week. Some year codes repeat.' },
+      { label: '10 characters', pattern: '3rd = year code, 4th-5th = week', meaning: 'Same information, moved one place to the right.', confidence: 'Reliable week. Some year codes repeat.' }
     ],
-    exampleSectionTitle: 'Whirlpool serial number examples',
+    exampleSectionTitle: 'Whirlpool serials worked through',
     examples: [
-      { label: 'Verified nine-character fixture', serial: 'RX3026733', note: 'Character 2 is X and characters 3-4 are 30, producing week 30 with candidate years 1990 or 2020.' },
-      { label: 'Verified valid-week fixture', serial: 'C21435678', note: 'The supported decoder accepts week 14 and preserves the repeating year-code cycle. Invalid weeks 54 and 99 are rejected.' }
+      { label: 'Letter code used twice', serial: 'RX3026733', note: 'X is 1990 or 2020 and the week is 30. The model number settles it.' },
+      { label: 'Digit code', serial: 'C21435678', note: '2 is 2012 and the week is 14, so early April 2012. The digit 2 is not due again until 2042.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where Whirlpool puts the label',
     locations: [
-      { title: 'Refrigerators', items: ['Inside the fresh-food section side wall', 'Behind the crisper drawers on some designs'] },
-      { title: 'Laundry products', items: ['Washer lid opening or front-load door frame', 'Dryer door opening or rear cabinet panel'] },
-      { title: 'Dishwashers and ranges', items: ['Dishwasher tub lip or inner door frame', 'Range frame behind the oven door or lower drawer opening'] }
+      { title: 'Refrigerators', items: ['Inside the fresh-food section, on a side wall', 'Behind the crisper drawers on some designs'] },
+      { title: 'Washers and dryers', items: ['Under the washer lid or around the front-load door', 'Inside the dryer door opening, or on the back panel'] },
+      { title: 'Dishwashers and ranges', items: ['Side of the dishwasher tub or edge of the door', 'Range frame behind the oven door or bottom drawer'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your Whirlpool serial gives no date',
     problems: [
-      'Check whether the Whirlpool serial has 9 or 10 alphanumeric characters after spaces and punctuation are removed.',
-      'Use the model number to confirm the product era when the Whirlpool year cycle repeats.',
-      'Capture the full serial without trimming prefix letters or zeros.',
-      'Try Smart Lookup when the label is worn or when the serial is incomplete.',
-      'If the appliance is Kenmore-branded, route the model prefix first before assuming Whirlpool-family logic.'
+      'Check that the first character is a letter. Whirlpool serials start with one, so an all-digit number is probably something else on the label.',
+      'Recount the characters. One missing character moves the year code.',
+      'If the year character looks like I, O or Q, it is really a 1 or a 0. Whirlpool skips those letters.',
+      'For a Kenmore appliance, start with the <a href="/kenmore-serial-number-lookup">Kenmore page</a>, which works out the manufacturer first.',
+      'No readable serial? <a href="/smart-lookup">Smart Lookup</a> can estimate from the model number.'
     ],
     faqs: [
-      ['Why does Whirlpool serial length matter?', 'The supported nine-character format reads the year at character 2, while the ten-character format reads it at character 3. The production-week positions shift too.'],
-      ['Does Whirlpool encode a calendar month?', 'The supported path returns a production week, not a direct month. Converting that week to an exact calendar date would overstate the available precision.'],
-      ['Why can one Whirlpool letter represent two years?', 'The year code repeats on a long cycle. The decoder preserves both candidates until separate era evidence resolves them.'],
-      ['Can a model automatically choose the newest candidate?', 'No. A model narrows the cycle only when verified family evidence overlaps one candidate year.'],
-      ['Which characters does Whirlpool skip?', 'The current Whirlpool mapping skips I, N, O, Q, and V to reduce confusion. A serial containing an unsupported year code should not be forced into the sequence.'],
-      ['What happens when the week is 54 or 99?', 'The decoder rejects it. Supported production weeks must be between 01 and 53.']
+      ['How do I tell what year my Whirlpool appliance was made?', 'Count the serial characters. With 9, look at the second. With 10, look at the third. Then match that character to the year-code table on this page.'],
+      ['Why does Whirlpool give a week and not a month?', 'That is how the factory records production. Week 30 is late July. For most purposes the year and approximate month are all you need.'],
+      ['My code matches 1993 and 2023. Which is it?', 'Look at the appliance. Thirty years changes controls, finishes and energy labels a lot. The model number will confirm it.'],
+      ['Does the last digit of the model number show the age?', 'No. It is a version number. A higher digit is a later revision of the same model, not a year.'],
+      ['Does this work for KitchenAid?', 'KitchenAid serials usually follow the Whirlpool layout, and KitchenAid has its own entry in the brand list.'],
+      ['What happens if the week is 54 or higher?', 'No date is returned. Weeks only run from 01 to 53, so recheck the characters.']
     ],
     relatedLinks: [
       ['whirlpool-history', 'Whirlpool Brand History'],
@@ -2347,8 +2401,8 @@ const pages = [
     wordmark: 'GE',
     category: 'appliances',
     brandValue: 'ge',
-    intro: 'Use this GE serial number decoder when you already know the brand and want a faster supported age path for GE-family appliances.',
-    supportingIntro: 'GE-family appliances commonly use opening serial letters for month and year. The current decoder handles that pattern and keeps the result estimated when the GE year letter repeats across decades.',
+    intro: 'GE puts the date in the first two letters of the serial number: the first is the month and the second is the year. Enter the serial to read both.',
+    supportingIntro: 'GE uses only 12 letters and starts over every 12 years, so one serial can match several years. The model number is usually what settles it.',
     decoderIntro: 'GE is preselected. Enter the full GE serial number exactly as printed on the label.',
     decoderPlaceholder: 'Enter GE serial number',
     decodeSectionTitle: 'How to decode a GE serial number',
@@ -2376,6 +2430,15 @@ const pages = [
         ]
       },
       {
+        type: 'year-codes',
+        id: 'ge-year-letters',
+        title: 'GE year letters',
+        intro: 'Find the second letter of your serial. The same 12 letters are used for the month in the first position: A is January, D February, F March, G April, H May, L June, M July, R August, S September, T October, V November and Z December.',
+        category: 'appliances',
+        brand: 'ge',
+        codeLabel: 'Second letter'
+      },
+      {
         type: 'table',
         id: 'ge-worked-example-straightforward',
         title: 'Worked example 1: straightforward decode confirmed by model evidence',
@@ -2390,10 +2453,10 @@ const pages = [
         type: 'table',
         id: 'ge-worked-example',
         title: 'Worked example 2: repeating-cycle ambiguous decode (serial AA182127G, model GTWN8250D0WS)',
-        intro: 'This example shows what the current decoder logic determines from the serial alone, and what it does not.',
+        intro: 'What the serial can tell you by itself, and where it stops.',
         rows: [
           { field: 'Character 1 of AA182127G', meaning: 'Month code "A"', why: 'Resolves to January.' },
-          { field: 'Character 2 of AA182127G', meaning: 'Year code "A"', why: 'The current decoder returns candidate years 1977, 1989, 2001, 2013, and 2025 &mdash; every year this letter has matched across the 12-year cycle so far.' },
+          { field: 'Character 2 of AA182127G', meaning: 'Year code "A"', why: 'The possible years are 1977, 1989, 2001, 2013, and 2025 &mdash; every year this letter has matched across the 12-year cycle so far.' },
           { field: 'Model GTWN8250D0WS', meaning: 'Not currently in this site\'s model-evidence data', why: 'The model number cannot narrow the candidate years for this example today. What additional evidence would help: a documented model-year introduction date, a dated manual or nameplate photo, or another independently known install date.' }
         ]
       },
@@ -2479,7 +2542,7 @@ const pages = [
         <div class="fmt-card"><div class="fmt-card-top"><span class="fmt-label">Ranges &amp; ovens</span></div><p class="fmt-meaning">Same opening month/year letter pattern. Label is behind the oven door or drawer opening.</p></div>
         <div class="fmt-card"><div class="fmt-card-top"><span class="fmt-label">Microwaves</span></div><p class="fmt-meaning">Same opening month/year letter pattern. Label location varies by mount type; check the interior cavity frame or rear panel first.</p></div>
       </div>
-      <p style="margin-top:12px;">The current decoder uses one shared GE-family rule set across every category above rather than a separate rule per appliance type. If a future update adds a category-specific exception, it will be reflected in the format tables and in the decoder logic together.</p>
+      <p style="margin-top:12px;">The date letters work the same way in every category above, so only the label location changes from one appliance to the next.</p>
     </div>`
       },
       {
@@ -2562,30 +2625,43 @@ const pages = [
   {
     slug: 'samsung-serial-number-lookup',
     title: 'Samsung Serial Number Decoder',
-    description: 'Decode Samsung appliance serial numbers, estimate appliance age, and use the supported 11-character and 15-character Samsung serial formats with clear confidence notes.',
+    description: 'Read the manufacture year and month from a Samsung refrigerator, washer, dryer, dishwasher or range serial number, with the full year-letter table.',
     htmlTitleOverride: 'Samsung Serial Number Lookup: Find the Age Free | Decode My Item',
     metaDescriptionOverride: 'Enter a Samsung appliance serial number to see the manufacture year and month. Free, no signup. Shows where the label is and flags dates that are uncertain.',
     h1: 'Samsung Serial Number Decoder',
     badge: 'Brand decoder',
     category: 'appliances',
     brandValue: 'samsung',
-    intro: 'Use this Samsung serial number decoder when you already know the brand and want a faster age path for supported Samsung appliances.',
-    supportingIntro: 'Samsung appliance serials use supported year/month character positions, but some year codes repeat. The current decoder handles both the 11-character and 15-character appliance patterns and keeps the result estimated when a decade cycle remains unresolved.',
+    intro: 'Samsung hides the build date in the middle of the serial number: one letter for the year, then one character for the month. Enter the serial to read both.',
+    supportingIntro: 'Where those two characters sit depends on how long the serial is. On 14- and 15-character serials they are the 8th and 9th. On 11-character serials they are the 4th and 5th.',
     decoderIntro: 'Samsung is preselected. Enter the full appliance serial number exactly as printed on the label.',
     decoderPlaceholder: 'Enter Samsung appliance serial number',
+    howToSteps: [
+      'Copy the serial number (marked S/N) from the label inside the door or drum opening.',
+      'Count the characters. Most Samsung appliances have 14 or 15.',
+      'If two years appear, use the model number or purchase date to choose between them.'
+    ],
     decodeSectionTitle: 'How to decode a Samsung serial number',
-    decodeSectionBody: 'Samsung appliance decoding depends on serial length. On supported 11-character serials, the year and month commonly sit in positions 4-5. On supported 15-character serials, the year and month commonly sit in positions 8-9.',
+    decodeSectionBody: 'Count to the 8th character on a 14- or 15-character serial, or the 4th on an 11-character serial. That letter is the year. The next character is the month: 1 to 9 for January to September, then A for October, B for November and C for December.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The model number helps confirm whether the product is an appliance, a TV, or another electronics line, and it also helps resolve the decade when a Samsung year code repeats. That context is important because Samsung appliance and Samsung TV paths should not be mixed.',
+    modelSectionBody: 'A Samsung model number describes the product, such as its type, size and finish. It cannot give a build date, but it can settle a two-year result. A model that first went on sale in 2021 cannot have been built in 2002.',
     preGridSections: [
+      {
+        type: 'year-codes',
+        id: 'samsung-year-letters',
+        title: 'Samsung year letters',
+        intro: 'Letters are used once every 20 years. Codes for 2008 to 2020 point to a single year. R, T, W, X, Y and L have come around again, and P returns in 2027, so those letters need a second clue.',
+        category: 'appliances',
+        brand: 'samsung',
+        codeLabel: 'Year letter'
+      },
       {
         type: 'copy-block',
         id: 'appliance-vs-tv',
         title: 'Samsung appliance serials vs. Samsung TV serials vs. model numbers',
         body: [
-          'Samsung appliances (refrigerators, washers, dryers, dishwashers, ranges) and Samsung TVs or monitors use related but separate identifier formats. Both families commonly use a letter code for year and a second character for month, but the character positions and supported serial lengths differ, so mixing the two paths can produce a confusing result.',
-          'A Samsung model number identifies the product family and generation. On its own it does not provide an exact manufacture date &mdash; the serial number is what this decoder reads for the supported year and month code.',
-          'Some newer Samsung electronics use serial formats that are not publicly documented in a way this tool can reliably parse. When that happens, <a href="/smart-lookup">Smart Lookup</a> can use the model number and any available context to estimate a product era instead of an exact date.'
+          'Samsung TVs and monitors use the same year letters, but TVs have an extra clue: the model number itself usually shows the model year. If you are dating a TV, the <a href="/samsung-tv-serial-number-decoder">Samsung TV decoder</a> is the better starting point.',
+          'Samsung phones do not follow this layout at all. A phone serial entered here can produce a date that looks reasonable and is wrong.'
         ]
       },
       {
@@ -2593,48 +2669,42 @@ const pages = [
         id: 'model-vs-serial',
         title: 'Model number vs. serial number',
         body: [
-          'The model number and serial number answer different questions. The model number describes what the product is: the family, generation, and features. The serial number is what this decoder reads to estimate when a specific unit was made.',
-          'A model number can rule out an impossible decade for a repeating Samsung year code &mdash; for example, a model line introduced in the 2020s cannot be the 2000s candidate from the same year letter &mdash; but it does not replace the serial number as the primary age signal.'
+          'Both are on the same label. The model number is shared by every unit of that product and often ends in a slash and a short region code. The serial number belongs to your unit alone and has no slash.',
+          'If the number you typed begins with letters such as RF, WF, DV or DW, you probably have the model number.'
         ]
       }
     ],
-    formatSectionTitle: 'Common Samsung serial number formats',
+    formatSectionTitle: 'Samsung serial layouts by length',
     formats: [
-      { label: '11-character Samsung appliance serial', pattern: 'Year in character 4; month in character 5', meaning: 'The supported decoder checks character 4 for year code and character 5 for month code on this format.', confidence: 'Estimated when the year letter repeats.' },
-      { label: '15-character Samsung appliance serial', pattern: 'Year in character 8; month in character 9', meaning: 'The supported decoder checks the later year/month positions on longer Samsung appliance serials.', confidence: 'Estimated when the year letter repeats.' },
-      { label: 'Samsung cross-category warning', pattern: 'Appliance logic is not the same as Samsung phone logic', meaning: 'Use the appliance path here and the separate TV or electronics pages when the product is not a major appliance.', confidence: 'High confidence on category split.' }
+      { label: '14 or 15 characters', pattern: '8th = year letter, 9th = month', meaning: 'The usual layout on refrigerators, laundry, dishwashers and ranges.', confidence: 'Reliable month. Some year letters repeat.' },
+      { label: '11 characters', pattern: '4th = year letter, 5th = month', meaning: 'A shorter layout with the same letters in an earlier position.', confidence: 'Reliable month. Some year letters repeat.' },
+      { label: 'Fewer than 11 characters', pattern: 'No date available', meaning: 'Part of the serial is missing, or it is a different number from the label.', confidence: 'Not enough characters.' }
     ],
-    exampleSectionTitle: 'Samsung serial number examples',
+    exampleSectionTitle: 'Samsung serials worked through',
     examples: [
-      { label: 'Illustrative 11-character pattern', serial: 'XXXABXXXXXX', note: 'Illustrative 11-character Samsung appliance pattern. The current decoder checks character 4 for year and character 5 for month.' },
-      { label: 'Illustrative 15-character pattern', serial: 'XXXXXXXABXXXXXX', note: 'Illustrative 15-character Samsung appliance pattern. The current decoder checks character 8 for year and character 9 for month.' },
-      { label: 'Category reminder', serial: 'Appliance serials only on this page', note: 'Samsung TVs use a related but separate route. Use the appliance page only when the product is a refrigerator, washer, dryer, dishwasher, range, or oven.' },
-      { label: 'Worked appliance example', serial: 'A00843ESC00128', note: 'This 14-character serial is supported: character 8 (S) is the year code and character 9 (C) is the month code. The current decoder returns year 2009 or 2029 and month December. Both years are shown because the Samsung year code repeats on a 20-year cycle.' },
-      { label: 'What the tool can and cannot determine (TV/electronics)', serial: '07R5CAHJB001234', note: 'A documented Samsung TV/monitor serial pattern: character 8 (J) is the year code and character 9 (B) is the month code, giving year 2017 or 2037 and month November. The decoder can identify the supported year/month code on recognized formats, but it cannot confirm which of the two candidate years is correct without model or documentation context, and some newer TV serials may not be publicly decodable at all. See the Samsung TV Serial Number Decoder for the dedicated tool.' }
+      { label: 'Appliance, 14 characters', serial: 'A00843ESC00128', note: 'The 8th character is S (2009) and the 9th is C (December). S is not due again until 2029, so this was built in December 2009.' },
+      { label: 'TV or monitor, 15 characters', serial: '07R5CAHJB001234', note: 'The 8th character is J (2017) and the 9th is B (November), giving November 2017.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where to find the label on a Samsung appliance',
     locations: [
-      { title: 'Refrigerators', items: ['Inside the fresh-food compartment wall', 'Behind a crisper drawer or on upper interior trim in some models'] },
-      { title: 'Laundry products', items: ['Washer lid underside or door frame', 'Dryer door opening, lower frame, or rear panel'] },
-      { title: 'Dishwashers and ranges', items: ['Dishwasher inner door frame or tub lip', 'Range frame behind the door or around the lower drawer opening'] }
+      { title: 'Refrigerators', items: ['Inside wall of the fresh-food section', 'Behind or beside a crisper drawer on some models'] },
+      { title: 'Washers and dryers', items: ['Around the door opening on front-load washers and dryers', 'Under the lid or on the back panel of top-load washers'] },
+      { title: 'Dishwashers and ranges', items: ['Edge of the dishwasher door or the side of the tub', 'Range frame, visible with the oven door or bottom drawer open'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your Samsung serial gives no date',
     problems: [
-      'Confirm whether the product is a Samsung appliance or a Samsung TV, monitor, or phone.',
-      'Check whether the serial is 11 characters or 15 characters before assuming the year/month positions.',
-      'Use the model number to resolve the decade when a Samsung year code repeats.',
-      'Try Smart Lookup when the label is partial or when the serial family does not match a supported path.',
-      'Capture the full code because Samsung year and month positions move with serial length.'
+      'Count the characters. A missing one shifts every position after it and changes the result.',
+      'Check for the letter O. Samsung year letters skip E, I, O, U and V, so a round character in the year position is more likely a D or Q.',
+      'Make sure the category is set to Appliances. TVs and phones have separate entries under Electronics.',
+      'Try <a href="/smart-lookup">Smart Lookup</a> with the model number if the serial is worn off.'
     ],
     faqs: [
-      ['How old is my Samsung appliance?', 'Use the full serial number from the product tag. The supported Samsung appliance decoder checks the serial-length-specific year and month positions.'],
-      ['Is this page for Samsung appliances or Samsung TVs?', 'This page is for major Samsung appliances. Use the Samsung TV page or Smart Lookup for TV and electronics-only searches.'],
-      ['Why does the Samsung result still look estimated?', 'Some Samsung year codes repeat, so the decoder may still need model-era context to confirm the decade.'],
-      ['Where is the Samsung serial number label located?', 'It depends on product type. Refrigerators usually place it inside the cabinet, laundry products place it around the opening, and ranges or dishwashers place it on the frame.'],
-      ['Can this support claim documentation?', 'Yes. It is useful for age support and replacement research, especially when the product category is clear and the full serial is available.'],
-      ['Can a Samsung TV serial number show the manufacture date?', 'On supported Samsung TV and monitor serial formats, yes: the decoder can read a year and month code using the same style of character-position logic as Samsung appliances. Some newer TV serial formats are not publicly decodable, and the year code repeats every 20 years, so the result is still a candidate rather than a single confirmed date.'],
-      ['Is the model number the same as the serial number?', 'No. The model number identifies the product family and generation. The serial number is the field this decoder reads to estimate the manufacture year and month.'],
-      ['What should I do if the serial number is unsupported?', 'Confirm you copied the full serial exactly as printed, check whether the product is an appliance or a TV/electronics item, and try Smart Lookup with the model number if the standard decoder cannot resolve the format.']
+      ['How do I tell how old my Samsung refrigerator is?', 'Find the serial number on the inside wall, count to the 8th character, and look up that letter in the table on this page. The next character gives the month.'],
+      ['Why does my result show two years, such as 2003 and 2023?', 'Samsung reuses each year letter after 20 years. W meant 2003 and now also means 2023. The model number or a receipt will usually rule one out.'],
+      ['What does the letter A mean in the month position?', 'October. After 9 for September, Samsung uses A for October, B for November and C for December.'],
+      ['Does Samsung print the manufacture date on the label?', 'Some labels show it in plain text near the model number. If yours does, use the printed date. The serial is for labels that leave it out.'],
+      ['Can I use this for a Samsung TV?', 'The year letters are the same, but the Samsung TV page also reads the model number, which is often the quicker route.'],
+      ['The letter in the year position is not in the table. What now?', 'Recount from the left, leaving out spaces and dashes. If it still does not match, the serial uses a layout this page does not cover.']
     ],
     relatedLinks: [
       ['how-old-is-my-appliance', 'How Old Is My Appliance?'],
@@ -2649,75 +2719,88 @@ const pages = [
   {
     slug: 'lg-serial-number-lookup',
     title: 'LG Serial Number Decoder',
-    description: 'Decode LG appliance serial numbers, estimate appliance age, and use the supported LG year-digit-plus-month pattern with clear confidence notes.',
+    description: 'Read the month and possible years from an LG appliance serial number. Includes the LG year-digit table and how to choose the right decade.',
     htmlTitleOverride: 'LG Serial Number Lookup: Find Appliance Age Free | Decode My Item',
     metaDescriptionOverride: 'Enter an LG appliance serial number to see the manufacture year and month. Free, no signup. The first three digits usually give the year and month.',
     h1: 'LG Serial Number Decoder',
     badge: 'Brand decoder',
     category: 'appliances',
     brandValue: 'lg',
-    intro: 'Use this LG serial number decoder when you already know the brand and want the fastest supported LG appliance age path.',
-    supportingIntro: 'LG appliance serial numbers commonly open with a year digit followed by a two-digit month. The current decoder handles that supported pattern and leaves the decade estimated when the year digit could match more than one cycle.',
+    intro: 'The first three digits of an LG appliance serial are its birthday: one digit for the year and two for the month. Enter the serial to see the matching dates.',
+    supportingIntro: 'A serial starting 810 means October of a year ending in 8. LG prints only the last digit of the year, so the decade has to come from somewhere else.',
     decoderIntro: 'LG is preselected. Enter the full serial number exactly as printed on the label.',
     decoderPlaceholder: 'Enter LG serial number',
+    howToSteps: [
+      'Find the label and copy the serial number, which starts with three digits.',
+      'Note the month and the list of possible years.',
+      'Use the model number, a receipt or a remodel date to pick the decade.'
+    ],
     decodeSectionTitle: 'How to decode an LG serial number',
-    decodeSectionBody: 'Supported LG appliance serial numbers commonly use character 1 as the last digit of the year and characters 2-3 as the month. That makes the opening three characters the most important part of the serial for age checks.',
+    decodeSectionBody: 'Read the first digit as the end of the year and the next two as the month, from 01 to 12. A serial beginning 305 is May of 2003, 2013 or 2023. If the second and third digits are higher than 12, the number is not an LG appliance serial.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The model number helps confirm the product family, generation, and likely decade. That matters because the LG year position is a single digit, so the decoder may still need model-era context to resolve the final decade.',
+    modelSectionBody: 'The month is certain, but the decade is not, so the model number does more work on LG than on most brands. Search for the model and check when it was first reviewed or sold. Any year before that can be crossed off.',
     preGridSections: [
+      {
+        type: 'year-codes',
+        id: 'lg-year-digits',
+        title: 'LG year digits and the years they match',
+        intro: 'Each digit comes back every ten years. Kitchens are usually remodeled less often than that, so an installation or purchase date is normally enough to choose.',
+        category: 'appliances',
+        brand: 'lg',
+        codeLabel: 'First digit'
+      },
       {
         type: 'table',
         id: 'lg-worked-example',
         title: 'Worked LG washer example',
-        intro: 'This tested example preserves the serial result before applying model-era evidence.',
+        intro: 'How a three-way result becomes a single date.',
         rows: [
-          { field: 'Serial 412TATG1H105', meaning: 'Year digit 4; month 12', why: 'The serial returns December with candidate years 2004, 2014, or 2024.' },
-          { field: 'Model WM3470HWA', meaning: 'Known LG washer family context', why: 'The current model evidence overlaps 2014 and narrows the tested result to December 2014.' },
-          { field: 'Serial without model', meaning: 'Three candidate years remain', why: 'The decoder does not silently select the newest decade.' }
+          { field: 'Serial 412TATG1H105', meaning: '4 = year ending in 4, 12 = December', why: 'The serial alone leaves candidate years 2004, 2014, or 2024.' },
+          { field: 'Model WM3470HWA', meaning: 'An LG front-load washer', why: 'This model was in production around 2014, and not in 2004 or 2024.' },
+          { field: 'Both together', meaning: 'December 2014', why: 'The serial supplies the month and the model settles the decade.' }
         ]
       },
       {
         type: 'copy-block',
         id: 'lg-model-versus-serial',
-        title: 'LG model and serial fields are not interchangeable',
+        title: 'Which number is the serial?',
         body: [
-          'LG states that its product model numbers begin with a letter, while its appliance serial numbers begin with three digits. In the supported appliance path, those opening serial digits supply the year-cycle and month signal.',
-          'LG televisions and computer products have separate identification workflows. This page preselects the appliance decoder and should not be used to infer a TV date from a model number.'
+          'LG\'s own guidance gives a simple test: model numbers begin with a letter and appliance serial numbers begin with three digits. If yours starts with WM, LFX or LDF, keep looking on the same label.',
+          'LG also builds some Kenmore appliances. If the model starts with 795, the badge says Kenmore but the serial follows this LG layout. The <a href="/kenmore-serial-number-lookup">Kenmore page</a> handles those.'
         ]
       }
     ],
-    formatSectionTitle: 'Common LG serial number formats',
+    formatSectionTitle: 'What the first three digits tell you',
     formats: [
-      { label: '8-12 character LG appliance serials', pattern: 'Year digit in character 1; month digits in characters 2-3', meaning: 'The opening digit and next two month digits usually drive the supported LG age estimate.', confidence: 'Estimated decade. LG year digits repeat.' },
-      { label: 'LG refrigerators', pattern: 'Same opening year/month pattern', meaning: 'Refrigerators commonly follow the same first-digit year and two-digit month logic.', confidence: 'Estimated decade.' },
-      { label: 'LG laundry and kitchen products', pattern: 'Same opening year/month pattern', meaning: 'Washers, dryers, dishwashers, and ranges often use the same opening LG date structure.', confidence: 'Estimated decade.' }
+      { label: 'Digit 1', pattern: 'Last digit of the year', meaning: '5 stands for 2005, 2015 or 2025.', confidence: 'Decade repeats every ten years.' },
+      { label: 'Digits 2-3', pattern: '01 to 12 = month', meaning: 'Written as a normal month number, with no letters to translate.', confidence: 'Reliable month.' },
+      { label: 'Everything after', pattern: 'Letters and numbers', meaning: 'Identifies the individual unit. LG support will ask for the full serial.', confidence: 'Not used for age.' }
     ],
-    exampleSectionTitle: 'LG serial number examples',
+    exampleSectionTitle: 'LG serials worked through',
     examples: [
-      { label: 'Verified LG washer fixture', serial: '412TATG1H105 + WM3470HWA', note: 'The serial returns December and 2004/2014/2024. Model evidence narrows the tested result to 2014.' },
-      { label: 'Verified LG-built Kenmore fixture', serial: '795.74053.410 + 410KR00219', note: 'The Kenmore model prefix routes to LG. The serial returns October and candidate years 2004, 2014, or 2024.' }
+      { label: 'LG washer with its model number', serial: '412TATG1H105 + WM3470HWA', note: 'December of 2004, 2014 or 2024 from the serial. The model narrows it to 2014.' },
+      { label: 'Kenmore refrigerator built by LG', serial: '795.74053.410 + 410KR00219', note: 'The 795 model prefix points to LG. The serial then reads October of 2004, 2014 or 2024.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where LG puts the label',
     locations: [
-      { title: 'Refrigerators', items: ['Inside the fresh-food section side wall', 'Behind a crisper drawer or on upper interior trim'] },
-      { title: 'Laundry products', items: ['Washer door opening or lid rim', 'Dryer door opening or rear service panel'] },
-      { title: 'Dishwashers and ranges', items: ['Dishwasher inner frame or tub lip', 'Range frame behind the door or lower drawer opening'] }
+      { title: 'Refrigerators', items: ['Inside wall: usually the right side on older models', 'Usually the left side on newer models'] },
+      { title: 'Washers and dryers', items: ['Around the door opening on front-loaders and dryers', 'Under the lid, behind the controls or on the side of top-loaders'] },
+      { title: 'Dishwashers and ranges', items: ['Edge of the dishwasher door or tub', 'Range frame behind the oven door or storage drawer'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your LG serial gives no date',
     problems: [
-      'Use the model number to resolve the final decade when the LG year digit repeats.',
-      'Double-check the first three characters because they carry the supported LG age logic.',
-      'Try Smart Lookup if the serial is partial or the month digits are unreadable.',
-      'Make sure the product is an appliance path rather than an LG TV-only product.',
-      'Capture the full code even though the opening characters carry the main date signal.'
+      'Check that digits two and three make a real month. A 13 or higher means a misread digit or the wrong number.',
+      'Leave out the letters S/N if you copied them along with the serial.',
+      'For an LG TV, switch to Electronics. TV labels use a different layout.',
+      'If the label is gone, check your receipt or product registration, or let <a href="/smart-lookup">Smart Lookup</a> estimate from the model.'
     ],
     faqs: [
-      ['Which LG serial characters are used for appliance age?', 'The supported path reads character 1 as a repeating year digit and characters 2-3 as a two-digit month.'],
-      ['Why does an LG serial return three possible years?', 'The serial contains only the final year digit, so the same value can recur every decade. The model may narrow it only when verified era evidence exists.'],
-      ['How can I distinguish an LG model from a serial?', 'LG guidance says model numbers begin with a letter while appliance serial numbers begin with three digits. Record both fields exactly as labeled.'],
-      ['Does this page decode LG televisions?', 'No. It preselects the LG appliance path. Television model and serial research belongs in the electronics workflow.'],
-      ['Where is the LG refrigerator label?', 'LG identifies interior liner locations, commonly the right side on older models and the left side on newer refrigerators.'],
-      ['Where is the LG laundry label?', 'Front-load washer and dryer labels are commonly around the door opening; top-load washer locations can include under the lid, rear controls, or a side panel.']
+      ['How do I read an LG serial number?', 'Take the first three digits. The first is the last digit of the year and the next two are the month. 810 means October of 2008 or 2018.'],
+      ['Why does an LG serial return three possible years?', 'LG stores only one digit of the year, so the same digit returns every decade. The serial cannot tell 2004, 2014 and 2024 apart.'],
+      ['What is the fastest way to pick the decade?', 'Look up when the model went on sale. If that does not help, ask when the kitchen or laundry room was last updated.'],
+      ['Does this page decode LG televisions?', 'No. It is set to LG appliances. LG TVs have a separate entry under Electronics.'],
+      ['Where is the serial number on an LG refrigerator?', 'On an inside wall of the refrigerator section: commonly the right side on older models and the left side on newer ones.'],
+      ['Is the LG manufacture date the same as the purchase date?', 'It is earlier, often by a few months. Warranty coverage normally starts from the purchase date, so keep the receipt.']
     ],
     relatedLinks: [
       ['how-old-is-my-appliance', 'How Old Is My Appliance?'],
@@ -2734,73 +2817,86 @@ const pages = [
   {
     slug: 'frigidaire-serial-number-lookup',
     title: 'Frigidaire Serial Number Decoder',
-    description: 'Decode Frigidaire serial numbers, estimate appliance age, and use the supported factory-letter-plus-year/week pattern with clear confidence notes.',
+    description: 'Read the production week and possible years from a Frigidaire serial number, with the year-digit table and a worked refrigerator example.',
     h1: 'Frigidaire Serial Number Decoder',
     badge: 'Brand decoder',
     category: 'appliances',
     brandValue: 'frigidaire',
-    intro: 'Use this Frigidaire serial number decoder when you already know the brand and want a faster supported age path for Frigidaire-family appliances.',
-    supportingIntro: 'Frigidaire-family serial numbers often begin with factory letters and then shift into a year digit plus production week. The current decoder handles that supported pattern and keeps the result estimated when the year digit overlaps more than one decade.',
+    intro: 'Frigidaire serials open with two factory letters, then a year digit and a two-digit week. Enter the serial to see the week and the years it could be.',
+    supportingIntro: 'In BA10515647, the letters BA are the factory, 1 is the year digit and 05 is the week. The rest counts units off the line.',
     decoderIntro: 'Frigidaire is preselected. Enter the full serial number exactly as printed on the label.',
     decoderPlaceholder: 'Enter Frigidaire serial number',
+    howToSteps: [
+      'Copy the serial from the label, including the two letters at the front.',
+      'Read off the production week and the list of possible years.',
+      'Add the model number to narrow the years.'
+    ],
     decodeSectionTitle: 'How to decode a Frigidaire serial number',
-    decodeSectionBody: 'Supported Frigidaire-family serial numbers commonly use the first numeric character after the opening factory letters as the year digit, followed by week digits that narrow the production window. The leading factory letters still matter and should not be removed.',
+    decodeSectionBody: 'Skip the two letters. The next digit is the last digit of the year, and the two after that are the production week. So xx437 is week 37, around mid-September, of a year ending in 4.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The model number helps confirm the product family and era when the year digit repeats across decades. It also helps when the product is sold under an Electrolux-family or private-label variant with similar-looking serials.',
+    modelSectionBody: 'With one year digit covering four decades, the model number matters. It identifies the product line, which rules out decades when that line did not exist. The model is on the same label as the serial.',
     preGridSections: [
+      {
+        type: 'year-codes',
+        id: 'frigidaire-year-digits',
+        title: 'Frigidaire year digits',
+        intro: 'Find the third character of your serial in this table. Most digits match four years, so treat the list as a starting point rather than an answer.',
+        category: 'appliances',
+        brand: 'frigidaire',
+        codeLabel: 'Third character'
+      },
       {
         type: 'table',
         id: 'frigidaire-worked-example',
         title: 'Worked Frigidaire refrigerator example',
-        intro: 'This regression-backed pair shows both the raw serial cycle and the narrower model-supported result.',
+        intro: 'One serial, before and after the model number is added.',
         rows: [
-          { field: 'Serial BA10515647', meaning: 'Factory prefix BA; year digit 1; week 05', why: 'Serial alone returns candidate years 1991, 2001, 2011, or 2021.' },
-          { field: 'Model FFTR2045VS0', meaning: 'Recognized top-freezer refrigerator family', why: 'Current model-era evidence intersects the 2021 candidate.' },
-          { field: 'Combined result', meaning: 'Week 05 of 2021', why: 'The model narrows a serial-valid candidate; it does not replace the serial decode.' }
+          { field: 'Serial BA10515647', meaning: 'Factory prefix BA, year digit 1, week 05', why: 'Possible years: 1991, 2001, 2011 or 2021.' },
+          { field: 'Model FFTR2045VS0', meaning: 'A top-freezer refrigerator', why: 'This product line was being made in 2021 and not in the earlier years.' },
+          { field: 'Both together', meaning: 'Week 05 of 2021', why: 'Early February 2021.' }
         ]
       },
       {
         type: 'copy-block',
         id: 'frigidaire-prefix-week',
-        title: 'Keep the factory prefix and validate the production week',
+        title: 'Do not drop the factory letters',
         body: [
-          'The opening factory letters are part of the Frigidaire-family structure and should not be discarded. The numeric year and week positions are read after that prefix.',
-          'The decoder rejects impossible weeks such as 54. A readable year digit paired with an invalid week is not treated as a partial successful manufacture date.'
+          'It is tempting to skip straight to the numbers, especially when a claim form has a digits-only field. Without the two letters, every position moves and the wrong digit gets read as the year.',
+          'Several sister brands under Electrolux, including Tappan, Gibson, Kelvinator and White-Westinghouse, have their own entries in the brand list. Choose the badge on the appliance.'
         ]
       }
     ],
-    formatSectionTitle: 'Common Frigidaire serial number formats',
+    formatSectionTitle: 'The three parts of a Frigidaire serial',
     formats: [
-      { label: 'Frigidaire refrigerators', pattern: 'Factory letters followed by year digit + week digits', meaning: 'The first numeric character after the plant code is often the year digit, followed by week information.', confidence: 'Estimated decade. Product line matters.' },
-      { label: 'Frigidaire laundry products', pattern: 'Same factory-letter + year/week structure', meaning: 'Washers and dryers often use the same main timing structure.', confidence: 'Estimated decade.' },
-      { label: 'Frigidaire dishwashers and ranges', pattern: 'Same factory-letter + year/week structure', meaning: 'Cooking and dishwashing products usually follow the same year-digit and week-digit approach.', confidence: 'Estimated decade.' }
+      { label: 'Characters 1-2', pattern: 'Two letters', meaning: 'The factory code. It is not a date, but it has to be there.', confidence: 'Not used for age.' },
+      { label: 'Character 3', pattern: 'Last digit of the year', meaning: 'A 6 could be 1996, 2006, 2016 or 2026.', confidence: 'Decade repeats every ten years.' },
+      { label: 'Characters 4-5', pattern: '01 to 53 = week', meaning: 'Only weeks 01 through 53 are accepted. Week 26 is the end of June.', confidence: 'Reliable week.' }
     ],
-    exampleSectionTitle: 'Frigidaire serial number examples',
+    exampleSectionTitle: 'Frigidaire serials worked through',
     examples: [
-      { label: 'Verified model-refined fixture', serial: 'BA10515647 + FFTR2045VS0', note: 'The serial encodes week 05 with four candidate decades; the tested refrigerator model narrows the result to 2021.' },
-      { label: 'Verified serial-only fixture', serial: 'NF11910958', note: 'The current decoder returns week 19 and candidate years 2001, 2011, or 2021. No single year is invented.' }
+      { label: 'Serial and model together', serial: 'BA10515647 + FFTR2045VS0', note: 'Week 5 with four possible years. The refrigerator model narrows it to 2021.' },
+      { label: 'Serial only', serial: 'NF11910958', note: 'Year digit 1, week 19, so early May. Without a model number the decade stays open.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where Frigidaire puts the label',
     locations: [
-      { title: 'Refrigerators', items: ['Inside the fresh-food section side wall', 'Behind produce drawers or on upper interior trim'] },
-      { title: 'Laundry products', items: ['Washer lid underside or door opening', 'Dryer door rim or rear cabinet label'] },
-      { title: 'Ranges and dishwashers', items: ['Range oven frame or lower drawer opening', 'Dishwasher inner door frame or tub lip'] }
+      { title: 'Refrigerators and freezers', items: ['Upper side wall inside the fresh-food section', 'Behind the crisper drawers on some models'] },
+      { title: 'Washers and dryers', items: ['Around the door opening', 'Under the lid of a top-load washer'] },
+      { title: 'Ranges and dishwashers', items: ['Range frame behind the storage drawer or oven door', 'Right side of the dishwasher tub, or the inner edge of the door'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your Frigidaire serial gives no date',
     problems: [
-      'Keep the factory letters in the serial because they help determine the correct Frigidaire-family path.',
-      'Use the model number when the year digit repeats across multiple decades.',
-      'Try Smart Lookup if the first numeric characters are worn or incomplete.',
-      'Check whether the product is an Electrolux-family variant with a similar serial structure.',
-      'Capture the full code without trimming spaces, letters, or suffix characters.'
+      'Make sure the serial starts with two letters. If it starts with digits, it may be a part or order number.',
+      'Check the week. Characters four and five cannot be 00 or higher than 53.',
+      'Watch for the letter O and the number 0 around the factory code, where letters meet digits.',
+      'If the label is damaged, enter the model in <a href="/smart-lookup">Smart Lookup</a> to estimate the production years.'
     ],
     faqs: [
-      ['What do the opening letters in a Frigidaire serial mean here?', 'They are retained as the factory prefix. The supported decoder reads the following numeric positions for the repeating year digit and production week.'],
-      ['Why does the Frigidaire year digit return several decades?', 'A single numeric year code repeats. The serial alone cannot choose among all supported candidate years.'],
-      ['How can model FFTR2045VS0 narrow the result?', 'The repository contains model-era evidence for that refrigerator family. It overlaps the 2021 serial candidate in the tested example.'],
-      ['Does a week code of 54 decode?', 'No. The current Frigidaire-family implementation accepts production weeks 01 through 53 and rejects impossible values.'],
-      ['Where is the label on a Frigidaire dishwasher?', 'Open the door and check the interior side of the door and the right side of the tub.'],
-      ['Where is the label on a Frigidaire range?', 'Inspect the oven side trim and the storage-drawer frame while the door or drawer is open.']
+      ['How do I find the year on a Frigidaire serial number?', 'Look at the third character, right after the two letters. It is the last digit of the year.'],
+      ['What do the first two letters mean?', 'They identify the factory that built the appliance. They do not affect the date.'],
+      ['How do I choose between 2011 and 2021?', 'Use the model number, a receipt or the finish and style. Many people can rule out a decade simply by knowing when the kitchen was done.'],
+      ['Does a week code of 54 decode?', 'No. A year has at most 53 production weeks, so a higher number means something was misread.'],
+      ['Where is the label on a Frigidaire dishwasher?', 'Open the door and check the right side of the tub and the inner edge of the door.'],
+      ['Do Electrolux appliances use the same layout?', 'Electrolux owns Frigidaire, and its serials are read in a similar way. Choose Electrolux in the brand list if that is the badge on the appliance.']
     ],
     relatedLinks: [
       ['how-old-is-my-appliance', 'How Old Is My Appliance?'],
@@ -2817,75 +2913,89 @@ const pages = [
   {
     slug: 'maytag-serial-number-lookup',
     title: 'Maytag Serial Number Decoder',
-    description: 'Decode Maytag serial numbers, estimate appliance age, and use supported legacy and Whirlpool-era Maytag serial paths with clear confidence notes.',
+    description: 'Date a Maytag appliance from its serial number. Covers original Maytag codes and the Whirlpool layout used after 2006, with a year-letter table.',
     htmlTitleOverride: 'Maytag Serial Number Lookup: Find Appliance Age Free | Decode My Item',
     metaDescriptionOverride: 'Decode older Maytag and newer Whirlpool-built Maytag serial numbers to see the likely manufacture year and week. Free, no signup, with notes when the year is uncertain.',
     h1: 'Maytag Serial Number Decoder',
     badge: 'Brand decoder',
     category: 'appliances',
     brandValue: 'maytag',
-    intro: 'Use this Maytag serial number decoder when you already know the brand and need the fastest supported age path across older and newer Maytag appliances.',
-    supportingIntro: 'Maytag can follow more than one serial family. The current decoder handles Whirlpool-era Maytag logic and legacy pre-2006 logic, then flags the result when an era choice is still needed.',
+    intro: 'There are two kinds of Maytag serial. Appliances built before Whirlpool bought the company in 2006 hide the date at the end. Later ones carry it near the front.',
+    supportingIntro: 'Start by deciding which side of 2006 your appliance is on. If you are not sure, leave the era open and compare both answers.',
     decoderIntro: 'Maytag is preselected. Enter the full serial number exactly as printed on the label.',
     decoderPlaceholder: 'Enter Maytag serial number',
+    howToSteps: [
+      'Copy the full serial, including the last two characters.',
+      'Choose Pre-2006 or Post-2006 if you know roughly when it was bought.',
+      'If you do not know, check both results against the style and the model number.'
+    ],
     decodeSectionTitle: 'How to decode a Maytag serial number',
-    decodeSectionBody: 'Modern Whirlpool-era Maytag products often follow a year-code-plus-week pattern similar to Whirlpool-family serials. Older Maytag products may instead use the last two characters for year and month, which is why the era selector can matter.',
+    decodeSectionBody: 'Before 2006, look at the last two characters: the first of them is the year and the final one is the month. After 2006, use the Whirlpool layout: a year code in the second or third position, followed by a two-digit week.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The model number helps separate older legacy Maytag products from Whirlpool-era Maytag platforms. That context matters when the serial format repeats or when the decoder asks you to choose an era.',
+    modelSectionBody: 'The model number can place a Maytag in the right era. Search for it and note when it was sold or reviewed. A model that was on sale in the 1990s belongs to the older system.',
     preGridSections: [
+      {
+        type: 'year-codes',
+        id: 'maytag-legacy-years',
+        title: 'Year letters on pre-2006 Maytags',
+        intro: 'Find the second-to-last character of the serial. The legacy path ended with the 2006 sale, so later repeats of these letters are left out. Only A, E, G and J match two years.',
+        category: 'appliances',
+        brand: 'maytag_pre_2006',
+        codeLabel: 'Year letter',
+        maxYear: 2006
+      },
       {
         type: 'table',
         id: 'maytag-dual-era-example',
         title: 'Worked Maytag dual-era example',
-        intro: 'When the era is unknown, the current workflow evaluates both supported styles and keeps their results separate.',
+        intro: 'The same serial means different things under each rule.',
         rows: [
-          { field: 'Serial 12345678WA — pre-2006 path', meaning: 'Ending W = year; A = January', why: 'The tested legacy path returns January with candidate years 1999 or 2023.' },
-          { field: 'Same serial — post-2006 path', meaning: 'Whirlpool-family length/position logic', why: 'The tested modern path returns candidate years 2013 or 2043.' },
-          { field: 'Era not selected', meaning: '1999, 2013, or 2043 remain', why: 'The interface does not display a fake single confident age when both formats match.' }
+          { field: '12345678WA on the pre-2006 path', meaning: 'W = 1999, A = January', why: 'January 1999. The next use of W would be 2023, long after this layout was retired.' },
+          { field: '12345678WA on the post-2006 path', meaning: '3 = 2013', why: 'Read as a 10-character Whirlpool serial, the third character is the year code.' },
+          { field: 'Era not chosen', meaning: '1999, 2013, or 2043 on paper', why: '2043 has not happened, so the real choice is 1999 or 2013. The appliance itself will usually make that obvious.' }
         ]
       },
       {
         type: 'copy-block',
         id: 'maytag-era-decision',
-        title: 'Why the 2006 era boundary matters',
+        title: 'Telling the two eras apart',
         body: [
-          'Legacy Maytag serials can place year and month codes at the end, while post-2006 Whirlpool-era products commonly use Whirlpool-family year/week positions. Applying the newer rule to every older Maytag would be misleading.',
-          'Use the model family, purchase or installation record, styling, and label format to choose an era. If those clues do not settle it, preserve the combined candidate set and use Smart Lookup rather than forcing a choice.'
+          'Maytag ran its own factories until Whirlpool completed the purchase in 2006 and began closing the Newton, Iowa operation. If the last two characters are both letters, the serial is probably the older kind.',
+          'Maytag also sold appliances from factories it had bought, including Magic Chef, Admiral and Amana. Some from the 1990s and early 2000s do not follow the classic Maytag code. The <a href="/maytag-history">Maytag brand history</a> lists which names joined and when.'
         ]
       }
     ],
-    formatSectionTitle: 'Common Maytag serial number formats',
+    formatSectionTitle: 'The two Maytag layouts',
     formats: [
-      { label: 'Post-2006 Maytag', pattern: 'Whirlpool-style year code + week digits', meaning: 'Many modern Maytag products follow Whirlpool-family year/week logic.', confidence: 'Estimated decade. Era can still matter.' },
-      { label: 'Pre-2006 Maytag', pattern: 'Second-to-last character for year, last character for month', meaning: 'Legacy Maytag products often store year and month at the end of the serial.', confidence: 'Estimated until era is confirmed.' },
-      { label: 'Maytag product-family overlap', pattern: 'Laundry and kitchen products can appear in either path', meaning: 'The current decoder asks for an era when the serial structure alone is not enough to pick the right family.', confidence: 'Estimated until the right era is chosen.' }
+      { label: 'Before 2006', pattern: 'Last two characters = year, month', meaning: 'Ends in two letters. WA is January 1999.', confidence: 'Reliable once the era is confirmed.' },
+      { label: 'After 2006', pattern: 'Year code + two-digit week near the front', meaning: 'The Whirlpool layout, read by serial length.', confidence: 'Some year codes repeat after 30 years.' }
     ],
-    exampleSectionTitle: 'Maytag serial number examples',
+    exampleSectionTitle: 'Maytag serials worked through',
     examples: [
-      { label: 'Verified dual-era fixture', serial: '12345678WA', note: 'The tested legacy path returns January and 1999/2023; the post-2006 path returns 2013/2043. Era context is required.' },
-      { label: 'Verified post-2006-only fixture', serial: 'W10123456', note: 'The pre-2006 ending-code path does not match. The Whirlpool-era path returns candidate years 2011 or 2041.' }
+      { label: 'Could be either era', serial: '12345678WA', note: 'January 1999 on the older rule, or 2013 on the newer one. Check the appliance before choosing.' },
+      { label: 'Newer layout only', serial: 'W10123456', note: 'It does not end in two letters, so the older rule cannot apply. The Whirlpool layout gives 2011.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where Maytag puts the label',
     locations: [
-      { title: 'Laundry products', items: ['Washer lid underside or door opening', 'Dryer door rim or rear cabinet panel'] },
-      { title: 'Refrigerators', items: ['Fresh-food compartment wall', 'Behind produce drawers or upper interior trim'] },
-      { title: 'Dishwashers and cooking products', items: ['Dishwasher inner frame or tub lip', 'Range or oven frame behind the door or drawer opening'] }
+      { title: 'Washers and dryers', items: ['Under the washer lid or near the rear controls', 'Inside the dryer door, on the back, or by the gas access panel'] },
+      { title: 'Refrigerators', items: ['Side wall of the fresh-food section', 'Above or behind the drawers'] },
+      { title: 'Dishwashers and ranges', items: ['Edge of the tub or inner door', 'Oven door frame or bottom drawer opening'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your Maytag serial gives no date',
     problems: [
-      'Use the era selector when it appears because Maytag uses more than one supported serial family.',
-      'Bring the model number when the serial alone does not show whether the appliance is legacy or Whirlpool-era.',
-      'Try Smart Lookup if the ending characters on an older serial are worn or unreadable.',
-      'Do not assume all Maytag products use the same opening year code structure.',
-      'Capture the full serial even when the main date clue may be near the end.'
+      'Try the other era. Choosing the wrong one is the usual cause.',
+      'Check the last two characters closely on an older unit. They are the date, and they wear off first.',
+      'For an Amana, Admiral or Jenn-Air badge, choose that name in the brand list instead of Maytag.',
+      'Mid-century Maytags often have a plate with no date code at all. Finish color, controls and tub material are better clues.',
+      'If only the model number is readable, try <a href="/smart-lookup">Smart Lookup</a>.'
     ],
     faqs: [
-      ['Why are pre-2006 and post-2006 Maytag separate?', 'Legacy Maytag and Whirlpool-era Maytag products use different supported code positions. The acquisition-era boundary changes which rule applies.'],
-      ['What happens when both Maytag formats match?', 'The interface keeps the combined candidate years and explains both paths. It does not choose one era without evidence.'],
-      ['Which characters matter on a legacy Maytag serial?', 'The supported pre-2006 path reads the second-to-last character for year and the last character for month.'],
-      ['Which characters matter on a newer Maytag serial?', 'The post-2006 path uses the Whirlpool-family length-dependent year and production-week positions.'],
-      ['Can the model number determine the era?', 'It can provide platform and generation evidence, but a model should not be treated as a direct serial manufacture date.'],
-      ['Where are Maytag laundry labels located?', 'Official Maytag guidance lists the washer lid/rear control area and dryer door, rear cabinet, or gas-access locations depending on product.']
+      ['Why does Maytag have two different date codes?', 'Whirlpool bought Maytag in 2006 and moved production to its own system. The badge stayed the same, but the serial changed.'],
+      ['How old is my Maytag washer?', 'If the serial ends in two letters, look up the first of them in the table on this page. If not, it probably uses the newer Whirlpool layout.'],
+      ['Which characters matter on an older Maytag?', 'Only the last two. The second-to-last is the year and the last is the month.'],
+      ['What if both eras give a believable year?', 'Look at the controls, finish and style, or search for the model number to see when it was sold.'],
+      ['Can the model number tell me which era applies?', 'Often, yes. Find out when that model was sold. If it was only sold before 2006, use the older rule.'],
+      ['Where is the serial number on a Maytag dryer?', 'Open the door and check the frame. If it is not there, look at the back of the cabinet or near the gas access panel.']
     ],
     relatedLinks: [
       ['maytag-history', 'Maytag Brand History'],
@@ -2910,24 +3020,29 @@ const pages = [
     badge: 'Brand decoder',
     category: 'appliances',
     brandValue: 'kenmore',
-    intro: 'Use this Kenmore serial number decoder when you already know the brand and need the fastest supported path into the correct OEM serial rule.',
-    supportingIntro: 'Kenmore does not manufacture its own appliances. The current decoder uses the model prefix to route the serial into Whirlpool, GE, LG, Frigidaire, and other supported OEM logic, then leaves the result estimated when the OEM is not fully confirmed.',
+    intro: 'Kenmore never built its own appliances, so the first step is finding out who did. The first three digits of the model number tell you, and then the serial can be read.',
+    supportingIntro: 'Have both numbers ready. A Kenmore washer with model 110.xxxxx was built by Whirlpool, and a refrigerator with model 795.xxxxx was built by LG. Their serials are read in completely different ways.',
+    howToSteps: [
+      'Copy the model number, including the three digits before the dot.',
+      'Pick that prefix from the chart or the drop-down so the right manufacturer is used.',
+      'Enter the serial number to see the possible dates.'
+    ],
     decoderIntro: 'Kenmore is preselected. Use the full serial and keep the model prefix nearby if possible.',
     decoderPlaceholder: 'Enter Kenmore serial number',
     decodeSectionTitle: 'How to decode a Kenmore serial number',
-    decodeSectionBody: 'Kenmore decoding usually starts with the model prefix rather than the serial alone. Once the OEM platform is identified, the serial can follow Whirlpool-family, GE-family, LG-family, or other supported manufacturer logic.',
+    decodeSectionBody: 'Look up the three-digit prefix in the chart above. If it says Whirlpool, the serial holds a year code and a week. If it says GE, the first two letters are the month and year. If it says LG, the first three digits are the year and month.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The first three digits of the Kenmore model number are often the key to identifying the actual manufacturer. That is why the model number matters more on Kenmore than it does on many direct-manufacturer brands.',
-    formatSectionTitle: 'Common Kenmore serial number formats',
+    modelSectionBody: 'On most brands the model number is a backup. On Kenmore it comes first, because the prefix names the factory. The digits after the dot identify the product and are what you need to order parts.',
+    formatSectionTitle: 'Three common Kenmore serial layouts',
     formats: [
-      { label: 'Whirlpool-built Kenmore', pattern: 'Model prefixes such as 106 or 110 often point to Whirlpool-family logic', meaning: 'The serial usually follows the Whirlpool year/week decode path after the OEM is identified.', confidence: 'Estimated until OEM is confirmed.' },
-      { label: 'GE-built Kenmore', pattern: 'Prefixes such as 362 or 363 often point to GE-family logic', meaning: 'The serial often follows the GE opening month/year letter pattern after OEM routing.', confidence: 'Estimated until OEM is confirmed.' },
-      { label: 'LG-built Kenmore', pattern: 'Prefix 795 commonly points to LG-family refrigerator logic', meaning: 'The serial often follows the LG year-digit-plus-month pattern once the OEM is identified.', confidence: 'Estimated until OEM is confirmed.' }
+      { label: 'Whirlpool-built Kenmore', pattern: 'Prefix 106, 110 or 665', meaning: 'Year code and two-digit week near the front of the serial.', confidence: 'Some year codes repeat after 30 years.' },
+      { label: 'GE-built Kenmore', pattern: 'Prefix 362 or 363', meaning: 'Two opening letters: month, then year.', confidence: 'Year letters repeat every 12 years.' },
+      { label: 'LG-built Kenmore', pattern: 'Prefix 795', meaning: 'One year digit and a two-digit month.', confidence: 'Decade repeats every ten years.' }
     ],
-    exampleSectionTitle: 'Kenmore serial number examples',
+    exampleSectionTitle: 'Kenmore serials worked through',
     examples: [
-      { label: 'Verified LG-built Kenmore route', serial: '795.74053.410 + 410KR00219', note: 'Prefix 795 selects LG logic. The serial returns October and candidate years 2004, 2014, or 2024.' },
-      { label: 'Verified Samsung-family serial fixture', serial: 'A00843ESC00128', note: 'The supported Samsung path returns December with candidate years 2009 or 2029; the OEM must be established before applying that rule.' }
+      { label: 'Kenmore built by LG', serial: '795.74053.410 + 410KR00219', note: 'Prefix 795 means LG. The serial starts 410, which is October of 2004, 2014 or 2024.' },
+      { label: 'Kenmore built by Samsung', serial: 'A00843ESC00128', note: 'Read as a Samsung serial, this is December 2009. Confirm Samsung was the maker first, because the same characters mean nothing under another brand\'s rule.' }
     ],
     locationSectionTitle: 'Where to find the model and serial number',
     locations: [
@@ -2937,18 +3052,18 @@ const pages = [
     ],
     problemSectionTitle: 'If the serial number does not decode',
     problems: [
-      'Add the model prefix because Kenmore routing often depends on the OEM manufacturer.',
-      'Do not assume Kenmore uses one universal serial system across all appliances.',
+      'Add the model prefix. Without it, the serial may be read with the wrong company\'s rule.',
+      'Check each appliance separately. A Kenmore washer and refrigerator bought together may have different makers.',
       'Try Smart Lookup if the model prefix is missing or unreadable.',
-      'Use product category to avoid mixing refrigerator, laundry, and cooking-family assumptions.',
-      'Capture the full serial even if the OEM path is not known yet.'
+      'If the prefix is not in the chart, search the full model number to find the manufacturer.',
+      'Copy the whole serial, even if you do not know the maker yet.'
     ],
     faqs: [
-      ['Why is Kenmore not decoded with one brand-wide rule?', 'Kenmore products were built by multiple OEMs. The model prefix determines which manufacturer family is the appropriate serial path.'],
-      ['What does Kenmore prefix 795 mean in this tool?', 'It routes the appliance to the supported LG-family decoder. The full model and serial should still be retained.'],
-      ['What happens when no Kenmore prefix is available?', 'The current interface permits a documented Whirlpool-family fallback, but labels the OEM assumption. Smart Lookup is safer when the prefix can be recovered.'],
-      ['Is a Kenmore model prefix always the first three digits?', 'The supported helper extracts the first three digits from a complete model such as 795.74053.410. Do not use three digits copied from an unrelated label field.'],
-      ['Why can a correctly routed Kenmore result still show several years?', 'OEM formats such as LG, GE, Whirlpool, and Samsung can reuse year codes. Correct routing does not remove that separate cycle ambiguity.'],
+      ['Why is Kenmore not decoded with one brand-wide rule?', 'Sears sold the Kenmore name but bought the appliances from other companies. Each one used its own serial layout.'],
+      ['What does Kenmore prefix 795 mean in this tool?', 'LG built the appliance, so the serial is read with LG\'s layout.'],
+      ['What happens when no Kenmore prefix is available?', 'The tool uses a Whirlpool-family fallback, because Whirlpool built more Kenmore appliances than anyone else, and says that it made that assumption. Treat the date as a guess until you find the model number.'],
+      ['Is a Kenmore model prefix always the first three digits?', 'Yes. In 795.74053.410 the prefix is 795. Make sure you are reading the model line and not the serial line.'],
+      ['Why do I still see several years after adding the prefix?', 'LG, GE and Whirlpool all reuse their year codes. The prefix finds the right rule, but a receipt or the model\'s sale dates may be needed to choose the year.'],
       ['Where can I verify the complete Kenmore model?', 'Use the product label and Kenmore manual lookup. The manual search requires the model identifier, not the serial number.']
     ],
     relatedLinks: [
@@ -2966,20 +3081,20 @@ const pages = [
         type: 'table',
         id: 'kenmore-worked-example',
         title: 'Worked Kenmore OEM-routing example',
-        intro: 'The model prefix selects the decoder; the serial then supplies the date positions.',
+        intro: 'First find the maker, then read the date.',
         rows: [
-          { field: 'Model 795.74053.410', meaning: 'Prefix 795', why: 'The tested routing helper identifies an LG-built Kenmore refrigerator.' },
-          { field: 'Serial 410KR00219', meaning: 'LG year digit 4; month 10', why: 'The decoder returns October with candidate years 2004, 2014, or 2024.' },
-          { field: 'No additional model-era evidence', meaning: 'All three years remain', why: 'OEM routing identifies the rule but does not automatically resolve a repeating decade.' }
+          { field: 'Model 795.74053.410', meaning: 'Prefix 795', why: 'This is an LG-built Kenmore refrigerator.' },
+          { field: 'Serial 410KR00219', meaning: 'LG year digit 4; month 10', why: 'October of 2004, 2014 or 2024.' },
+          { field: 'Choosing the year', meaning: 'Three possibilities', why: 'LG repeats its year digit every ten years. A receipt or the kitchen\'s age will usually settle it.' }
         ]
       },
       {
         type: 'copy-block',
         id: 'kenmore-fallback-limit',
-        title: 'What the no-prefix fallback does and does not prove',
+        title: 'What if you only have the serial number?',
         body: [
-          'The current interface allows decoding without a model prefix and uses a documented Whirlpool-family fallback so the tool remains usable. That fallback is an assumption about OEM routing, not proof that Whirlpool built the unit.',
-          'For an approval-facing result, recover the full model from the label, manual, registration, or Smart Lookup whenever possible and record whether the OEM was confirmed or assumed.'
+          'If you leave the prefix blank, the tool reads the serial with a Whirlpool-family fallback and tells you so. That can be right, but it is not proof that Whirlpool built the appliance.',
+          'Look for the full model number on the label, the manual or an old receipt before you rely on the date, especially for an insurance claim.'
         ]
       },
       {
@@ -3172,32 +3287,37 @@ const pages = [
   {
     slug: 'carrier-serial-number-lookup',
     title: 'Carrier Serial Number Decoder',
-    description: 'Decode Carrier serial numbers, estimate HVAC age, and use the supported Carrier year-position logic with concise rating-plate guidance.',
+    description: 'Read the production week and year from a Carrier serial number. Works for Carrier air conditioners, heat pumps, furnaces, and air handlers.',
     htmlTitleOverride: 'Carrier Serial Number Lookup — HVAC Age & Manufacture Date | Decode My Item',
     metaDescriptionOverride: 'Look up Carrier serial numbers to find the manufacture date, HVAC age, and production year. Supports Carrier air conditioners, furnaces, and heat pumps. Free and instant.',
     h1: 'Carrier Serial Number Decoder',
     badge: 'HVAC brand decoder',
     category: 'hvac',
     brandValue: 'carrier',
-    intro: 'Use this Carrier serial number decoder when you already know the brand and want the fastest supported HVAC age path from the rating plate.',
-    supportingIntro: 'Carrier serial formats are brand-specific HVAC paths. The current decoder supports the common Carrier year-position logic and keeps the result focused on rating-plate serial research instead of generic model-number guesses.',
+    intro: 'The first four digits of most Carrier serial numbers are a week and a year. Enter the serial from the rating plate and this page turns it into a production date.',
+    supportingIntro: 'A Carrier unit whose serial starts with 1419 was built in week 14 of 2019. The order trips people up: Carrier puts the week first, while Trane and Goodman put the year first.',
     decoderIntro: 'Carrier is preselected. Enter the full HVAC serial number exactly as printed on the rating plate.',
     decoderPlaceholder: 'Enter Carrier serial number',
+    howToSteps: [
+      'Find the rating plate: on the side of an outdoor unit, or behind the service door of a furnace.',
+      'Type the whole serial number, not just the first four digits.',
+      'Compare the result with what you know about the house, such as the installation date or a permit.'
+    ],
     decodeSectionTitle: 'How to decode a Carrier serial number',
-    decodeSectionBody: 'Supported Carrier serial decoding commonly uses digits 3-4 as the production year. Depending on the exact family, surrounding digits may track week, plant, or production sequence rather than a direct month.',
+    decodeSectionBody: 'Split the first four digits into two pairs. The first pair is the production week, from 01 to 53. The second pair is the year. Pairs from 00 to 50 are read as the 2000s, and higher pairs as the 1900s. Everything after the fourth digit identifies the individual unit and has nothing to do with its age.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The Carrier model number helps confirm equipment family and product generation. That becomes useful when the serial fits a supported year position but you still need model-era context for a stronger replacement or claim summary.',
+    modelSectionBody: 'The model number tells you what the unit is, not when it was made. Use it to look up a manual, match a replacement, or check whether the indoor and outdoor units belong together.',
     preGridSections: [
       {
         type: 'table',
         id: 'carrier-worked-examples',
         title: 'Worked Carrier serial examples',
-        intro: 'The supported Carrier path validates digits 1-2 as a week number (1-53) and reads digits 3-4 as the production year.',
+        intro: 'Two serials, one modern and one from the 1990s, read pair by pair.',
         rows: [
-          { field: 'Digits 1-2 of 1419XXXX', meaning: 'Week code "14" (valid: 1-53)', why: 'Confirms the opening digits look like a genuine Carrier rating-plate serial before the year is read.' },
-          { field: 'Digits 3-4 of 1419XXXX', meaning: 'Year code "19"', why: '19 is 50 or under, so it resolves to 2019. Result: 2019 (year only; this format does not resolve a month).' },
-          { field: 'Digits 1-2 of 0892XXXX', meaning: 'Week code "08" (valid: 1-53)', why: 'Confirms the format before the year is read.' },
-          { field: 'Digits 3-4 of 0892XXXX', meaning: 'Year code "92"', why: '92 is over 50, so the supported path resolves it to 1992 instead of 2092. Result: 1992.' }
+          { field: '1419XXXX, digits 1-2', meaning: 'Week 14', why: 'Week 14 falls around early April.' },
+          { field: '1419XXXX, digits 3-4', meaning: 'Year 2019', why: '19 is 50 or lower, so it belongs to the 2000s. Result: week 14 of 2019.' },
+          { field: '0892XXXX, digits 1-2', meaning: 'Week 08', why: 'Week 8 falls around late February.' },
+          { field: '0892XXXX, digits 3-4', meaning: 'Year 1992', why: '92 is above 50, so it belongs to the 1900s. Result: week 8 of 1992.' }
         ]
       },
       {
@@ -3205,8 +3325,8 @@ const pages = [
         id: 'why-carrier-varies',
         title: 'Why Carrier-family serials can vary',
         body: [
-          'Carrier, Bryant, and Payne share the same parent company, and related HVAC brands can use similar digit-position conventions. The supported logic on this page is specific to Carrier-branded rating plates &mdash; a visually similar serial on a different badge is not guaranteed to follow the identical rule, so use the brand printed on the equipment rather than assuming every Carrier-family badge decodes identically.',
-          'Plant, product line, and era can also affect which digits carry meaningful information beyond the year. When the serial does not match the supported digits-3-4-year pattern, treat the result as unsupported rather than guessing at a different position.'
+          'Carrier has owned Bryant and Payne since a 1955 merger, and it added Heil, Tempstar, Comfortmaker, Arcoaire and KeepRite when it bought International Comfort Products in 1999 and 2000. A unit with one of those badges may come from a Carrier-owned factory without using the Carrier serial layout.',
+          'Choose the badge that is actually on the cabinet. Bryant and Payne have their own entries in the brand list above. The <a href="/carrier-history">Carrier brand history</a> shows when each name joined the company.'
         ]
       },
       {
@@ -3214,60 +3334,52 @@ const pages = [
         id: 'carrier-multiple-years',
         title: 'Does a Carrier serial show more than one possible year?',
         body: [
-          'No &mdash; unlike some appliance brands, the supported Carrier serial format does not use a repeating year cycle, so a successful decode resolves to a single year rather than a list of candidates.',
-          'When Carrier decoding does not produce a result, it is usually because the input failed a validation check rather than because of year ambiguity: the current logic rejects a week code outside 1-53, and it rejects a resulting year that would fall more than a couple of years in the future. In those cases, double-check the serial against the rating plate or try Smart Lookup rather than assuming the equipment is simply too new or too old to support.'
+          'No. The year is written out as two digits, so there is no repeating letter to untangle the way there is on many kitchen appliances. You get one week and one year.',
+          'If you get no result at all, look at the first two digits. A number above 53 cannot be a week, which usually means a digit was misread or the number came from a different line on the plate.'
         ]
       },
       {
         type: 'copy-block',
         id: 'carrier-model-tonnage',
-        title: 'Model number and tonnage context',
+        title: 'Finding the tonnage',
         body: [
-          'The serial number is what this decoder reads for manufacture year. The model number is a separate identifier for equipment family and generation &mdash; this site does not currently decode tonnage or capacity from a Carrier model number.',
-          'For tonnage or capacity details, check the equipment nameplate directly. Use the serial for age and the model number for product/capacity research as two separate signals rather than combining them into a single reading.'
+          'Capacity comes from the model number, and this site does not currently decode tonnage or capacity from a Carrier model number. Read it from the nameplate or the product data sheet for that model.',
+          'For a replacement estimate you will want both facts: the age from the serial and the capacity from the plate.'
         ]
       }
     ],
-    formatSectionTitle: 'Common Carrier serial number formats',
+    formatSectionTitle: 'How each part of a Carrier serial is read',
     formats: [
-      { label: 'Carrier condenser and heat-pump serials', pattern: 'Digits 3-4 commonly map the year', meaning: 'The current decoder uses the supported Carrier year position rather than a generic appliance-style month code.', confidence: 'Moderate to high confidence when the label matches the supported format.' },
-      { label: 'Carrier furnaces', pattern: 'Digits 3-4 commonly map the year', meaning: 'Furnaces often follow the same supported Carrier year position.', confidence: 'Moderate to high confidence.' },
-      { label: 'Carrier indoor units', pattern: 'Same supported year position', meaning: 'Air handlers and other indoor units often use the same main year placement.', confidence: 'Moderate to high confidence.' }
+      { label: 'Digits 1-2', pattern: 'WW = production week', meaning: 'Runs from 01 to 53. Divide by about 4.3 for a rough month.', confidence: 'Reliable when the number is 53 or lower.' },
+      { label: 'Digits 3-4', pattern: 'YY = production year', meaning: '00-50 means 2000-2050 and 51-99 means 1951-1999. Years more than two ahead of today are rejected.', confidence: 'Reliable on the four-digit layout.' },
+      { label: 'Remaining characters', pattern: 'Unit identifier', meaning: 'Needed for warranty and registration, but not for the date.', confidence: 'Not used for age.' }
     ],
-    exampleSectionTitle: 'Carrier serial number examples',
+    exampleSectionTitle: 'Carrier results that need a second look',
     examples: [
-      { label: 'Illustrative Carrier pattern', serial: 'XX19XXXXX', note: 'Illustrative Carrier-family pattern. The supported path focuses on digits 3-4 for the production year.' },
-      { label: 'Rating-plate reminder', serial: 'Full serial required', note: 'Capture the full rating-plate serial even when the key year signal appears early in the code.' },
-      { label: 'HVAC context reminder', serial: 'Model family still helps', note: 'The model number helps verify the product generation and supports replacement research after the serial date is estimated.' },
-      { label: 'Worked example', serial: '1419XXXX', note: 'Digits 1-2 (14) validate as a week number, and digits 3-4 (19) resolve to year 2019. This format returns a year only, not a month.' },
-      { label: 'Worked example (older unit)', serial: '0892XXXX', note: 'Digits 3-4 (92) fall above the 50 pivot, so the supported logic resolves this to 1992 rather than 2092.' }
+      { label: 'Impossible week', serial: '6019XXXX', note: 'There is no week 60, so this returns no date. Check whether the 6 is really a 0 or a 5.' },
+      { label: 'Pairs read backwards', serial: '1914XXXX', note: 'Week 19 of 2014, not 2019. If the unit is clearly newer than 2014, compare the serial with the plate again.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where Carrier puts the rating plate',
     locations: [
-      { title: 'Outdoor condensers and heat pumps', items: ['Side cabinet rating plate near service valves', 'Exterior panel near refrigerant line connections'] },
-      { title: 'Furnaces', items: ['Inside the front service door', 'Side cabinet rating plate near burner or blower area'] },
-      { title: 'Air handlers and indoor units', items: ['Access panel or blower compartment sticker', 'Exterior cabinet label near electrical data'] }
+      { title: 'Outdoor condensers and heat pumps', items: ['Side of the cabinet, close to the refrigerant lines', 'Check near the electrical access panel if the first side is blank'] },
+      { title: 'Furnaces', items: ['Behind the front service door', 'Turn the power off at the switch before you remove the door'] },
+      { title: 'Air handlers and indoor units', items: ['On or behind the blower access panel', 'Next to the electrical data label'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your Carrier serial gives no date',
     problems: [
-      'Use the full rating-plate serial instead of a partial photo or handwritten note.',
-      'Make sure the product is Carrier-family equipment and not just a similar private-label unit.',
-      'Use the model number to confirm the family when the serial year is clear but the product generation is not.',
-      'Try Smart Lookup if the label is damaged or if the serial does not match the supported Carrier family pattern.',
-      'Do not apply appliance-style month/year rules to HVAC equipment.',
-      'Check the opening two digits: the supported path rejects a week code outside 1-53 rather than guessing at a year.',
-      'A model number alone, without a serial, cannot produce a manufacture date here &mdash; try Smart Lookup for model-only research.'
+      'Check that you copied the serial line and not the model or product number. Both are on the same plate.',
+      'Look again at 0 and 8, 1 and 7, and 5 and 6, which are easy to confuse on a weathered plate.',
+      'Photograph the plate at an angle with a flashlight if sun has faded the print.',
+      'Decode the indoor and outdoor units separately. They are often replaced years apart.',
+      'If only the model number is readable, use <a href="/smart-lookup">Smart Lookup</a> to estimate the years that model was sold.'
     ],
     faqs: [
-      ['How old is my Carrier unit?', 'Use the serial number from the rating plate. The supported Carrier path commonly reads digits 3-4 as the production year.'],
-      ['Can the Carrier model number tell me the age?', 'Not as directly as the serial number. It is better for identifying the family and supporting replacement research.'],
-      ['Why does my Carrier serial number not decode?', 'The label may be partial, the product may follow a different family, or the serial may fall outside the supported Carrier path.'],
-      ['Where is the Carrier serial number plate located?', 'Most Carrier equipment places it on the outdoor cabinet, indoor access panel, or furnace service area depending on product type.'],
-      ['Can this support claim documentation?', 'Yes. Serial-based age support is useful for HVAC claims, especially when the rating plate photo is saved with the file.'],
-      ['What date does a Carrier serial number show?', 'The supported Carrier path resolves to a single production year read from digits 3-4. It does not resolve a month on this format.'],
-      ['Is there a Carrier model number lookup?', 'This page focuses on serial-based age decoding. The model number is best used alongside the serial to confirm equipment family rather than as a stand-alone age lookup.'],
-      ['Does the Carrier model number tell me the tonnage?', 'This site does not decode tonnage or capacity from the model number. Check the equipment nameplate for tonnage details.'],
-      ['What if my Carrier serial is unsupported?', 'Confirm the full serial matches the rating plate, verify the opening two digits form a valid week number (1-53), and try Smart Lookup if the format still does not resolve.']
+      ['How old is my Carrier air conditioner?', 'Read the third and fourth digits of the serial number. A serial that starts 1419 was built in 2019. The first two digits narrow it to week 14.'],
+      ['Is the build date the same as the installation date?', 'No. A unit can sit in a warehouse for months before it is installed. For warranty questions, use the installation paperwork. For age, use the serial.'],
+      ['Does this work for Bryant and Payne?', 'They have their own entries in the brand list. Pick the badge on the unit rather than choosing Carrier for all three.'],
+      ['Can I get the age from the Carrier model number?', 'Not a build date. A model number can only show the span of years a product line was sold.'],
+      ['Does the Carrier model number tell me the tonnage?', 'Carrier model numbers relate to capacity, but this site does not decode it. Use the nameplate or the product data sheet.'],
+      ['Why do my furnace and outdoor unit show different years?', 'Each one has its own serial and its own build date. A gap of several years usually means one of them has been replaced.']
     ],
     relatedLinks: [
       ['carrier-history', 'Carrier Brand History'],
@@ -3284,74 +3396,79 @@ const pages = [
   {
     slug: 'trane-serial-number-lookup',
     title: 'Trane Serial Number Decoder',
-    description: 'Decode modern Trane HVAC serials: the year comes first, then the production week. Covers 2002-present numeric serials, with model/nameplate help when the format differs.',
+    description: 'Read the year and production week from a Trane or American Standard serial number. Covers numeric serials from 2002 to today.',
     h1: 'Trane Serial Number Decoder',
     badge: 'HVAC brand decoder',
     category: 'hvac',
     brandValue: 'trane',
-    intro: 'Use this Trane serial number decoder when you already know the brand and want the fastest supported HVAC age path from the rating plate.',
-    supportingIntro: 'The current decoder supports Trane numeric serials from 2002 on, not every historical Trane serial era. Trane puts the year first and the production week second, so a 10-character serial such as 130313596L reads as 2013, week 03.',
+    intro: 'Trane writes the year first and the week second. Enter the serial from the nameplate and this page works out which digits are which.',
+    supportingIntro: '130313596L was built in 2013, week 03. Read it in the wrong order and you would get 2003, which is an easy way to call a unit ten years older than it is.',
     decoderIntro: 'Trane is preselected. Enter the full HVAC serial number exactly as printed on the rating plate.',
     decoderPlaceholder: 'Enter Trane serial number',
+    howToSteps: [
+      'Find the nameplate on the outdoor cabinet or behind the furnace door.',
+      'Count the characters. Ten means 2010 or later, and nine means 2002 to 2009.',
+      'Enter the full serial, including any letters at the end.'
+    ],
     decodeSectionTitle: 'How to decode a Trane serial number',
-    decodeSectionBody: 'On 10-character serials (2010 on), digits 1-2 are the year and digits 3-4 are the production week (01-53). On 9-character serials (2002-2009), digit 1 is the year and digits 2-3 are the week. The output is a year and production week; it does not claim an exact day. Years beyond the current one-year future tolerance are rejected.',
+    decodeSectionBody: 'A 10-character serial starts with a two-digit year and a two-digit production week. A 9-character serial starts with a single year digit and then the week. Years past a one-year future tolerance are rejected, because they mean a digit was misread.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The model identifies the component and equipment family. It is useful for manuals, warranty records, and replacement research, but this page does not decode tonnage or manufacture date from the model.',
+    modelSectionBody: 'The model number identifies the type of equipment and is what a contractor needs for parts or a matching replacement. This page does not read capacity or age from it.',
     preGridSections: [
       {
         type: 'table',
         id: 'trane-worked-example',
         title: 'Verified Trane format example',
-        intro: 'This sanitized fixture exercises the supported numeric path and its validation boundaries.',
+        intro: 'Four serials showing what is and is not readable.',
         rows: [
-          { field: 'Serial 130313596L', meaning: 'Year 13; week 03', why: 'A 10-character serial: digits 1-2 give 2013 and digits 3-4 give production week 03.' },
-          { field: 'Serial 91531S41F', meaning: 'Year 9; week 15', why: 'A 9-character serial from 2002-2009: digit 1 gives 2009 and digits 2-3 give week 15.' },
-          { field: 'Serial AB1234567', meaning: 'Does not match numeric opening', why: 'The decoder rejects it rather than misreading digits later in the string as a year.' },
-          { field: 'Serial 9912A12345', meaning: 'Would imply 2099', why: 'The decoder rejects a year beyond its supported one-year future tolerance.' }
+          { field: '130313596L', meaning: '2013, week 03', why: 'Ten characters, so digits 1-2 are the year and 3-4 are the week. Mid-January 2013.' },
+          { field: '91531S41F', meaning: '2009, week 15', why: 'Nine characters, so digit 1 is the year and 2-3 are the week. Around the second week of April 2009.' },
+          { field: 'AB1234567', meaning: 'No date', why: 'It starts with letters. Trane used a year letter from about 1983 to 2001, and that system is not covered here.' },
+          { field: '9912A12345', meaning: 'No date', why: 'It would mean 2099. Recheck the first two digits.' }
         ]
       },
       {
         type: 'copy-block',
         id: 'trane-supported-boundary',
-        title: 'What this Trane page does not cover',
+        title: 'American Standard units and older Tranes',
         body: [
-          'Trane has used more than one identifier style across product families and eras. Letter-first serials from about 1983-2001 use a year letter and are not decoded here; treat them as unsupported rather than reshaping them to fit the numeric example.',
-          'Use the complete model and serial from each HVAC component. Trane registration and warranty support treat those as separate identifiers, and indoor and outdoor units may need to be researched individually.'
+          'American Standard heating and cooling equipment is made by Trane, a link that goes back to American Standard\'s purchase of the company in 1984. The serials are read the same way, so either badge works here.',
+          'If the serial starts with a letter, the unit is probably from before 2002 and more than 20 years old. For an exact year, a Trane dealer may be able to look up the serial. The <a href="/trane-history">Trane brand history</a> has design clues that help with older equipment.'
         ]
       }
     ],
-    formatSectionTitle: 'Common Trane serial number formats',
+    formatSectionTitle: 'Trane serials by period',
     formats: [
-      { label: 'Trane serials from 2010 on', pattern: 'YYWW + 6 characters (10 total)', meaning: 'Digits 1-2 are the year and digits 3-4 are the production week.', confidence: 'Moderate to high confidence when the label matches the supported path.' },
-      { label: 'Trane serials from 2002-2009', pattern: 'YWW + 6 characters (9 total)', meaning: 'Digit 1 is the year (2002-2009) and digits 2-3 are the production week.', confidence: 'Moderate to high confidence.' },
-      { label: 'Older letter-first serials', pattern: 'Year letter first (about 1983-2001)', meaning: 'Not decoded here. Use the model, nameplate records, or Smart Lookup.', confidence: 'Unsupported.' }
+      { label: '2010 to today', pattern: 'YYWW, 10 characters', meaning: '2241 at the front means week 41 of 2022.', confidence: 'Reliable on 10-character serials.' },
+      { label: '2002 to 2009', pattern: 'YWW, 9 characters', meaning: 'The first digit runs from 2 to 9.', confidence: 'Reliable on 9-character serials.' },
+      { label: 'About 1983 to 2001', pattern: 'Starts with a year letter', meaning: 'Recognizable by the leading letter, but not decoded here.', confidence: 'Not covered.' }
     ],
-    exampleSectionTitle: 'Trane serial number examples',
+    exampleSectionTitle: 'Trane serials worked through',
     examples: [
-      { label: 'Verified supported fixture', serial: '130313596L', note: 'The Trane regression reads 13 as the year and 03 as the week, returning 2013, week 03.' },
-      { label: 'Verified 2002-2009 fixture', serial: '91531S41F', note: 'The Trane regression reads 9 as the year and 15 as the week, returning 2009, week 15.' }
+      { label: 'Ten characters', serial: '130313596L', note: '13 is 2013 and 03 is the third week of January.' },
+      { label: 'Nine characters', serial: '91531S41F', note: '9 is 2009 and 15 is the second week of April.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where Trane puts the nameplate',
     locations: [
-      { title: 'Outdoor condensers and heat pumps', items: ['Side cabinet rating plate near service valves', 'Exterior panel near refrigerant line connections'] },
-      { title: 'Furnaces', items: ['Inside the front service door', 'Side cabinet plate near burner or blower area'] },
-      { title: 'Air handlers and indoor units', items: ['Access panel or blower compartment label', 'Exterior cabinet sticker near electrical specs'] }
+      { title: 'Outdoor units', items: ['Metal plate or sticker on the cabinet, often by the refrigerant connections', 'Look low on the panel if plants are in the way'] },
+      { title: 'Furnaces', items: ['Inside the upper or lower front door', 'Switch off the power before opening it'] },
+      { title: 'Air handlers', items: ['On the front of the cabinet or just inside the access panel', 'Attic units may need a phone camera to reach the label'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your Trane serial gives no date',
     problems: [
-      'Use the full rating-plate serial rather than a partial copied string.',
-      'Confirm that the product is Trane-family equipment (Trane or American Standard) before assuming the year-first position.',
-      'Use the model number to confirm the family after the year is estimated.',
-      'Try Smart Lookup if the label is damaged or if the serial does not match the supported Trane structure.',
-      'Do not apply appliance-style month/year rules to HVAC serials.'
+      'Count the characters. The first digits are read differently on 9- and 10-character serials.',
+      'Copy the serial line, not the model line above it.',
+      'A leading letter means an older unit that this page does not cover.',
+      'Check the coil and the outdoor unit separately, since they are often from different years.',
+      'If the plate is unreadable, look for an installer\'s sticker or a permit, or try <a href="/smart-lookup">Smart Lookup</a> with the model.'
     ],
     faqs: [
-      ['Which Trane format is supported here?', 'Numeric serials from 2002 on. On 10-character serials digits 1-2 are the year and 3-4 the week; on 9-character serials digit 1 is the year and 2-3 the week.'],
-      ['Does the supported Trane result include a production week?', 'Yes. The result shows the production year and week (01-53). It does not claim an exact day.'],
-      ['Why is an alphabetic Trane serial rejected?', 'It falls outside this bounded numeric path. The tool does not scan later digits and invent a year.'],
-      ['Should I combine indoor and outdoor unit serials?', 'No. Photograph and research each component nameplate separately because a split system can contain components from different production dates.'],
-      ['Where does Trane say to find the serial?', 'Trane identifies the unit nameplate, metal tag, or sticker as the source for registration identifiers.'],
-      ['What should I do with an older unsupported Trane format?', 'Keep the full model and serial, check official warranty or manual records, or use Smart Lookup without forcing it into the modern numeric rule.']
+      ['How do I find the age of a Trane unit?', 'On a 10-character serial, the first two digits are the year. On a 9-character serial, the first digit is the last digit of a year from 2002 to 2009.'],
+      ['Why did another website give me a different year?', 'Some guides read Trane serials as week then year. Trane\'s own year table puts the year first, and that is the order used here.'],
+      ['Does this work for American Standard?', 'Yes. American Standard furnaces, air conditioners and heat pumps are made by Trane and use the same serial layout.'],
+      ['My serial starts with a letter. How old is the unit?', 'Most likely from about 1983 to 2001. A Trane dealer may be able to look up the exact year.'],
+      ['Should the indoor and outdoor units match?', 'Not necessarily. Each has its own nameplate, and it is common to replace one before the other.'],
+      ['Is the week in the serial the installation week?', 'No. It is when the unit was built. Installation can follow weeks or months later.']
     ],
     relatedLinks: [
       ['trane-history', 'Trane Brand History'],
@@ -3369,72 +3486,86 @@ const pages = [
   {
     slug: 'rheem-serial-number-lookup',
     title: 'Rheem HVAC Serial Number Decoder',
-    description: 'Decode the supported Rheem HVAC letter-plus-WWYY serial format. Water-heater users are directed to the separate water-heater workflow.',
+    description: 'Read the production week and year from a Rheem HVAC serial number. Rheem water heaters use a different layout and have their own guide.',
     h1: 'Rheem HVAC Serial Number Decoder',
     badge: 'HVAC brand decoder',
     category: 'hvac',
     brandValue: 'rheem',
-    intro: 'Use this route only for Rheem heating and cooling equipment. Rheem water heaters use separate serial styles and should be researched through the existing water-heater guide.',
-    supportingIntro: 'The supported HVAC path reads a letter followed by a WWYY block. It must not be mixed with Rheem water-heater formats such as MMYY, embedded WWYY, or plant-prefix styles.',
+    intro: 'This page is for Rheem HVAC: air conditioners, heat pumps, furnaces and air handlers. Rheem water heaters are dated differently and have their own guide.',
+    supportingIntro: 'Rheem heating and cooling serials start with a letter, then a two-digit week and a two-digit year. X4502 at the front means week 45 of 2002.',
     decoderIntro: 'Rheem is preselected. Enter the full HVAC serial number exactly as printed on the rating plate.',
     decoderPlaceholder: 'Enter Rheem HVAC serial number',
+    howToSteps: [
+      'Confirm the unit heats or cools air. For a water tank, use the water-heater guide.',
+      'Copy the serial from the nameplate, including the letter at the front.',
+      'Enter it to get the week and year.'
+    ],
     decodeSectionTitle: 'How to decode a Rheem serial number',
-    decodeSectionBody: 'Supported Rheem HVAC serial decoding commonly looks for a four-digit week/year block after an opening letter. In many supported cases, the first two digits of that block point to production week and the next two point to year.',
+    decodeSectionBody: 'Skip the opening letter and split the next four digits into two pairs. The first pair is the week, from 01 to 53, and the second is the year. Rheem\'s order is the reverse of Trane\'s, so do not carry a habit from one to the other.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The HVAC model identifies component family and supports manual, capacity, and replacement research. This page does not infer tonnage or date from the model number.',
+    modelSectionBody: 'Rheem HVAC model numbers describe the equipment and its options. They help a contractor match parts, but they do not hold the build date, and this page does not read capacity from them.',
     preGridSections: [
-      {
-        type: 'table',
-        id: 'rheem-hvac-worked-example',
-        title: 'Verified Rheem HVAC example',
-        intro: 'The current HVAC regression distinguishes this path from Rheem water-heater parsing.',
-        rows: [
-          { field: 'Serial X4502XXXX', meaning: 'Opening letter X; WWYY block 4502', why: 'The supported Rheem HVAC decoder returns production week 45 of 2002.' },
-          { field: 'Serial GM028928Q', meaning: 'GE refrigerator-style string', why: 'The Rheem HVAC decoder rejects it rather than scanning for an unrelated year-looking pair.' },
-          { field: 'Water heater 1291A39968', meaning: 'MMYY water-heater style', why: 'This belongs to the water-heater decoder and resolves there to December 1991; it is intentionally not this page\'s HVAC example.' }
-        ]
-      },
       {
         type: 'copy-block',
         id: 'rheem-category-boundary',
         title: 'Choose Rheem HVAC or water heating before decoding',
         body: [
-          'Rheem manufactures both heating-and-cooling equipment and water heaters, but the supported serial rules are category-specific. This page preselects HVAC and uses only the HVAC letter-plus-WWYY path.',
-          'For a tank, tankless, or hybrid water heater, use the <a href="/how-old-is-my-plumbing">water-heater age guide</a>. Rheem\'s official water-heater documentation describes a ten-digit rating-label serial with its own month/year interpretation.'
+          'Rheem was making water heaters long before it sold air conditioners, and the two kinds of product are numbered differently. A water-heater serial usually starts with the month and year, with no letter in front.',
+          'For a tank, tankless or hybrid water heater, go to the <a href="/how-old-is-my-plumbing">water-heater age guide</a>.'
+        ]
+      },
+      {
+        type: 'table',
+        id: 'rheem-hvac-worked-example',
+        title: 'Which Rheem number do you have?',
+        intro: 'Three serials that are easy to mix up.',
+        rows: [
+          { field: 'X4502XXXX', meaning: 'Rheem HVAC: week 45 of 2002', why: 'Letter first, then week and year. Early November 2002.' },
+          { field: '1291A39968', meaning: 'Rheem water heater: December 1991', why: 'Digits first, then a letter. This one belongs in the water-heater decoder.' },
+          { field: 'GM028928Q', meaning: 'Not a Rheem HVAC serial', why: 'Two letters at the front is the GE appliance layout.' }
+        ]
+      },
+      {
+        type: 'copy-block',
+        id: 'rheem-ruud',
+        title: 'What about Ruud?',
+        body: [
+          'Rheem bought Ruud in 1959 and kept the name. The two brands share factories, and a Ruud air conditioner or furnace is read the same way as a Rheem. Ruud has its own entry in the brand list.',
+          'Rheem has made residential air conditioners and heat pumps in Fort Smith, Arkansas since 1970. The <a href="/rheem-history">Rheem brand history</a> covers how the two companies came together.'
         ]
       }
     ],
-    formatSectionTitle: 'Common Rheem serial number formats',
+    formatSectionTitle: 'The parts of a Rheem HVAC serial',
     formats: [
-      { label: 'Rheem HVAC serials', pattern: 'Letter + WWYY block', meaning: 'The supported path often reads the first four digits after an opening letter as production week and year.', confidence: 'Moderate to high confidence when the label matches the supported path.' },
-      { label: 'Rheem indoor and outdoor equipment', pattern: 'Same week/year block logic', meaning: 'Air conditioners, heat pumps, and indoor units often follow the same supported week/year structure.', confidence: 'Moderate to high confidence.' },
-      { label: 'Rheem product-family reminder', pattern: 'Full serial still matters', meaning: 'The opening letter and full rating-plate string help confirm you are using the right supported Rheem path.', confidence: 'High confidence on workflow.' }
+      { label: 'First character', pattern: 'A letter', meaning: 'Has to be there. If your serial starts with a digit, check whether it is a water heater.', confidence: 'Not used for age.' },
+      { label: 'Next two digits', pattern: 'WW = week', meaning: '01 to 53.', confidence: 'Reliable on this layout.' },
+      { label: 'Next two digits', pattern: 'YY = year', meaning: '00-50 is read as the 2000s and 51-99 as the 1900s.', confidence: 'Reliable on this layout.' }
     ],
-    exampleSectionTitle: 'Rheem serial number examples',
+    exampleSectionTitle: 'A Rheem HVAC serial worked through',
     examples: [
-      { label: 'Verified Rheem HVAC fixture', serial: 'X4502XXXX', note: 'The supported letter-plus-WWYY path returns week 45 of 2002.' }
+      { label: 'Letter, week, year', serial: 'X4502XXXX', note: '45 is the week and 02 is the year: early November 2002.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where Rheem puts the nameplate',
     locations: [
-      { title: 'Outdoor condensers and heat pumps', items: ['Side cabinet rating plate near service valves', 'Exterior panel near refrigerant line connections'] },
-      { title: 'Furnaces and air handlers', items: ['Inside the access panel or service door', 'Exterior cabinet sticker near electrical data'] },
-      { title: 'Documentation fallback', items: ['Installation paperwork if the rating plate is worn', 'Service records or equipment inventory files'] }
+      { title: 'Outdoor units', items: ['Back of the cabinet, according to Rheem', 'You may need to look over the top if it sits against a wall'] },
+      { title: 'Indoor units and furnaces', items: ['Inside of the front cover', 'Turn off the power before removing it'] },
+      { title: 'No readable plate', items: ['Installation invoice or warranty registration', 'Service sticker left by the contractor'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your Rheem serial gives no date',
     problems: [
-      'Use the full rating-plate serial instead of a partial typed string.',
-      'Confirm that the unit is on the HVAC path rather than a water-heater-only product family.',
-      'Use the model number to support replacement planning after the age estimate is returned.',
-      'Try Smart Lookup if the week/year block is unreadable or if the label is damaged.',
-      'Do not mix water-heater Rheem formats with HVAC Rheem formats.'
+      'Check the category first. A water-heater serial will not decode with HVAC selected.',
+      'Make sure the opening letter is included.',
+      'Look at the two digits after the letter. Anything above 53 is not a week.',
+      'Compare the plates on the indoor and outdoor units, since you may have copied one serial with the other model.',
+      'Still stuck? Enter the model in <a href="/smart-lookup">Smart Lookup</a>.'
     ],
     faqs: [
-      ['Is this page for Rheem water heaters?', 'No. It preselects Rheem HVAC. Use the water-heater guide for tank, tankless, and hybrid units.'],
-      ['What does WWYY mean on the supported HVAC path?', 'The two week digits come before the two year digits after the opening letter. X4502 therefore means week 45 of 2002.'],
-      ['Why does a valid Rheem water-heater serial fail here?', 'The categories use different decoders. A water-heater MMYY or embedded-WWYY format should not be sent through the HVAC rule.'],
-      ['Where is a Rheem split-system label?', 'Rheem identifies the back of the outdoor unit and the inside front cover of the indoor unit as model/serial locations.'],
-      ['Should indoor and outdoor components be researched separately?', 'Yes. Record the model and serial from each component rather than assuming the complete system shares one production date.'],
-      ['What if the HVAC serial is not letter plus WWYY?', 'Treat it as unsupported on this route and use official records or Smart Lookup. Do not rearrange characters to fit the example.']
+      ['How old is my Rheem air conditioner?', 'Find the letter at the start of the serial. The third and fourth digits after it are the year. X4502 is 2002.'],
+      ['Can I use this for a Rheem water heater?', 'No. Water heaters use another layout. The water-heater age guide covers tank, tankless and hybrid models.'],
+      ['Why is the week before the year?', 'That is Rheem\'s order, and Carrier does the same. Trane and Goodman put the year first, which is why the brand matters.'],
+      ['Is a Ruud serial read the same way?', 'Yes, for the same type of equipment. Choose Ruud in the brand list.'],
+      ['Where is the serial on a Rheem furnace?', 'On the inside of the front cover. On an outdoor unit, look at the back.'],
+      ['My serial has no letter at the front. What does that mean?', 'It is probably from a Rheem water heater, or the first character has worn away. Check what the unit does before trying again.']
     ],
     relatedLinks: [
       ['rheem-history', 'Rheem Brand History'],
@@ -3453,98 +3584,90 @@ const pages = [
   {
     slug: 'goodman-serial-number-lookup',
     title: 'Goodman Serial Number Decoder',
-    description: 'Decode Goodman serial numbers, estimate HVAC age, and use the supported Goodman year/month format with concise rating-plate guidance.',
+    description: 'Read the year and month from a Goodman serial number. Works for Goodman air conditioners, heat pumps, furnaces, and package units.',
     htmlTitleOverride: 'Goodman Serial Number Lookup: AC & Furnace Age Free | Decode My Item',
     metaDescriptionOverride: 'Find when a Goodman AC, heat pump or furnace was made from its serial number. Free, no signup. The first four digits usually give the year and month.',
     h1: 'Goodman Serial Number Decoder',
     badge: 'HVAC brand decoder',
     category: 'hvac',
     brandValue: 'goodman',
-    intro: 'Use this Goodman serial number decoder when you already know the brand and want the fastest supported HVAC age path from the rating plate.',
-    supportingIntro: 'Goodman is one of the clearer HVAC decode paths in the current data. The supported logic commonly reads the first two serial digits as year and the next two as month.',
+    intro: 'Goodman is one of the easiest brands to date. The first four digits of the serial are the year and the month, in that order.',
+    supportingIntro: '1908123456 was built in August 2019. There are no letters to look up and no repeating cycle to work around.',
     decoderIntro: 'Goodman is preselected. Enter the full HVAC serial number exactly as printed on the rating plate.',
     decoderPlaceholder: 'Enter Goodman serial number',
     howToSteps: [
-      'Choose the Goodman HVAC path.',
-      'Enter the full serial number from the equipment data plate.',
-      'Review the supported year/month estimate and related HVAC links.'
+      'Find the data plate on the unit and copy the serial number.',
+      'Read the first two digits as the year and the next two as the month.',
+      'Enter the full serial to confirm it and see the unit\'s current age.'
     ],
     decodeSectionTitle: 'How to decode a Goodman serial number',
-    decodeSectionBody: 'Supported Goodman HVAC serial decoding commonly uses the first two digits for year and the next two digits for month. That makes Goodman one of the clearer HVAC date paths on the site.',
+    decodeSectionBody: 'Digits 1-2 are the year and digits 3-4 are the month, from 01 to 12. Two-digit years up to the current one are read as the 2000s and anything higher as the 1900s, so 8806 is June 1988. The digits that follow identify the unit.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The Goodman model number helps confirm equipment family and replacement class. It is useful for downstream replacement research even when the serial result itself is relatively direct.',
+    modelSectionBody: 'The model number is what you need to buy parts or match a replacement. It describes the type of equipment, not when yours was built.',
     preGridSections: [
       {
         type: 'copy-block',
         id: 'how-old-is-my-goodman-unit',
         title: 'How old is my Goodman unit?',
         body: [
-          'Goodman HVAC serial numbers typically open with four digits: the first two are the production year and the next two are the production month. That opening YYMM group is the primary age signal &mdash; the remaining characters are usually plant or production-sequence tracking rather than date information.',
-          'Because the year is read directly from the serial rather than from a repeating letter or digit cycle, a Goodman result is usually a single year rather than a list of candidate years. The model number is still useful context: it can confirm the equipment family and help with replacement research, and it can flag a serial that does not look like a genuine Goodman or Amana rating-plate number.'
+          'Take the first two digits of the serial. If they are 14, the unit was built in 2014. That is the whole method, and it covers air conditioners, heat pumps, furnaces, air handlers and packaged units.',
+          'Goodman made its first central air conditioners in 1982 and its first gas furnaces in 1986, so an earlier date means a digit was misread. Goodman kept the Amana heating and cooling line when it sold Amana appliances to Maytag in 2001. An Amana furnace is read this way, but an Amana refrigerator is not.'
         ]
       },
       {
         type: 'table',
         id: 'goodman-worked-examples',
         title: 'Worked Goodman serial examples',
-        intro: 'Both examples below use the supported YYMM opening pattern.',
+        intro: 'Two serials split into year and month.',
         rows: [
-          { field: 'Digits 1-2 of 1908123456', meaning: 'Year code "19"', why: 'Resolves to 2019. No ambiguity: Goodman does not use a repeating year cycle.' },
-          { field: 'Digits 3-4 of 1908123456', meaning: 'Month code "08"', why: 'Resolves to August, giving a full result of August 2019.' },
-          { field: 'Digits 1-2 of 1404123456', meaning: 'Year code "14"', why: 'Resolves to 2014.' },
-          { field: 'Digits 3-4 of 1404123456', meaning: 'Month code "04"', why: 'Resolves to April, giving a full result of April 2014.' }
+          { field: '1908123456, digits 1-2', meaning: '19 = 2019', why: '19 is not later than the current year, so it is the 2000s.' },
+          { field: '1908123456, digits 3-4', meaning: '08 = August', why: 'Result: August 2019.' },
+          { field: '1404123456, digits 1-2', meaning: '14 = 2014', why: 'One year only. Goodman does not reuse year codes.' },
+          { field: '1404123456, digits 3-4', meaning: '04 = April', why: 'Result: April 2014.' }
         ]
       },
       {
         type: 'copy-block',
         id: 'model-tonnage-context',
-        title: 'Model number and tonnage context',
+        title: 'What size is it?',
         body: [
-          'The serial number is what this decoder reads for manufacture date. The model number is a separate identifier for equipment family and capacity &mdash; some Goodman/Amana model numbers include a capacity or tonnage code as part of the manufacturer\'s naming convention, but this site does not currently decode tonnage or BTU capacity from the model number.',
-          'If you need tonnage or capacity information, check the equipment nameplate directly or use <a href="/smart-lookup">Smart Lookup</a> for model-focused research, and treat any tonnage figure from the model number as separate from, and not a substitute for, the serial-based age result.'
+          'Many Goodman model numbers include a capacity figure, but this site does not currently decode tonnage or BTU capacity from the model number. The data plate lists the electrical and capacity details directly.',
+          'If you are pricing a replacement, note the capacity and the refrigerant type while you are at the plate. You will be asked for both.'
         ]
       }
     ],
-    formatSectionTitle: 'Common Goodman serial number formats',
+    formatSectionTitle: 'The parts of a Goodman serial',
     formats: [
-      { label: 'Goodman condensers and heat pumps', pattern: 'Year in digits 1-2; month in digits 3-4', meaning: 'The supported path reads the opening four digits directly as year and month.', confidence: 'Higher confidence when the serial matches the supported pattern.' },
-      { label: 'Goodman furnaces', pattern: 'Same opening year/month logic', meaning: 'Furnaces often follow the same supported Goodman date structure.', confidence: 'Higher confidence.' },
-      { label: 'Goodman air handlers and package units', pattern: 'Same opening year/month logic', meaning: 'Indoor and packaged equipment often use the same supported opening positions.', confidence: 'Higher confidence.' }
+      { label: 'Digits 1-2', pattern: 'YY = year', meaning: '23 is 2023, and 98 is 1998.', confidence: 'Reliable on the standard layout.' },
+      { label: 'Digits 3-4', pattern: 'MM = month', meaning: '01 to 12. Anything else is not a Goodman date.', confidence: 'Reliable on the standard layout.' },
+      { label: 'Remaining digits', pattern: 'Unit number', meaning: 'Used for warranty registration.', confidence: 'Not used for age.' }
     ],
-    exampleSectionTitle: 'Goodman serial number examples',
+    exampleSectionTitle: 'Goodman serials worked through',
     examples: [
-      { label: 'Illustrative Goodman pattern', serial: '1911XXXXX', note: 'Illustrative Goodman-family pattern. The supported path treats 19 as year and 11 as month when the serial matches this structure.' },
-      { label: 'Direct-date reminder', serial: 'YYMM opening', note: 'Goodman is stronger than many HVAC brands because the supported serial structure can resolve to a more direct year/month reading.' },
-      { label: 'Rating-plate reminder', serial: 'Full serial required', note: 'Capture the full serial anyway because the complete label still helps with replacement and claim documentation.' },
-      { label: 'Worked example', serial: '1908123456', note: 'Digits 1-2 (19) resolve to year 2019, and digits 3-4 (08) resolve to month August, giving a full result of August 2019.' },
-      { label: 'Worked example', serial: '1404123456', note: 'Digits 1-2 (14) resolve to year 2014, and digits 3-4 (04) resolve to month April, giving a full result of April 2014.' }
+      { label: 'Recent unit', serial: '1908123456', note: 'Year 19, month 08: August 2019.' },
+      { label: 'Older unit', serial: '1404123456', note: 'Year 14, month 04: April 2014.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where Goodman puts the data plate',
     locations: [
-      { title: 'Outdoor condensers and heat pumps', items: ['Side cabinet data plate near service lines', 'Exterior panel near refrigerant connections'] },
-      { title: 'Furnaces', items: ['Inside the front service panel', 'Side cabinet label near burner or blower area'] },
-      { title: 'Air handlers and package units', items: ['Access panel or blower compartment sticker', 'Exterior cabinet label near electrical data'] }
+      { title: 'Outdoor units', items: ['Outside panel near the copper lines', 'The electrical cover side if you do not see it there'] },
+      { title: 'Furnaces', items: ['Behind the front panel, near the burners or blower', 'Cut the power before you take the panel off'] },
+      { title: 'Air handlers and package units', items: ['Beside the blower access panel', 'On rooftop package units, the side with the electrical connection'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your Goodman serial gives no date',
     problems: [
-      'Use the full rating-plate serial instead of a partial copied string.',
-      'Make sure you are reading the opening digits correctly because they carry the supported Goodman year/month logic.',
-      'Use the model number for replacement-family research after the age estimate is returned.',
-      'Try Smart Lookup if the data plate is damaged or if the serial does not match the supported Goodman structure.',
-      'Do not apply appliance-style serial logic to HVAC equipment.',
-      'Double-check for transcription mistakes (a misread 0/O, 1/I, or 8/B) before assuming the serial is unsupported.',
-      'A model number alone, without a serial, cannot produce a manufacture date on this page &mdash; try the Goodman Model Number Lookup or Smart Lookup instead.'
+      'Check digits three and four. A month higher than 12 means a misread digit.',
+      'Make sure you have the serial. Goodman model numbers start with letters, and serials start with digits.',
+      'Look for look-alikes on a faded plate: 0 and 8, 1 and 7, 5 and 6.',
+      'Search your paperwork for a warranty registration, which repeats the serial.',
+      'With only a model number, <a href="/smart-lookup">Smart Lookup</a> can estimate the years it was sold.'
     ],
     faqs: [
-      ['How old is my Goodman unit?', 'Use the serial number from the rating plate. The supported Goodman path commonly reads the first two digits as year and the next two as month.'],
-      ['Can the Goodman model number tell me the age?', 'Not as directly as the serial number. It is better for identifying the family and supporting replacement research.'],
-      ['Why does my Goodman serial number not decode?', 'The label may be partial, damaged, or outside the supported Goodman path.'],
-      ['Where is the Goodman serial number plate located?', 'Most Goodman equipment places it on the outdoor cabinet, furnace service area, or indoor access panel depending on product type.'],
-      ['Can this support claim documentation?', 'Yes. The Goodman serial result is useful for HVAC claims, especially when the rating-plate photo is kept with the file.'],
-      ['How old is a Goodman unit by serial number?', 'Enter the full rating-plate serial into the decoder above with Goodman selected. Digits 1-2 give the year and digits 3-4 give the month on the supported Goodman pattern.'],
-      ['Is the Goodman model number the same as the serial number?', 'No. The model number identifies the equipment family (and, in some cases, includes a capacity code in the manufacturer\'s own naming convention). The serial number is the field this decoder reads for manufacture date.'],
-      ['Does the model number tell me the tonnage of my Goodman unit?', 'This site does not decode tonnage or BTU capacity from the model number. Check the equipment nameplate directly, or use the Goodman Model Number Lookup page for model-focused research.'],
-      ['What if my Goodman serial format is not supported?', 'Confirm the serial was copied exactly from the rating plate, watch for commonly misread characters, and try Smart Lookup with the model number if the standard decoder cannot resolve the format.']
+      ['What year is my Goodman air conditioner?', 'The first two digits of the serial number are the year. A serial that starts 2106 is from June 2021.'],
+      ['Is the date in the serial when the unit was installed?', 'No. It is the month it was built. New homes and stocked units can have a gap of several months.'],
+      ['Do Amana furnaces use the same serial?', 'Yes. Amana heating and cooling equipment is part of the Goodman family. Amana kitchen and laundry appliances are not.'],
+      ['Does Daikin owning Goodman change the serial?', 'Daikin bought Goodman in 2012, and the serials on this page are still read as year then month. Units with a Daikin badge may not match.'],
+      ['Can the model number tell me the tonnage?', 'Goodman builds a capacity figure into many model numbers, but this site does not decode it. Use the data plate.'],
+      ['How long do Goodman units last?', 'That depends on climate, maintenance and installation more than the badge. The <a href="/how-old-is-my-hvac">HVAC age guide</a> gives typical ranges by equipment type.']
     ],
     relatedLinks: [
       ['goodman-history', 'Goodman Brand History'],
@@ -3559,79 +3682,87 @@ const pages = [
   {
     slug: 'asus-serial-number-decoder',
     title: 'ASUS Serial Number Manufacture Date Decoder',
-    description: 'Decode supported ASUS serials whose first two characters match the documented 2010-2025 year/month table, with device-specific label and BIOS recovery.',
+    description: 'Read the manufacture year and month from an ASUS serial number. Includes the 2010-2025 year-letter table and where to find the serial without the label.',
     socialTitleOverride: 'ASUS Serial Number Lookup & Model Number Help',
     socialDescriptionOverride: 'Use ASUS serial number lookup, ASUS model number lookup, and ASUS laptop serial number guidance to estimate manufacture date and identify supported ASUS device families.',
     h1: 'ASUS Serial Number Lookup & Model Number Help',
     badge: 'Electronics brand decoder',
     category: 'electronics',
     brandValue: 'asus',
-    intro: 'Use this ASUS serial number lookup page when you need to find the label, estimate manufacture date, or move from an ASUS model number into the supported electronics decoder path.',
-    supportingIntro: 'This page targets ASUS electronics, not appliances. The supported table currently covers year codes A through S for 2010-2025, skipping I, O, and Q, and accepts month codes 1-9 plus A-C.',
+    intro: 'The first two characters of an ASUS serial number are the year and the month it was made. Enter the serial to read them, or use the help below to find it.',
+    supportingIntro: 'The table covers year letters A through S for 2010-2025, skipping I, O, and Q. A laptop with a serial starting N3 was made in March 2022.',
     decoderIntro: 'ASUS is preselected. Enter the full ASUS serial number exactly as shown on the device label.',
     decoderPlaceholder: 'Enter ASUS serial number',
     howToSteps: [
-      'Use the electronics tab with ASUS selected.',
-      'Enter the full serial number from the laptop, motherboard, desktop, or monitor label.',
-      'Use the model number when you need device-family or warranty-style identification context.'
+      'Find the serial number on the label, the box or in the BIOS.',
+      'Enter all of it. Serials shorter than 10 characters are not accepted.',
+      'Use the model name for drivers, parts and specifications.'
     ],
     decodeSectionTitle: 'How to decode an ASUS serial number',
-    decodeSectionBody: 'The supported ASUS serial path uses character 1 for the year code and character 2 for the month code. Month values usually run 1-9 for January through September, then A, B, and C for October through December.',
+    decodeSectionBody: 'The first character is the year letter. The second is the month: 1 to 9 for January to September, then A for October, B for November and C for December. Letters are not reused, so a match gives one date.',
     modelSectionTitle: 'What the model number can tell you',
-    modelSectionBody: 'The ASUS model number is useful for product-family identification, laptop series lookup, motherboard platform research, and warranty/support-style device matching when the serial result alone is not enough for a final conclusion.',
+    modelSectionBody: 'The model name, such as a VivoBook or ROG code, is what ASUS support pages are organized by. It tells you the hardware and roughly when the line launched. The serial tells you when your own unit was built.',
     preGridSections: [
+      {
+        type: 'year-codes',
+        id: 'asus-year-letters',
+        title: 'ASUS year letters',
+        intro: 'One letter for each year. If your first character is not listed, the device may be from before 2010 or after 2025, and this page will not guess.',
+        category: 'electronics',
+        brand: 'asus',
+        codeLabel: 'First character'
+      },
       {
         type: 'table',
         id: 'asus-worked-example',
         title: 'Verified ASUS serial example',
-        intro: 'This fixture exercises the exact validation and character positions used by the current electronics decoder.',
+        intro: 'Only the first two characters matter for the date.',
         rows: [
-          { field: 'Serial E5N0CV123456', meaning: 'Character 1 E; character 2 5', why: 'The supported table maps E to 2014 and 5 to May.' },
-          { field: 'Remaining characters', meaning: 'Not used for the date result', why: 'They still remain part of the complete identifier and should be preserved for support or warranty lookup.' },
-          { field: 'Short AB1234567', meaning: 'Below supported length', why: 'The decoder rejects it instead of returning a date from the first two characters alone.' }
+          { field: 'Serial E5N0CV123456', meaning: 'E = 2014, 5 = May', why: 'The device was made in May 2014.' },
+          { field: 'The other ten characters', meaning: 'Product and unit codes', why: 'ASUS needs them for warranty checks, so record the whole serial.' },
+          { field: 'Short code AB1234567', meaning: 'No date', why: 'Nine characters is too short. It is probably a different number from the label.' }
         ]
       },
       {
         type: 'copy-block',
         id: 'asus-identifier-recovery',
-        title: 'Recovering an ASUS serial without guessing',
+        title: 'Finding the serial when the label is gone',
         body: [
-          'ASUS documents several recovery paths: the product label, packaging box, warranty card, BIOS or system information, and MyASUS on supported devices. Motherboards, graphics cards, notebooks, desktops, monitors, and phones do not all expose the identifier in the same place.',
-          'If the first year code is outside the current 2010-2025 table, this tool returns unsupported. Use the complete model and official ASUS records rather than extending the letter sequence by assumption.'
+          'Laptop labels rub off, and motherboard stickers end up behind other parts. ASUS also shows the serial in the BIOS or system information screen, in the MyASUS app on supported devices, on the retail box and on the warranty card.',
+          'On Windows, open Command Prompt and type <code>wmic bios get serialnumber</code>. On newer versions without that command, use PowerShell and type <code>(Get-CimInstance Win32_BIOS).SerialNumber</code>. Self-built PCs often return a blank or generic value.'
         ]
       }
     ],
-    formatSectionTitle: 'Common ASUS serial number formats',
+    formatSectionTitle: 'The parts of an ASUS serial',
     formats: [
-      { label: 'ASUS laptop serials', pattern: 'Year code in character 1; month code in character 2', meaning: 'The supported path reads the opening year and month code directly from the serial.', confidence: 'Moderate confidence. Use model family to confirm full year.' },
-      { label: 'ASUS motherboard serials', pattern: 'Same opening year/month code logic', meaning: 'Motherboards often rely on the same supported ASUS opening-code structure.', confidence: 'Moderate confidence.' },
-      { label: 'ASUS desktops and displays', pattern: 'Same opening year/month code logic', meaning: 'The model number is still useful for product-family identification and warranty-style lookup after the serial age estimate.', confidence: 'Moderate confidence.' }
+      { label: 'Character 1', pattern: 'Year letter, A to S', meaning: 'A is 2010 and S is 2025.', confidence: 'Reliable for listed letters.' },
+      { label: 'Character 2', pattern: 'Month, 1-9 then A-C', meaning: '9 is September, A is October.', confidence: 'Reliable month.' },
+      { label: 'Characters 3 onward', pattern: 'Product and unit codes', meaning: 'Kept for warranty and support.', confidence: 'Not used for age.' }
     ],
-    exampleSectionTitle: 'ASUS serial number examples',
+    exampleSectionTitle: 'An ASUS serial worked through',
     examples: [
-      { label: 'Verified supported fixture', serial: 'E5N0CV123456', note: 'Character 1 E resolves to 2014 and character 2 5 resolves to May.' }
+      { label: 'Twelve characters', serial: 'E5N0CV123456', note: 'E is 2014 and 5 is May, so May 2014.' }
     ],
-    locationSectionTitle: 'Where to find the model and serial number',
+    locationSectionTitle: 'Where ASUS puts the serial number',
     locations: [
-      { title: 'ASUS laptops', items: ['Bottom case label on most notebooks', 'System information, BIOS, or the original box when the underside label is worn'] },
-      { title: 'ASUS motherboards', items: ['Board sticker near the edge or slots', 'Retail box barcode label if the board is already installed'] },
-      { title: 'ASUS desktops and displays', items: ['Rear or side chassis label', 'Underside or stand-mount label on some monitors and all-in-ones'] }
+      { title: 'Laptops', items: ['Sticker on the underside', 'BIOS screen or MyASUS if the sticker is worn'] },
+      { title: 'Motherboards and graphics cards', items: ['Barcode sticker on the board', 'End label of the retail box'] },
+      { title: 'Desktops and monitors', items: ['Back or side of the case', 'Behind the monitor, near the ports or stand'] }
     ],
-    problemSectionTitle: 'If the serial number does not decode',
+    problemSectionTitle: 'If your ASUS serial gives no date',
     problems: [
-      'Use the ASUS model number alongside the serial when the full year still needs product-era context.',
-      'Do not route ASUS hardware through appliance pages or appliance serial logic.',
-      'Try Smart Lookup if the serial label is worn, missing, or blocked by a mounted display or installed motherboard.',
-      'Capture the full serial because the opening year and month codes depend on the first two characters.',
-      'Keep warranty/support-style lookup separate from manufacture-date estimation when documentation requires both.'
+      'Check the length. A full serial has at least 10 characters.',
+      'Look again at the first character. ASUS does not use I, O or Q, so those are likely a 1 or a 0 misread.',
+      'Make sure you have the serial and not a part number or a Windows product key.',
+      'Phones and some accessories may use a different layout. The model name in <a href="/smart-lookup">Smart Lookup</a> is a better route.'
     ],
     faqs: [
-      ['Which ASUS year codes are supported?', 'The current table covers A through S for 2010-2025 while skipping I, O, and Q. Codes beyond that table are not extrapolated.'],
-      ['How are October, November, and December represented?', 'The supported second-character month table uses A for October, B for November, and C for December after numeric months 1-9.'],
-      ['Why is a nine-character ASUS string rejected?', 'The current decoder requires at least ten alphanumeric characters before it reads the opening year and month codes.'],
-      ['Where can a notebook serial be recovered?', 'ASUS identifies the product label, packaging, warranty card, BIOS or system information, and MyASUS as supported recovery locations.'],
-      ['Does the model number provide the manufacture date?', 'No. It identifies the device family and supports research, but the date result on this page comes from a supported serial format.'],
-      ['Does this page cover ASUS appliances?', 'No. It is limited to supported ASUS electronics such as notebooks, desktops, motherboards, and monitors.']
+      ['How do I check when my ASUS laptop was made?', 'Find the serial number and look at the first two characters. The letter is the year and the next character is the month.'],
+      ['What does the letter S mean at the start of an ASUS serial?', '2025. It is the latest letter in the table on this page.'],
+      ['Is there a letter for 2026?', 'Probably, but it has not been confirmed, so it is not included. A date will only be shown for letters that are known.'],
+      ['Can I find the serial without turning the laptop over?', 'Yes. Check the BIOS, the MyASUS app or the original box.'],
+      ['Does the manufacture date affect the warranty?', 'ASUS usually bases coverage on the purchase date, so keep the receipt. ASUS\'s own warranty checker gives the definite answer.'],
+      ['Why is my 9-character code rejected?', 'ASUS serials on supported devices have at least 10 characters. A shorter code is normally a different identifier.']
     ],
     relatedLinks: [
       ['find-model-serial-number', 'Find Model & Serial Labels'],
@@ -3666,7 +3797,7 @@ const pages = [
       'Use the model identifier or Smart Lookup when the serial is modern, randomized, or ambiguous.'
     ],
     decodeSectionTitle: 'Legacy serials versus randomized serials',
-    decodeSectionBody: 'The current decoder has a limited legacy path for 12-character serials: character 4 is treated as a repeating year code and characters 5-6 as a production-week field. Ten-character serials are treated as randomized and do not return a decoded date. A legacy result is still a candidate range, not proof of one exact manufacturing year.',
+    decodeSectionBody: 'Older Apple serials have 12 characters and can be partly read: character 4 is treated as a repeating year code and characters 5-6 as a production-week field. Ten-character serials are treated as randomized and do not return a decoded date. A legacy result is still a candidate range, not proof of one exact manufacturing year.',
     modelSectionTitle: 'Why the Apple model identifier matters',
     modelSectionBody: 'The model identifier is the stronger clue for device family and generation. Apple documents how to reveal the model number in Settings and how to find serials on the device, packaging, or account. Smart Lookup can use that model context without pretending a randomized serial carries a public date code.',
     formatSectionTitle: 'Apple identifier paths supported here',
@@ -3677,7 +3808,7 @@ const pages = [
     ],
     exampleSectionTitle: 'Supported Apple identifier outcomes',
     examples: [
-      { label: 'Legacy-format decoder regression', serial: 'C02X12ABCDEF', note: 'The current tested rule reads X as candidate years 2019 or 2029 and reads 12 as the week field. It cannot choose the correct cycle without model-era evidence.' },
+      { label: 'Older 12-character serial', serial: 'C02X12ABCDEF', note: 'The decoder reads X as candidate years 2019 or 2029 and reads 12 as the week field. It cannot choose the correct cycle without model-era evidence.' },
       { label: 'Randomized-format outcome', serial: '10 characters', note: 'The supported behavior is to stop and explain that the modern identifier is randomized rather than manufacture-date encoded.' },
       { label: 'Model identification path', serial: 'Settings > General > About', note: 'Apple documents how to reveal the model number and serial in device settings; that is the preferred recovery route for current devices.' }
     ],
@@ -3719,7 +3850,7 @@ const pages = [
     brandValue: 'hp',
     intro: 'HP labels carry several identifiers with different jobs. The serial identifies one device, the product number identifies its configuration, and the supported date-code path can return a year cycle and production week without proving one exact decade.',
     supportingIntro: 'This page covers HP notebooks, desktops, all-in-ones, monitors, and printers only where the serial matches the current tested rule. Keep the product number beside the serial because it is usually the better route to exact drivers, documentation, and model-family context.',
-    decoderIntro: 'HP is preselected. Enter the full serial; the supported path reads character 4 as a repeating year digit and characters 5-6 as a week number.',
+    decoderIntro: 'HP is preselected. Enter the full serial; character 4 is read as a repeating year digit and characters 5-6 as a week number.',
     decoderPlaceholder: 'Enter HP serial number',
     howToSteps: ['Find the label or open HP System Information or HP Support Assistant.', 'Enter the serial exactly as printed and review the candidate year cycle and week.', 'Use the product number and model family to resolve the decade before relying on the estimate.'],
     decodeSectionTitle: 'What the supported HP rule reads',
@@ -3734,7 +3865,7 @@ const pages = [
     ],
     exampleSectionTitle: 'HP date-code walkthrough',
     examples: [
-      { label: 'Tested decoder example', serial: 'CNX7120BXX', note: 'The current regression reads 7 as candidate years 2007 or 2017 and 12 as production week 12. The model family must decide which decade is plausible.' },
+      { label: 'HP serial', serial: 'CNX7120BXX', note: 'The decoder reads 7 as candidate years 2007 or 2017 and 12 as production week 12. The model family must decide which decade is plausible.' },
       { label: 'Invalid week handling', serial: 'Week outside 01-53', note: 'The decoder preserves the year-cycle clue but labels the week field invalid instead of converting it to a false month.' },
       { label: 'Product support workflow', serial: 'Serial + product number', note: 'HP recommends keeping both identifiers: the serial is device-specific, while the product number selects the exact configuration and documentation.' }
     ],
@@ -3774,7 +3905,7 @@ const pages = [
     actionLabel: 'Check Model Year',
     intro: 'This Sony path is model-based. It reads a supported ending letter on recent BRAVIA model numbers as model-generation context; it does not decode the television serial number into an exact manufacture date.',
     supportingIntro: 'Use a complete model such as XR65A90K. The suffix can identify a model-year family, while the separate serial remains the unit-specific identifier used for service and support.',
-    decoderIntro: 'Sony is preselected. Enter the TV model number, not the serial number. Supported suffixes H, J, K, L, M, and N map to model years 2020 through 2025 in the current rule.',
+    decoderIntro: 'Sony is preselected. Enter the TV model number, not the serial number. Supported suffixes H, J, K, L, M, and N map to model years 2020 through 2025.',
     decoderPlaceholder: 'Enter Sony TV model, e.g. XR65A90K',
     howToSteps: ['Find the full model name on the rear label, packaging, or TV system information.', 'Enter the model number and review the supported suffix result.', 'Treat the result as model-generation context, not the manufacture date of the individual TV.'],
     decodeSectionTitle: 'What the Sony suffix can determine',
@@ -3789,7 +3920,7 @@ const pages = [
     ],
     exampleSectionTitle: 'Sony model-year example',
     examples: [
-      { label: 'Tested BRAVIA model', serial: 'XR65A90K', note: 'The current regression maps final suffix K to the 2022 model-year family. It does not claim the physical TV was manufactured in 2022.' },
+      { label: 'BRAVIA model', serial: 'XR65A90K', note: 'The final suffix K maps to the 2022 model-year family. It does not claim the physical TV was manufactured in 2022.' },
       { label: 'Unsupported suffix', serial: 'Incomplete or unrecognized model', note: 'The expected result is guidance to supply a complete supported model, not a guessed date.' },
       { label: 'Wall-mounted TV recovery', serial: 'Rear label or system information', note: 'Sony recommends using the TV menu, original packaging, receipt, or rear product sticker when the label is hard to reach.' }
     ],
@@ -3802,7 +3933,7 @@ const pages = [
     problemSectionTitle: 'What this page deliberately does not claim',
     problems: ['A model suffix is not the manufacture date of one unit.', 'The serial number is not interchangeable with the model name.', 'Older or different Sony product families may use other naming systems.', 'An unsupported final letter does not justify choosing the nearest model year.', 'Service or warranty decisions should use Sony records and the unit serial.'],
     faqs: [
-      ['Does this page decode Sony serial numbers?', 'No. The supported path reads recent Sony TV model suffixes for model-year context.'],
+      ['Does this page decode Sony serial numbers?', 'No. This page reads recent Sony TV model suffixes for model-year context.'],
       ['What does K mean in XR65A90K?', 'The current supported mapping treats final K as the 2022 model-year family.'],
       ['Is model year the same as manufacture date?', 'No. Individual units can be manufactured during a broader production window.'],
       ['Where is the model name on a wall-mounted Sony TV?', 'Check system information first, or use a small mirror and phone camera to read the rear label.'],
@@ -3840,7 +3971,7 @@ const pages = [
     ],
     exampleSectionTitle: 'Bosch FD worked example',
     examples: [
-      { label: 'Verified decoder regression', serial: 'FD8605123456', note: 'The tested Bosch appliance rule reads 86 + 1920 as 2006 and reads 05 as May.' },
+      { label: 'Bosch FD number', serial: 'FD8605123456', note: 'The Bosch rule reads 86 + 1920 as 2006 and reads 05 as May.' },
       { label: 'Invalid month protection', serial: 'FD86 13 ...', note: 'Month 13 is rejected. The decoder does not convert an impossible FD month into a plausible-looking date.' },
       { label: 'Manual lookup path', serial: 'E-Nr', note: 'Use the E-Nr, including its suffix where shown, on Bosch support to retrieve the correct manual and specifications.' }
     ],
@@ -3888,13 +4019,13 @@ const pages = [
     modelSectionBody: 'Recognized model numbers can identify series, screen-size family, variant, and model year. That is useful for replacement and compatibility research, but it is different from identifying the exact month or day a unit was built.',
     formatSectionTitle: 'Supported Vizio model evidence',
     formats: [
-      { label: 'Verified legacy model record', pattern: 'VW32L HDTV10A', meaning: 'Matches the repository-backed model-era lookup for September 2007.', confidence: 'Verified local model record.' },
+      { label: 'Verified legacy model record', pattern: 'VW32L HDTV10A', meaning: 'Matches a model record for September 2007.', confidence: 'Verified model record.' },
       { label: 'Post-hyphen year letter', pattern: '...-J## through ...-P##', meaning: 'Recognized letters map to model years 2021 through 2026 in the current rule.', confidence: 'Model year, not unit date.' },
       { label: 'Vizio serial number', pattern: 'Unit-specific identifier', meaning: 'Retained for registration and support; arbitrary serials are not decoded into dates.', confidence: 'No serial date decode.' }
     ],
     exampleSectionTitle: 'Vizio model-year examples',
     examples: [
-      { label: 'Verified model-era fixture', serial: 'VW32L HDTV10A', note: 'The existing regression returns September 2007 from the stored Vizio model record while explicitly stating that the serial format was not decoded.' },
+      { label: 'Vizio model record', serial: 'VW32L HDTV10A', note: 'Our model record for this TV gives September 2007. The date comes from the model, not from the serial number.' },
       { label: 'Supported year-letter example', serial: 'V505-J09', note: 'The current model rule reads J after the hyphen as model year 2021. The 09 portion is a variant, not a manufacture month.' },
       { label: 'Unsupported serial behavior', serial: 'LSPATBH4026090', note: 'This serial alone returns no date. The model number is required instead of guessing from an unsupported serial pattern.' }
     ],
@@ -3983,13 +4114,13 @@ const pages = [
     primaryCtaLabel: 'Check a Pixel Identifier',
     inputLabel: 'Enter Pixel Identifier',
     actionLabel: 'Check Identifier',
-    intro: 'This page remains available for Pixel identifier help, but it is temporarily excluded from search indexing. The repository contains a limited year/week serial rule that is not supported by enough manufacturer documentation or regression evidence to present as an approval-facing manufacture-date decoder.',
+    intro: 'Use this page to find and record the identifiers on a Google Pixel. We do not present a Pixel serial as a reliable manufacture date, because Google has not documented the format.',
     supportingIntro: 'Use Google device settings, the Google Store device page, the physical product, or original packaging to recover the correct serial, IMEI, or model. Use Smart Lookup for product-family context rather than treating an unverified code as a unit date.',
     decoderIntro: 'The current Pixel rule is under evidence review. Any output is provisional and should not be used as proof of manufacture date.',
     decoderPlaceholder: 'Enter Pixel identifier for provisional check',
     howToSteps: ['Identify whether you have a phone IMEI, tablet serial, watch identifier, or dock serial.', 'Confirm the identifier in Google device settings or account records.', 'Use the model and product family in Smart Lookup; do not rely on a provisional date code for high-stakes use.'],
     decodeSectionTitle: 'Why this page is temporarily noindex',
-    decodeSectionBody: 'The current code reads an opening year digit and two-digit week, but repository evidence does not yet establish which Pixel families and eras reliably use that structure. The page therefore does not make an approval-facing manufacture-date promise.',
+    decodeSectionBody: 'Some Pixel serials appear to open with a year digit and a two-digit week, but we have not confirmed which phones use that layout. Treat any date from it as a rough estimate.',
     modelSectionTitle: 'Use the right Pixel identifier',
     modelSectionBody: 'Pixel phones and watches may expose IMEI information, while Pixel Tablet and dock products expose product-specific serials. The model or product family is the safer starting point for generation research.',
     formatSectionTitle: 'Pixel identifier recovery paths',
@@ -4013,11 +4144,11 @@ const pages = [
     problemSectionTitle: 'Do not overread Pixel identifiers',
     problems: ['IMEI, model, and serial are different identifiers.', 'A device generation is not an exact manufacture date.', 'A rule that works on one Pixel family may not apply to another.', 'Do not use provisional output for warranty, resale, or claim documentation.', 'Use Google support records when authoritative confirmation is needed.'],
     faqs: [
-      ['Why is this page noindex?', 'Its identifier guidance is useful, but the current date-code rule lacks enough verified evidence for an independent approval-facing search page.'],
+      ['Can a Pixel serial number prove the manufacture date?', 'No. The layout is not documented by Google, so a date read from it is only an estimate.'],
       ['Can a Pixel IMEI reveal manufacture date here?', 'No. This page treats IMEI as a device identifier, not a public manufacture-date code.'],
       ['Where is a Pixel Tablet serial?', 'Google documents it in Settings under About Tablet and engraved on the back of the tablet.'],
       ['What should I enter in Smart Lookup?', 'Use the Pixel model or generation plus any visible product description; avoid submitting account or personal data.'],
-      ['Will this page become indexable later?', 'Only after the supported product families and date behavior have stronger documentation and regression coverage.']
+      ['What is a better way to date a Pixel?', 'Use the model name and its release date, or the purchase receipt.']
     ],
     relatedSectionTitle: 'Verified Electronics Research Paths',
     relatedLinks: [['smart-lookup', 'Smart Lookup'], ['how-old-is-my-electronics', 'Electronics Age Guide'], ['find-model-serial-number', 'Find Device Labels'], ['methodology', 'Methodology']],
@@ -4039,26 +4170,26 @@ const pages = [
     primaryCtaLabel: 'Check a Panasonic Identifier',
     inputLabel: 'Enter Panasonic Identifier',
     actionLabel: 'Check Identifier',
-    intro: 'Panasonic uses many product families, and the current repository has one broad opening-character rule that is not documented strongly enough to present as a universal manufacture-date decoder. This page remains public for label-location help but is temporarily excluded from search indexing.',
+    intro: 'Panasonic makes many kinds of products and does not use one serial layout for all of them. This page helps you find the label and explains why a date read from the serial is only an estimate.',
     supportingIntro: 'Start with the product category and model prefix. Panasonic documents different label locations for TVs, audio products, cameras, projectors, and other equipment; those identifiers support manuals and service research even when no defensible date decode is available.',
     decoderIntro: 'The current Panasonic date rule is provisional. Do not treat its output as proof of manufacture date.',
     decoderPlaceholder: 'Enter Panasonic identifier for provisional check',
     howToSteps: ['Identify the product family from its model prefix.', 'Find the model and serial label using Panasonic category guidance.', 'Use the model in manuals or Smart Lookup; keep any provisional serial result clearly unverified.'],
     decodeSectionTitle: 'Why one universal Panasonic rule is not enough',
-    decodeSectionBody: 'The existing code interprets the first character as a repeating year digit and the second as a factory-or-month code. Because the second-character meaning varies by product line and the repository lacks product-family regression fixtures, that rule is not strong enough for an indexable manufacture-date claim.',
+    decodeSectionBody: 'On some products the first character is the last digit of the year and the second is a factory or month code. The meaning of the second character varies by product line, so the result is a rough estimate.',
     modelSectionTitle: 'Product family controls the research path',
     modelSectionBody: 'Panasonic documents different model prefixes and label locations across televisions, audio products, Blu-ray players, cameras, projectors, and other devices. The model number is the safest key for manuals, specifications, and product-generation context.',
     formatSectionTitle: 'Panasonic identification paths',
     formats: [
       { label: 'Televisions', pattern: 'TC- / TH- / TV- model prefixes', meaning: 'Model and serial may be on carton, side label, rear label, or underside of the frame.', confidence: 'Official location guidance.' },
       { label: 'Audio and video products', pattern: 'Product-specific prefixes', meaning: 'Back, bottom, or side label varies by category; use Panasonic support guidance.', confidence: 'Official location guidance.' },
-      { label: 'Provisional opening-code rule', pattern: 'Year digit + factory/month code', meaning: 'Too broad and product-line dependent for approval-facing manufacture-date claims.', confidence: 'Under evidence review.' }
+      { label: 'Provisional opening-code rule', pattern: 'Year digit + factory/month code', meaning: 'Varies too much by product line to give a firm date.', confidence: 'Rough estimate only.' }
     ],
     exampleSectionTitle: 'What this page can verify today',
     examples: [
       { label: 'TV label recovery', serial: 'TC- / TH- / TV-', note: 'Panasonic documents TV model and serial information on the carton, side, rear, or underside label depending on model.' },
       { label: 'Camera label recovery', serial: 'DMC- / DC-', note: 'Panasonic documents LUMIX model and serial information on the bottom of the camera body.' },
-      { label: 'Date claim withheld', serial: '4B123456', note: 'The current code can produce candidate years from this pattern, but the factory/month meaning is product-line dependent and is not promoted as verified.' }
+      { label: 'Date claim withheld', serial: '4B123456', note: 'The first character can suggest possible years, but the rest depends on the product line, so no firm date is given.' }
     ],
     locationSectionTitle: 'Panasonic label locations vary by family',
     locations: [

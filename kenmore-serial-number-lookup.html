@@ -124,21 +124,21 @@
         </span>
 
         <h1 class="bp-hero-title">Kenmore Serial Number Decoder</h1>
-        <p class="bp-hero-sub">Use this Kenmore serial number decoder when you already know the brand and need the fastest supported path into the correct OEM serial rule.</p>
+        <p class="bp-hero-sub">Kenmore never built its own appliances, so the first step is finding out who did. The first three digits of the model number tell you, and then the serial can be read.</p>
 
         <ol class="bp-steps">
 
           <li class="bp-step">
             <span class="bp-step-num" style="background:#44e5c220;color:#44e5c2;">1</span>
-            <span>Choose the matching category and brand.</span>
+            <span>Copy the model number, including the three digits before the dot.</span>
           </li>
           <li class="bp-step">
             <span class="bp-step-num" style="background:#44e5c220;color:#44e5c2;">2</span>
-            <span>Enter the full serial number exactly as printed on the label.</span>
+            <span>Pick that prefix from the chart or the drop-down so the right manufacturer is used.</span>
           </li>
           <li class="bp-step">
             <span class="bp-step-num" style="background:#44e5c220;color:#44e5c2;">3</span>
-            <span>Review the date estimate, notes, and fallback links if the serial does not decode.</span>
+            <span>Enter the serial number to see the possible dates.</span>
           </li>
         </ol>
 
@@ -151,7 +151,7 @@
 
     <!-- ═══ SUPPORTING INTRO ═══ -->
     <div class="bp-intro-strip">
-      <p>Kenmore does not manufacture its own appliances. The current decoder uses the model prefix to route the serial into Whirlpool, GE, LG, Frigidaire, and other supported OEM logic, then leaves the result estimated when the OEM is not fully confirmed.</p>
+      <p>Have both numbers ready. A Kenmore washer with model 110.xxxxx was built by Whirlpool, and a refrigerator with model 795.xxxxx was built by LG. Their serials are read in completely different ways.</p>
     </div>
 
     <!-- ═══ DECODER TOOL ═══ -->
@@ -275,7 +275,7 @@
     <section class="section" id="kenmore-worked-example">
       <div class="seo-copy-wrap">
         <h2>Worked Kenmore OEM-routing example</h2>
-        <p>The model prefix selects the decoder; the serial then supplies the date positions.</p>
+        <p>First find the maker, then read the date.</p>
         <div class="table-wrap">
           <table class="format-table">
             <thead>
@@ -289,17 +289,17 @@
             <tr>
               <td>Model 795.74053.410</td>
               <td>Prefix 795</td>
-              <td>The tested routing helper identifies an LG-built Kenmore refrigerator.</td>
+              <td>This is an LG-built Kenmore refrigerator.</td>
             </tr>
             <tr>
               <td>Serial 410KR00219</td>
               <td>LG year digit 4; month 10</td>
-              <td>The decoder returns October with candidate years 2004, 2014, or 2024.</td>
+              <td>October of 2004, 2014 or 2024.</td>
             </tr>
             <tr>
-              <td>No additional model-era evidence</td>
-              <td>All three years remain</td>
-              <td>OEM routing identifies the rule but does not automatically resolve a repeating decade.</td>
+              <td>Choosing the year</td>
+              <td>Three possibilities</td>
+              <td>LG repeats its year digit every ten years. A receipt or the kitchen's age will usually settle it.</td>
             </tr></tbody>
           </table>
         </div>
@@ -307,8 +307,8 @@
     </section>
     <section class="section" id="kenmore-fallback-limit">
       <div class="seo-copy-wrap">
-        <h2>What the no-prefix fallback does and does not prove</h2>
-        <p>The current interface allows decoding without a model prefix and uses a documented Whirlpool-family fallback so the tool remains usable. That fallback is an assumption about OEM routing, not proof that Whirlpool built the unit.</p><p>For an approval-facing result, recover the full model from the label, manual, registration, or Smart Lookup whenever possible and record whether the OEM was confirmed or assumed.</p>
+        <h2>What if you only have the serial number?</h2>
+        <p>If you leave the prefix blank, the tool reads the serial with a Whirlpool-family fallback and tells you so. That can be right, but it is not proof that Whirlpool built the appliance.</p><p>Look for the full model number on the label, the manual or an old receipt before you rely on the date, especially for an insurance claim.</p>
       </div>
     </section>
 <div class="bp-content-wrap" style="padding-bottom:0;padding-top:4px;">
@@ -393,14 +393,14 @@
             <span class="material-symbols-outlined bp-section-icon" style="color:#44e5c2;">manage_search</span>
             <h2>How to decode a Kenmore serial number</h2>
           </div>
-          <p>Kenmore decoding usually starts with the model prefix rather than the serial alone. Once the OEM platform is identified, the serial can follow Whirlpool-family, GE-family, LG-family, or other supported manufacturer logic.</p>
+          <p>Look up the three-digit prefix in the chart above. If it says Whirlpool, the serial holds a year code and a week. If it says GE, the first two letters are the month and year. If it says LG, the first three digits are the year and month.</p>
         </div>
         <div class="bp-section-card">
           <div class="bp-section-card-head">
             <span class="material-symbols-outlined bp-section-icon" style="color:#44e5c2;">category</span>
             <h2>What the model number can tell you</h2>
           </div>
-          <p>The first three digits of the Kenmore model number are often the key to identifying the actual manufacturer. That is why the model number matters more on Kenmore than it does on many direct-manufacturer brands.</p>
+          <p>On most brands the model number is a backup. On Kenmore it comes first, because the prefix names the factory. The digits after the dot identify the product and are what you need to order parts.</p>
         </div>
       </div>
 
@@ -408,33 +408,33 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#44e5c2;">barcode_scanner</span>
-          <h2>Common Kenmore serial number formats</h2>
+          <h2>Three common Kenmore serial layouts</h2>
         </div>
         <div class="fmt-cards-grid">
 
       <div class="fmt-card">
         <div class="fmt-card-top">
           <span class="fmt-label">Whirlpool-built Kenmore</span>
-          <span class="conf-pill conf-high">✓ Estimated until OEM is confirmed.</span>
+          <span class="conf-pill conf-estimated">~ Some year codes repeat after 30 years.</span>
         </div>
-        <code class="fmt-serial">Model prefixes such as 106 or 110 often point to Whirlpool-family logic</code>
-        <p class="fmt-meaning">The serial usually follows the Whirlpool year/week decode path after the OEM is identified.</p>
+        <code class="fmt-serial">Prefix 106, 110 or 665</code>
+        <p class="fmt-meaning">Year code and two-digit week near the front of the serial.</p>
       </div>
       <div class="fmt-card">
         <div class="fmt-card-top">
           <span class="fmt-label">GE-built Kenmore</span>
-          <span class="conf-pill conf-high">✓ Estimated until OEM is confirmed.</span>
+          <span class="conf-pill conf-estimated">~ Year letters repeat every 12 years.</span>
         </div>
-        <code class="fmt-serial">Prefixes such as 362 or 363 often point to GE-family logic</code>
-        <p class="fmt-meaning">The serial often follows the GE opening month/year letter pattern after OEM routing.</p>
+        <code class="fmt-serial">Prefix 362 or 363</code>
+        <p class="fmt-meaning">Two opening letters: month, then year.</p>
       </div>
       <div class="fmt-card">
         <div class="fmt-card-top">
           <span class="fmt-label">LG-built Kenmore</span>
-          <span class="conf-pill conf-high">✓ Estimated until OEM is confirmed.</span>
+          <span class="conf-pill conf-estimated">~ Decade repeats every ten years.</span>
         </div>
-        <code class="fmt-serial">Prefix 795 commonly points to LG-family refrigerator logic</code>
-        <p class="fmt-meaning">The serial often follows the LG year-digit-plus-month pattern once the OEM is identified.</p>
+        <code class="fmt-serial">Prefix 795</code>
+        <p class="fmt-meaning">One year digit and a two-digit month.</p>
       </div>
         </div>
       </div>
@@ -443,7 +443,7 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#44e5c2;">terminal</span>
-          <h2>Kenmore serial number examples</h2>
+          <h2>Kenmore serials worked through</h2>
         </div>
         <div class="ex-terminals-grid">
 
@@ -452,20 +452,20 @@
           <span class="ex-dot ex-dot-red"></span>
           <span class="ex-dot ex-dot-amber"></span>
           <span class="ex-dot ex-dot-green"></span>
-          <span class="ex-eyebrow">Verified LG-built Kenmore route</span>
+          <span class="ex-eyebrow">Kenmore built by LG</span>
         </div>
         <code class="ex-serial">795.74053.410 + 410KR00219</code>
-        <p class="ex-note">Prefix 795 selects LG logic. The serial returns October and candidate years 2004, 2014, or 2024.</p>
+        <p class="ex-note">Prefix 795 means LG. The serial starts 410, which is October of 2004, 2014 or 2024.</p>
       </div>
       <div class="ex-terminal">
         <div class="ex-terminal-bar">
           <span class="ex-dot ex-dot-red"></span>
           <span class="ex-dot ex-dot-amber"></span>
           <span class="ex-dot ex-dot-green"></span>
-          <span class="ex-eyebrow">Verified Samsung-family serial fixture</span>
+          <span class="ex-eyebrow">Kenmore built by Samsung</span>
         </div>
         <code class="ex-serial">A00843ESC00128</code>
-        <p class="ex-note">The supported Samsung path returns December with candidate years 2009 or 2029; the OEM must be established before applying that rule.</p>
+        <p class="ex-note">Read as a Samsung serial, this is December 2009. Confirm Samsung was the maker first, because the same characters mean nothing under another brand's rule.</p>
       </div>
         </div>
       </div>
@@ -513,11 +513,11 @@
 
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Add the model prefix because Kenmore routing often depends on the OEM manufacturer.</span>
+        <span>Add the model prefix. Without it, the serial may be read with the wrong company's rule.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Do not assume Kenmore uses one universal serial system across all appliances.</span>
+        <span>Check each appliance separately. A Kenmore washer and refrigerator bought together may have different makers.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
@@ -525,11 +525,11 @@
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Use product category to avoid mixing refrigerator, laundry, and cooking-family assumptions.</span>
+        <span>If the prefix is not in the chart, search the full model number to find the manufacturer.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Capture the full serial even if the OEM path is not known yet.</span>
+        <span>Copy the whole serial, even if you do not know the maker yet.</span>
       </li>
           </ul>
         </div>
@@ -545,35 +545,35 @@
           <span>Why is Kenmore not decoded with one brand-wide rule?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>Kenmore products were built by multiple OEMs. The model prefix determines which manufacturer family is the appropriate serial path.</p></div>
+        <div class="bp-faq-body"><p>Sears sold the Kenmore name but bought the appliances from other companies. Each one used its own serial layout.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
           <span>What does Kenmore prefix 795 mean in this tool?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>It routes the appliance to the supported LG-family decoder. The full model and serial should still be retained.</p></div>
+        <div class="bp-faq-body"><p>LG built the appliance, so the serial is read with LG's layout.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
           <span>What happens when no Kenmore prefix is available?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>The current interface permits a documented Whirlpool-family fallback, but labels the OEM assumption. Smart Lookup is safer when the prefix can be recovered.</p></div>
+        <div class="bp-faq-body"><p>The tool uses a Whirlpool-family fallback, because Whirlpool built more Kenmore appliances than anyone else, and says that it made that assumption. Treat the date as a guess until you find the model number.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
           <span>Is a Kenmore model prefix always the first three digits?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>The supported helper extracts the first three digits from a complete model such as 795.74053.410. Do not use three digits copied from an unrelated label field.</p></div>
+        <div class="bp-faq-body"><p>Yes. In 795.74053.410 the prefix is 795. Make sure you are reading the model line and not the serial line.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Why can a correctly routed Kenmore result still show several years?</span>
+          <span>Why do I still see several years after adding the prefix?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>OEM formats such as LG, GE, Whirlpool, and Samsung can reuse year codes. Correct routing does not remove that separate cycle ambiguity.</p></div>
+        <div class="bp-faq-body"><p>LG, GE and Whirlpool all reuse their year codes. The prefix finds the right rule, but a receipt or the model's sale dates may be needed to choose the year.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
@@ -929,8 +929,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.decodemyitem.com/kenmore-serial-number-lookup#webpage","name":"Kenmore Serial Number Decoder","description":"Decode Kenmore serial numbers, estimate appliance age, and use the supported OEM-routing logic that depends on the Kenmore model prefix.","url":"https://www.decodemyitem.com/kenmore-serial-number-lookup","isPartOf":{"@type":"WebSite","@id":"https://www.decodemyitem.com/#website","name":"Decode My Item","url":"https://www.decodemyitem.com"},"about":{"@type":"Thing","name":"Kenmore Serial Number Decoder"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://www.decodemyitem.com/kenmore-serial-number-lookup#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.decodemyitem.com"},{"@type":"ListItem","position":2,"name":"Kenmore Serial Number Decoder","item":"https://www.decodemyitem.com/kenmore-serial-number-lookup"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://www.decodemyitem.com/kenmore-serial-number-lookup#app","name":"Decode My Item Serial Number Decoder","url":"https://www.decodemyitem.com/kenmore-serial-number-lookup","description":"Kenmore is preselected. Use the full serial and keep the model prefix nearby if possible.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.decodemyitem.com/kenmore-serial-number-lookup#faq","mainEntity":[{"@type":"Question","name":"Why is Kenmore not decoded with one brand-wide rule?","acceptedAnswer":{"@type":"Answer","text":"Kenmore products were built by multiple OEMs. The model prefix determines which manufacturer family is the appropriate serial path."}},{"@type":"Question","name":"What does Kenmore prefix 795 mean in this tool?","acceptedAnswer":{"@type":"Answer","text":"It routes the appliance to the supported LG-family decoder. The full model and serial should still be retained."}},{"@type":"Question","name":"What happens when no Kenmore prefix is available?","acceptedAnswer":{"@type":"Answer","text":"The current interface permits a documented Whirlpool-family fallback, but labels the OEM assumption. Smart Lookup is safer when the prefix can be recovered."}},{"@type":"Question","name":"Is a Kenmore model prefix always the first three digits?","acceptedAnswer":{"@type":"Answer","text":"The supported helper extracts the first three digits from a complete model such as 795.74053.410. Do not use three digits copied from an unrelated label field."}},{"@type":"Question","name":"Why can a correctly routed Kenmore result still show several years?","acceptedAnswer":{"@type":"Answer","text":"OEM formats such as LG, GE, Whirlpool, and Samsung can reuse year codes. Correct routing does not remove that separate cycle ambiguity."}},{"@type":"Question","name":"Where can I verify the complete Kenmore model?","acceptedAnswer":{"@type":"Answer","text":"Use the product label and Kenmore manual lookup. The manual search requires the model identifier, not the serial number."}}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","@id":"https://www.decodemyitem.com/kenmore-serial-number-lookup#howto","name":"Kenmore Serial Number Decoder","description":"Choose the matching category and brand. Enter the full serial number exactly as printed on the label. Review the date estimate, notes, and fallback links if the serial does not decode.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Choose the matching category and brand."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Enter the full serial number exactly as printed on the label."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Review the date estimate, notes, and fallback links if the serial does not decode."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.decodemyitem.com/kenmore-serial-number-lookup#faq","mainEntity":[{"@type":"Question","name":"Why is Kenmore not decoded with one brand-wide rule?","acceptedAnswer":{"@type":"Answer","text":"Sears sold the Kenmore name but bought the appliances from other companies. Each one used its own serial layout."}},{"@type":"Question","name":"What does Kenmore prefix 795 mean in this tool?","acceptedAnswer":{"@type":"Answer","text":"LG built the appliance, so the serial is read with LG's layout."}},{"@type":"Question","name":"What happens when no Kenmore prefix is available?","acceptedAnswer":{"@type":"Answer","text":"The tool uses a Whirlpool-family fallback, because Whirlpool built more Kenmore appliances than anyone else, and says that it made that assumption. Treat the date as a guess until you find the model number."}},{"@type":"Question","name":"Is a Kenmore model prefix always the first three digits?","acceptedAnswer":{"@type":"Answer","text":"Yes. In 795.74053.410 the prefix is 795. Make sure you are reading the model line and not the serial line."}},{"@type":"Question","name":"Why do I still see several years after adding the prefix?","acceptedAnswer":{"@type":"Answer","text":"LG, GE and Whirlpool all reuse their year codes. The prefix finds the right rule, but a receipt or the model's sale dates may be needed to choose the year."}},{"@type":"Question","name":"Where can I verify the complete Kenmore model?","acceptedAnswer":{"@type":"Answer","text":"Use the product label and Kenmore manual lookup. The manual search requires the model identifier, not the serial number."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","@id":"https://www.decodemyitem.com/kenmore-serial-number-lookup#howto","name":"Kenmore Serial Number Decoder","description":"Copy the model number, including the three digits before the dot. Pick that prefix from the chart or the drop-down so the right manufacturer is used. Enter the serial number to see the possible dates.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Copy the model number, including the three digits before the dot."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Pick that prefix from the chart or the drop-down so the right manufacturer is used."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Enter the serial number to see the possible dates."}]}</script>
 <script type="module" src="/rcv-acv-linkout.js"></script>
 </body>
 </html>

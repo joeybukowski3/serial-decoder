@@ -74,7 +74,7 @@ test('product-type pages are honest brand-routing guides, not universal date for
     assert.match(html, /href="\/how-old-is-my-appliance"/);
     assert.doesNotMatch(headText(html), /exact manufacture date|universal.*decoder/i);
   }
-  assert.match(read('dryer-serial-number.html'), /does not publish a fabricated cross-brand worked example/i);
+  assert.match(read('dryer-serial-number.html'), /no worked serial on this page because each dryer brand uses its own layout/i);
   assert.doesNotMatch(read('dryer-serial-number.html'), /class="ex-terminal"/);
 });
 

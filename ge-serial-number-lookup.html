@@ -125,7 +125,7 @@
 
         <div class="bp-hero-wordmark" style="font-family:Arial, Helvetica, sans-serif;font-weight:800;font-size:26px;letter-spacing:1px;color:#00382d;background:#44e5c2;border-radius:8px;padding:4px 14px;display:inline-block;margin-bottom:14px;">GE</div>
         <h1 class="bp-hero-title">GE Serial Number Decoder</h1>
-        <p class="bp-hero-sub">Use this GE serial number decoder when you already know the brand and want a faster supported age path for GE-family appliances.</p>
+        <p class="bp-hero-sub">GE puts the date in the first two letters of the serial number: the first is the month and the second is the year. Enter the serial to read both.</p>
 
         <ol class="bp-steps">
 
@@ -152,7 +152,7 @@
 
     <!-- ═══ SUPPORTING INTRO ═══ -->
     <div class="bp-intro-strip">
-      <p>GE-family appliances commonly use opening serial letters for month and year. The current decoder handles that pattern and keeps the result estimated when the GE year letter repeats across decades.</p>
+      <p>GE uses only 12 letters and starts over every 12 years, so one serial can match several years. The model number is usually what settles it.</p>
     </div>
 
     <!-- ═══ DECODER TOOL ═══ -->
@@ -285,6 +285,71 @@
         <p>GE-family serial numbers (including Caf&eacute;, GE Profile, GE Monogram, and Hotpoint appliances, and historically RCA-branded appliances) use a 12-year repeating letter cycle for the year code. Because the same letter comes back around every 12 years, a single opening letter can correctly match several different years, and the decoder is designed to show all of them rather than guess at just one.</p><p>The model number, product styling, documentation, or install-date context can narrow a repeating GE result to a single year when that evidence is available. Without that additional evidence, the serial characters alone do not determine which of the candidate years is correct, so the honest result is the full list rather than a single picked year.</p>
       </div>
     </section>
+    <section class="section" id="ge-year-letters">
+      <div class="seo-copy-wrap">
+        <h2>GE year letters</h2>
+        <p>Find the second letter of your serial. The same 12 letters are used for the month in the first position: A is January, D February, F March, G April, H May, L June, M July, R August, S September, T October, V November and Z December.</p>
+        <div class="table-wrap">
+          <table class="format-table">
+            <thead>
+              <tr>
+                <th>Second letter</th>
+                <th>Possible years</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>A</td>
+              <td>1977, 1989, 2001, 2013, 2025</td>
+            </tr>
+            <tr>
+              <td>D</td>
+              <td>1978, 1990, 2002, 2014, 2026</td>
+            </tr>
+            <tr>
+              <td>F</td>
+              <td>1979, 1991, 2003, 2015</td>
+            </tr>
+            <tr>
+              <td>G</td>
+              <td>1980, 1992, 2004, 2016</td>
+            </tr>
+            <tr>
+              <td>H</td>
+              <td>1981, 1993, 2005, 2017</td>
+            </tr>
+            <tr>
+              <td>L</td>
+              <td>1982, 1994, 2006, 2018</td>
+            </tr>
+            <tr>
+              <td>M</td>
+              <td>1983, 1995, 2007, 2019</td>
+            </tr>
+            <tr>
+              <td>R</td>
+              <td>1984, 1996, 2008, 2020</td>
+            </tr>
+            <tr>
+              <td>S</td>
+              <td>1985, 1997, 2009, 2021</td>
+            </tr>
+            <tr>
+              <td>T</td>
+              <td>1986, 1998, 2010, 2022</td>
+            </tr>
+            <tr>
+              <td>V</td>
+              <td>1987, 1999, 2011, 2023</td>
+            </tr>
+            <tr>
+              <td>Z</td>
+              <td>1988, 2000, 2012, 2024</td>
+            </tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
     <section class="section" id="ge-worked-example-straightforward">
       <div class="seo-copy-wrap">
         <h2>Worked example 1: straightforward decode confirmed by model evidence</h2>
@@ -321,7 +386,7 @@
     <section class="section" id="ge-worked-example">
       <div class="seo-copy-wrap">
         <h2>Worked example 2: repeating-cycle ambiguous decode (serial AA182127G, model GTWN8250D0WS)</h2>
-        <p>This example shows what the current decoder logic determines from the serial alone, and what it does not.</p>
+        <p>What the serial can tell you by itself, and where it stops.</p>
         <div class="table-wrap">
           <table class="format-table">
             <thead>
@@ -340,7 +405,7 @@
             <tr>
               <td>Character 2 of AA182127G</td>
               <td>Year code "A"</td>
-              <td>The current decoder returns candidate years 1977, 1989, 2001, 2013, and 2025 &mdash; every year this letter has matched across the 12-year cycle so far.</td>
+              <td>The possible years are 1977, 1989, 2001, 2013, and 2025 &mdash; every year this letter has matched across the 12-year cycle so far.</td>
             </tr>
             <tr>
               <td>Model GTWN8250D0WS</td>
@@ -738,7 +803,7 @@
         <div class="fmt-card"><div class="fmt-card-top"><span class="fmt-label">Ranges &amp; ovens</span></div><p class="fmt-meaning">Same opening month/year letter pattern. Label is behind the oven door or drawer opening.</p></div>
         <div class="fmt-card"><div class="fmt-card-top"><span class="fmt-label">Microwaves</span></div><p class="fmt-meaning">Same opening month/year letter pattern. Label location varies by mount type; check the interior cavity frame or rear panel first.</p></div>
       </div>
-      <p style="margin-top:12px;">The current decoder uses one shared GE-family rule set across every category above rather than a separate rule per appliance type. If a future update adds a category-specific exception, it will be reflected in the format tables and in the decoder logic together.</p>
+      <p style="margin-top:12px;">The date letters work the same way in every category above, so only the label location changes from one appliance to the next.</p>
     </div>
     <div class="bp-section-card bp-full-width" id="ge-decoding-eras">
       <div class="bp-section-card-head">

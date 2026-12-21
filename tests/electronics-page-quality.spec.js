@@ -59,5 +59,5 @@ test('narrow and noindex pages expose honest interaction states', async ({ page 
 
   await page.goto(`${baseUrl}/google-pixel.html`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
-  await expect(page.getByText(/temporarily excluded from search indexing/i)).toBeVisible();
+  await expect(page.getByText(/Google has not documented the format/i)).toBeVisible();
 });
