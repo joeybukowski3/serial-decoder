@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { confidenceGradeFor } from '../../lib/serial-refinement/confidence-grade.js';
 import { createRefinementResponse } from '../../lib/serial-refinement/response-schema.js';
 
-test('confidence grades follow the StrikeCheck A/B/C/X rules', () => {
+test('confidence grades follow the A/B/C/X rules', () => {
   assert.equal(confidenceGradeFor({ status: 'resolved', candidateYears: [2019] }), 'A');
   assert.equal(confidenceGradeFor({ status: 'resolved', candidateYears: [2007, 2019] }), 'B');
   assert.equal(confidenceGradeFor({ status: 'resolved', candidateYears: [2019], resolutionBasis: 'model-only' }), 'C');
