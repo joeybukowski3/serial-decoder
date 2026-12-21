@@ -40,7 +40,7 @@
 "electronics","Panasonic","Char 1 = Year last digit. Char 2 = Month or factory code (mapping varies by product line)."
 "electronics","Samsung (Phones & Tablets)","15-char serial: char 8 = Year. Shorter serials: char 4 = Year. Next char = Month."
 "electronics","Samsung Electronics","Char 8 (15-digit serial) or Char 4 (11-digit serial)"
-"electronics","Sony","Last letter of MODEL number encodes year: H=2020, J=2021, K=2022, L=2023, M=2024, N=2025."
+"electronics","Sony","Last letter of MODEL number encodes year: H=2020, J=2021, K=2022, L=2023. Sony stopped adding a year letter in 2024 (BRAVIA models such as K-65XR90 or K-65XR80M2), so newer models cannot be dated this way."
 "electronics","Vizio","Chars 4-5 = Year/Week code. Decoded using YYWW and WWYY heuristics; verify with model info."
 "hvac","Amana","Digits 1-2 (year), digits 3-4 (month). Source: Manufacturer Technical Specifications."
 "hvac","American Standard","Digits 3-4 (year). Source: Manufacturer Technical Specifications."

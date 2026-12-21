@@ -482,7 +482,7 @@ test('Apple legacy and randomized serial paths remain explicitly different', asy
   const legacy = apple.decode('C02X12ABCDEF');
   const randomized = apple.decode('JXJQYGDQP3');
 
-  assert.deepEqual({ year: legacy.year, month: legacy.month }, { year: '2019/2029', month: 'Week 12' });
+  assert.deepEqual({ year: legacy.year, month: legacy.month }, { year: '2019/2029', month: 'Week 27' });
   assert.deepEqual(Array.from(api.parseCandidateYears(legacy.year)), [2019, 2029]);
   assert.equal(randomized.year, 'Randomized serial — date unavailable');
   assert.doesNotMatch(randomized.year, /\b\d{4}\b/);
@@ -2413,7 +2413,7 @@ test('Samsung TV 14-character serials read the year at character 8', () => {
   const tv = api.decoderData.electronics.decoders.samsung_tv;
   const out = tv.decode('0BFT3CAL601234');
   assert.equal(out.yearCode, 'L');
-  assert.equal(out.year, '2006');
+  assert.equal(out.year, '2006/2026');
   assert.equal(out.month, 'June');
 });
 
@@ -2436,4 +2436,66 @@ test('serial look-alike swaps apply only when exactly one reading fits the forma
   assert.equal(api.decodeWithLookalikeSwaps(samsung, '0B4K4AKG3O0123L', '').result.lookalikeSwap, undefined);
   // No single swap fits: the original failure stands.
   assert.equal(api.decodeWithLookalikeSwaps(api.decoderData.appliances.decoders.whirlpool, 'K5170794', '').classification.status, 'unsupported');
+});
+
+// ── Audit: brand decoder accuracy pass (Dec 2026) ───────────────────────────
+
+test('Samsung year letter L decodes as 2026 for appliances, TVs and phones', () => {
+  const { samsung } = api.decoderData.appliances.decoders;
+  const { samsung_tv: tv, samsung_phone: phone } = api.decoderData.electronics.decoders;
+  assert.equal(samsung.decode('R38L503SRVD').year, '2006/2026');
+  assert.equal(tv.decode('R38L503SRVD').year, '2006/2026');
+  assert.equal(phone.decode('R38L503SRVD').year, '2006/2026');
+});
+
+test('Samsung phones use the shared Samsung year letters', () => {
+  const phone = api.decoderData.electronics.decoders.samsung_phone;
+  assert.equal(phone.decode('R58M12ABCDE').year, '2019/2039');
+  assert.equal(phone.decode('R5CY12ABCDE').year, '2005/2025');
+  assert.equal(phone.decode('R5CX3ABCDEF').month, 'March');
+});
+
+test('Bosch-family FD 06xx decodes to 2026, not 2006', () => {
+  for (const id of ['bosch', 'thermador', 'gaggenau']) {
+    const out = api.decoderData.appliances.decoders[id].decode('FD0601123456');
+    assert.equal(out.year, '2026', id);
+    assert.equal(out.month, 'January', id);
+  }
+  assert.equal(api.decoderData.appliances.decoders.bosch.decode('FD8605123456').year, '2006');
+});
+
+test('A.O. Smith-family serials starting 20xx read as YYWW, not a 4-digit year', () => {
+  for (const id of ['a_o_smith', 'state_industries', 'reliance_water_heaters', 'american_water_heater_company', 'u_s_craftmaster', 'gsw', 'whirlpool_water_heaters']) {
+    const out = api.decoderData.waterHeaters.decoders[id].decode('2015A012345');
+    assert.equal(out.year, '2020', id);
+    assert.equal(out.month, 'Week 15', id);
+  }
+});
+
+test('Year digit 6 offers 2026 for LG and the Frigidaire family', () => {
+  const d = api.decoderData.appliances.decoders;
+  assert.match(d.lg.decode('601KWAB1234').year, /2026/);
+  assert.match(api.decoderData.electronics.decoders.lg_tv.decode('601KWAB1234').year, /2026/);
+  for (const id of ['frigidaire', 'electrolux', 'tappan', 'kelvinator']) {
+    assert.match(d[id].decode('BA60512345').year, /2026/, id);
+  }
+});
+
+test('Google Pixel year digit 6 offers 2016 and 2026', () => {
+  assert.equal(api.decoderData.electronics.decoders.google_pixel.decode('61234ABC').year, '2016/2026');
+});
+
+test('Apple 12-character serial reads the week code at character 5', () => {
+  const apple = api.decoderData.electronics.decoders.apple;
+  assert.equal(apple.decode('C02C1234HV2L').month, 'Week 01');
+  assert.equal(apple.decode('C02DC234HV2L').month, 'Week 36');
+  assert.match(apple.decode('C02CO234HV2L').month, /Unknown week code/);
+});
+
+test('Sony suffix map stops at 2023 and explains 2024+ models', () => {
+  const sony = api.decoderData.electronics.decoders.sony;
+  assert.equal(sony.decode('XR65A95L').year, '2023');
+  const out = sony.decode('XR65A90M');
+  assert.equal(out.year, 'No year suffix found');
+  assert.match(out.month, /2024 on/);
 });
