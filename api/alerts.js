@@ -1,4 +1,38 @@
 import { Redis } from '@upstash/redis';
+import { Ratelimit } from '@upstash/ratelimit';
+import { recordSearch, readSearches, isAuthorized } from '../lib/search-log.js';
+import { getClientIp } from '../lib/smart-lookup/redis.js';
+
+function searchLogRedis() {
+  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) return null;
+  return new Redis({ url: process.env.UPSTASH_REDIS_REST_URL, token: process.env.UPSTASH_REDIS_REST_TOKEN });
+}
+
+// Public: the site records one search the visitor just ran.
+async function handleSearchRecord(req, body, res) {
+  const redis = searchLogRedis();
+  if (!redis) return res.status(200).json({ status: 'no_storage' });
+  try {
+    const limiter = new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(30, '1 m'), analytics: false, prefix: 'searchlog-rl' });
+    const { success } = await limiter.limit(getClientIp(req));
+    if (!success) return res.status(429).json({ error: 'Too many requests' });
+    const result = await recordSearch(redis, body);
+    return res.status(result.stored ? 200 : 400).json(result);
+  } catch (_) {
+    return res.status(200).json({ status: 'not_stored' });
+  }
+}
+
+// Owner only: /search-log.html reads saved searches with the SEARCH_LOG_PASSWORD.
+async function handleSearchView(req, res) {
+  if (typeof res.setHeader === 'function') res.setHeader('Cache-Control', 'no-store');
+  if (!process.env.SEARCH_LOG_PASSWORD) return res.status(503).json({ error: 'SEARCH_LOG_PASSWORD is not set' });
+  if (!isAuthorized(req)) return res.status(401).json({ error: 'Wrong password' });
+  const redis = searchLogRedis();
+  if (!redis) return res.status(503).json({ error: 'Storage unavailable' });
+  const entries = await readSearches(redis, req.query?.days);
+  return res.status(200).json({ entries });
+}
 
 async function handleDecodeAlert(body, res) {
   const { brand, serial, category, reason, timestamp } = body;
@@ -160,8 +194,11 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  if (req.method === 'GET' && req.query?.view === 'search-log') return handleSearchView(req, res);
+
   const { type, ...body } = req.body || {};
 
+  if (type === 'search') return handleSearchRecord(req, body, res);
   if (type === 'decode') return handleDecodeAlert(body, res);
   if (type === 'usage')  return handleUsageAlert(res);
 
