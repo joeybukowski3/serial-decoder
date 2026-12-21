@@ -1,7 +1,7 @@
 # Security & Privacy Summary
 ## Item Assist — Serial Number Decoder
 **Prepared:** February 27, 2026
-**Prepared for:** Employer / IT Department Review
+**Prepared for:** Security and IT reviewers
 
 ---
 
