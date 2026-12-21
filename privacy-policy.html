@@ -172,7 +172,8 @@
 
                         <p class="policy-sub">a) Search Inputs</p>
                         <p>When you use the <strong>Serial Number Decoder</strong>, the serial number and brand you select are decoded <strong>within your browser</strong>. After each decode, a search log entry is sent to our server containing the brand, serial number and model number you entered, the product category, and whether the decode succeeded. If the decoder cannot produce a result, a brief alert with the same details and a failure reason is also sent to our internal monitoring system. We use this information solely to improve decode accuracy and site features. It does not include your IP address.</p>
-                        <p>When you use <strong>Smart Lookup</strong>, the free-text query you submit (maximum 200 characters) is sent to our server and forwarded to an external AI inference service to generate a response. The exact text you submit is also saved in our search log, with the date and the type of result, so we can improve Smart Lookup. See the Security &amp; Data Protection tab for full details on how AI providers handle this data.</p>
+                        <p>If you also enter a model number, we may check it online to narrow the date. That check sends the brand, model number, product category, possible years, and any extra details you typed to a search or AI provider listed in Section 3. The serial number is not included.</p>
+                        <p>When you use <strong>Smart Lookup</strong>, the free-text query you submit (maximum 200 characters) is sent to our server and may be forwarded to the external AI and web search services listed in Section 3 to find an answer. The exact text you submit is also saved in our search log, with the date and the type of result, so we can improve Smart Lookup. See the Security &amp; Data Protection tab for full details on how AI providers handle this data.</p>
 
                         <p class="policy-sub">b) Contact and Feedback Forms</p>
                         <p>If you use our contact form or submit a decoder error report, we collect the information you voluntarily provide: your name (optional), email address (optional), and your message or feedback. This information is delivered to us via email and is not stored in any application database.</p>
@@ -197,7 +198,7 @@
                         <h3>2. How We Use Your Data</h3>
                         <ul>
                             <li>To operate the Serial Number Decoder and Smart Lookup tools</li>
-                            <li>To cache AI responses for up to 14 days to improve response speed and reduce redundant AI queries</li>
+                            <li>To cache lookup results for up to 180 days to improve response speed and reduce redundant AI queries</li>
                             <li>To enforce rate limits and prevent automated abuse (using your IP address, which is not stored beyond the active rate-limit window)</li>
                             <li>To respond to contact form and feedback submissions</li>
                         </ul>
@@ -216,11 +217,11 @@
                         <p>You may opt out of personalized advertising by visiting Google&rsquo;s <a href="https://adssettings.google.com/" rel="noopener" target="_blank">Ads Settings</a>. You can also opt out of some third-party vendors&rsquo; use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="noopener" target="_blank">www.aboutads.info</a>. To learn how Google uses information from sites that use its services, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">How Google uses information from sites or apps that use our services</a>.</p>
                         <p>Visitors in the European Economic Area, the United Kingdom, and Switzerland are shown a consent message from a Google-certified consent management platform before personalized ads or advertising cookies are used.</p>
 
-                        <p class="policy-sub">AI Inference Providers (Smart Lookup only)</p>
-                        <p>When you submit a Smart Lookup query, your query text is forwarded to one of the following AI providers:</p>
+                        <p class="policy-sub">AI and Web Search Providers</p>
+                        <p>Smart Lookup, the model number check in the decoder, and our other AI-assisted tools may send the text you enter to one or more of the following providers. Some lookups are answered from our own data and are not sent to any of them.</p>
 
                         <p class="table-scroll-hint" id="ai-provider-table-hint">Scroll horizontally to read all columns.</p>
-                        <div class="table-scroll" tabindex="0" role="region" aria-label="AI inference providers" aria-describedby="ai-provider-table-hint">
+                        <div class="table-scroll" tabindex="0" role="region" aria-label="AI and web search providers" aria-describedby="ai-provider-table-hint">
                             <table class="policy-table">
                                 <thead>
                                     <tr>
@@ -233,15 +234,27 @@
                                 <tbody>
                                     <tr>
                                         <td><strong>Google Gemini API</strong><br><span style="font-size:0.78rem;color:var(--text-light);">generativelanguage.googleapis.com</span></td>
-                                        <td>Primary AI provider</td>
+                                        <td>AI answers, research, and the AI Assistant</td>
                                         <td><span class="tag-no">NO</span><br><span style="font-size:0.75rem;">Paid API tier — Google&rsquo;s Terms explicitly prohibit use of API prompts or responses to train or improve their models.</span></td>
-                                        <td>Your query string only. No IP address or identifying information is included.</td>
+                                        <td>The text you enter, such as a search, item details, or Assistant messages. We do not add your IP address or other identifying information.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>OpenAI API</strong><br><span style="font-size:0.78rem;color:var(--text-light);">api.openai.com</span></td>
+                                        <td>AI research with web search for some lookups</td>
+                                        <td><span class="tag-no">Not by default</span><br><span style="font-size:0.75rem;">OpenAI states that API data is not used to train its models unless the customer opts in.</span></td>
+                                        <td>Your search text, or the brand, model and related details for a model number check. We do not add your IP address.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Serper</strong><br><span style="font-size:0.78rem;color:var(--text-light);">google.serper.dev</span></td>
+                                        <td>Google web search results for some lookups</td>
+                                        <td><span class="tag-note">Not stated</span><br><span style="font-size:0.75rem;">Serper is a search service, not an AI model provider. See its <a href="https://serper.dev/privacy" target="_blank" rel="noopener" style="color:var(--primary);">privacy policy</a>.</span></td>
+                                        <td>A web search built from your text, such as the brand and model number. We do not add your IP address.</td>
                                     </tr>
                                     <tr>
                                         <td><strong>Groq API</strong> (Llama 3.1)<br><span style="font-size:0.78rem;color:var(--text-light);">api.groq.com</span></td>
-                                        <td>Fallback AI provider (used only if Gemini is unavailable)</td>
+                                        <td>Fallback AI provider for some lookups</td>
                                         <td><span class="tag-no">NO</span><br><span style="font-size:0.75rem;">Groq&rsquo;s Services Agreement explicitly prohibits use of customer inputs or outputs for model training.</span></td>
-                                        <td>Your query string only. Same data as Gemini.</td>
+                                        <td>Your search text only. We do not add your IP address.</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -249,7 +262,7 @@
 
                         <div class="notice-box">
                             <div class="notice-box-title">&#128274; AI Data Commitment</div>
-                            <p>Neither AI provider we use will train on your queries. Google&rsquo;s commitment applies specifically to paid-tier Gemini API usage (which this service uses). Groq&rsquo;s prohibition is written into their Services Agreement for all customers. Your searches are used solely to generate a response and are not retained by either provider beyond operational logging windows.</p>
+                            <p>We choose AI providers whose API terms do not allow training on customer data, or do not allow it by default. Google&rsquo;s commitment applies specifically to paid-tier Gemini API usage (which this service uses). OpenAI states that API data is not used for training by default. Groq&rsquo;s prohibition is written into their Services Agreement for all customers. Providers may keep short-term logs for security and abuse monitoring. OpenAI states that it keeps these for up to 30 days by default, or longer where the law or safety requires it.</p>
                         </div>
 
                         <p class="policy-sub">Infrastructure Services</p>
@@ -274,7 +287,7 @@
                                     <tr>
                                         <td><strong>Upstash Redis</strong></td>
                                         <td>Rate limiting &amp; AI response caching</td>
-                                        <td>IP address (rate-limit window only); normalized query text as a cache key for up to 14 days; brand+serial as a deduplication key for up to 24 hours</td>
+                                        <td>IP address (rate-limit window only); normalized query text as a cache key for up to 180 days; brand+serial as a deduplication key for up to 24 hours</td>
                                         <td><a href="https://upstash.com/trust/privacy.pdf" target="_blank" rel="noopener" style="color:var(--primary);">upstash.com/trust/privacy.pdf</a></td>
                                     </tr>
                                     <tr>
@@ -310,7 +323,7 @@
                                     <tr>
                                         <td>Smart Lookup query text (cache key)</td>
                                         <td>Upstash Redis</td>
-                                        <td><strong>14 days</strong>, then automatically deleted</td>
+                                        <td><strong>Up to 180 days</strong> depending on the result, then automatically deleted</td>
                                     </tr>
                                     <tr>
                                         <td>Search log (exact Smart Lookup text, or brand, serial and model entered in the decoder)</td>
@@ -320,7 +333,7 @@
                                     <tr>
                                         <td>AI response data (cached result)</td>
                                         <td>Upstash Redis</td>
-                                        <td><strong>14 days</strong>, then automatically deleted</td>
+                                        <td><strong>Up to 180 days</strong> depending on the result, then automatically deleted</td>
                                     </tr>
                                     <tr>
                                         <td>Brand + serial (decode alert deduplication key)</td>
@@ -395,7 +408,7 @@
 
                     <div class="static-section">
                         <h3>Encryption and Transmission Security</h3>
-                        <p>All connections to decodemyitem.com are encrypted using HTTPS. A <strong>Strict-Transport-Security (HSTS)</strong> header with a one-year maximum age, subdomain coverage, and preload status is enforced on every route. Data in transit to all third-party services (Gemini, Groq, Upstash, Resend) is also encrypted using TLS.</p>
+                        <p>All connections to decodemyitem.com are encrypted using HTTPS. A <strong>Strict-Transport-Security (HSTS)</strong> header with a one-year maximum age, subdomain coverage, and preload status is enforced on every route. Data in transit to all third-party services (Gemini, OpenAI, Groq, Serper, Upstash, Resend) is also encrypted using TLS.</p>
                     </div>
 
                     <div class="static-section">
@@ -470,12 +483,12 @@
 
                     <div class="static-section">
                         <h3>AI Model Training Commitment</h3>
-                        <p>This service uses the <strong>paid tier of the Google Gemini API</strong>. Under Google&rsquo;s API Terms of Service, paid-tier customers&rsquo; prompts and responses are <strong>not used to train or improve Google&rsquo;s models</strong>. The Groq API is bound by the same restriction under its Services Agreement. Neither AI provider will incorporate your queries into model training.</p>
+                        <p>This service uses the <strong>paid tier of the Google Gemini API</strong>. Under Google&rsquo;s API Terms of Service, paid-tier customers&rsquo; prompts and responses are <strong>not used to train or improve Google&rsquo;s models</strong>. OpenAI states that data sent to its API is not used to train its models unless the customer opts in. The Groq API is bound by the same restriction as Gemini under its Services Agreement.</p>
                     </div>
 
                     <div class="static-section">
                         <h3>Minimum Data Principle</h3>
-                        <p>Each external service receives only the minimum data required for its specific function. AI providers receive only the query string — no IP address, user-agent, or session data is included in AI requests. Cached responses are stored by query text only, with no linkage to the originating user or session.</p>
+                        <p>Each external service receives only the minimum data required for its specific function. AI and web search providers receive only the text needed for the lookup. We do not include your IP address, user-agent, or session data in those requests. Cached responses are stored by query text only, with no linkage to the originating user or session.</p>
                     </div>
 
                     <div class="caveat-block">

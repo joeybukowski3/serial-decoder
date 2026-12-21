@@ -83,6 +83,9 @@ async function mockYearContextAgeLookup(page) {
 
 test.describe('Smart Lookup controller', () => {
   test.beforeEach(async ({ page }) => {
+    // Each finished lookup posts to the search log. The static server has no
+    // API routes, so an unmocked call logs a 404 in the page console.
+    await page.route('**/api/alerts', (route) => route.fulfill({ json: { ok: true } }));
     await page.route('**/api/age-lookup', async (route) => {
       await route.fulfill({ json: { brand: 'Samsung', model: 'QN65Q80A', introductionYear: 2020, productionRange: { start: 2021, end: 2021 }, notes: 'Model data only.', evidence: [{ detail: 'Fixture evidence' }] } });
     });
@@ -332,6 +335,7 @@ test.describe('Smart Lookup controller', () => {
     // flight, so a separate Playwright click would have to wait for the
     // response and arrive as a new submission. Deliver Enter, the click and
     // the shared entry point in one task so all three hit the in-flight lookup.
+    await expect(submit).toBeEnabled();
     await input.fill(queryB);
     await page.evaluate(() => {
       document.getElementById('smart-lookup-input').dispatchEvent(
