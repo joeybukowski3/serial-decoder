@@ -26,6 +26,7 @@ const API_EXPORTS = [
   'normalizeBrandId',
   'sanitizeDecodeResult',
   'classifyDecodeResult',
+  'decodeWithLookalikeSwaps',
   'isIncompleteResult',
   'extractKenmoreModelPrefix',
   'resolveKenmoreDecoderFromPrefix',
