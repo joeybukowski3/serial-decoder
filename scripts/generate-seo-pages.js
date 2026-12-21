@@ -3778,7 +3778,7 @@ const pages = [
     decoderPlaceholder: 'Enter Sony TV model, e.g. XR65A90K',
     howToSteps: ['Find the full model name on the rear label, packaging, or TV system information.', 'Enter the model number and review the supported suffix result.', 'Treat the result as model-generation context, not the manufacture date of the individual TV.'],
     decodeSectionTitle: 'What the Sony suffix can determine',
-    decodeSectionBody: 'The current rule reads the final letter of supported recent Sony TV model numbers: H=2020, J=2021, K=2022, L=2023, M=2024, and N=2025. This is a model-year interpretation. The serial number itself is not decoded by this path.',
+    decodeSectionBody: 'The current rule reads the final letter of supported recent Sony TV model numbers: H=2020, J=2021, K=2022 and L=2023. Sony stopped adding a year letter in 2024, so BRAVIA models from 2024 on (such as K-65XR90 or K-65XR80M2) cannot be dated from the model suffix. This is a model-year interpretation. The serial number itself is not decoded by this path.',
     modelSectionTitle: 'Model name and serial number are different',
     modelSectionBody: 'Sony documents both fields separately on the product label and in TV system information. The model name identifies the product family; the serial identifies the individual unit. A suffix result cannot prove when that individual unit left the factory.',
     formatSectionTitle: 'Supported Sony TV model clues',
