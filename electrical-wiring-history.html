@@ -152,9 +152,12 @@
     }
 
     /* ── PAGE WRAPPER (DARK) ────────────────────────────────────────────── */
-    .ew-page { background: #0b1326; color: #dae2fd; }
-    .ew-page h2 { color: #ffffff; }
-    .ew-page h3 { color: #ffffff; }
+    .ew-page { background: #edf2f7; color: #0f1b2d; }
+    .ew-page { display: flow-root; }
+    .ew-section.ew-wrap { padding-right: 48px; padding-left: 48px; }
+    .ew-tl-note a { color: #08705e; font-weight: 600; text-decoration: underline; }
+    .ew-page h2 { color: #0f1b2d; }
+    .ew-page h3 { color: #0f1b2d; }
     .ew-wrap {
       max-width: 1280px;
       margin: 0 auto;
@@ -171,7 +174,7 @@
       margin-bottom: 12px;
     }
     .ew-section-header p {
-      color: #9ab0c8;
+      color: #46566b;
       font-size: 1rem;
       max-width: 540px;
       margin: 0 auto;
@@ -191,7 +194,7 @@
       top: 0;
       bottom: 0;
       width: 2px;
-      background: rgba(68,229,194,0.22);
+      background: #c5d3de;
       transform: translateX(-50%);
     }
     .ew-tl-row {
@@ -210,23 +213,23 @@
     }
     .ew-tl-card {
       width: 45%;
-      background: #112236;
-      border: 1px solid rgba(68,229,194,0.2);
+      background: #ffffff;
+      border: 1px solid #d9e1ea;
       padding: 28px 32px;
-      border-radius: 4px;
+      border-radius: 14px;
       transition: box-shadow 0.22s;
     }
-    .ew-tl-card:hover { box-shadow: 0 4px 20px rgba(68,229,194,0.1); }
+    .ew-tl-card:hover { box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
     .ew-tl-card-warn {
-      border-top: 1px solid rgba(68,229,194,0.2);
-      border-right: 1px solid rgba(68,229,194,0.2);
-      border-bottom: 1px solid rgba(68,229,194,0.2);
+      border-top: 1px solid #d9e1ea;
+      border-right: 1px solid #d9e1ea;
+      border-bottom: 1px solid #d9e1ea;
       border-left: 3px solid #f59e0b;
     }
     .ew-tl-card-danger { border: 2px solid rgba(239,68,68,0.55); }
     .ew-tl-card-safe {
-      border-left: 3px solid #44e5c2;
-      background: rgba(68,229,194,0.04);
+      border-left: 3px solid #0fb899;
+      background: #f1f6fa;
     }
     .ew-tl-spacer { width: 45%; }
     .ew-tl-dot {
@@ -234,7 +237,7 @@
       height: 16px;
       background: #44e5c2;
       border-radius: 50%;
-      border: 3px solid #0b1326;
+      border: 3px solid #edf2f7;
       outline: 2px solid #44e5c2;
       flex-shrink: 0;
       z-index: 2;
@@ -252,14 +255,14 @@
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: rgba(68,229,194,0.75);
+      color: #08705e;
       margin-bottom: 10px;
     }
-    .ew-era-label-warn { color: #f59e0b; }
-    .ew-era-label-danger { color: #ef4444; }
-    .ew-era-label-safe { color: #44e5c2; }
+    .ew-era-label-warn { color: #8a4b08; }
+    .ew-era-label-danger { color: #b91c1c; }
+    .ew-era-label-safe { color: #08705e; }
     .ew-tl-card h3 {
-      color: #ffffff;
+      color: #0f1b2d;
       font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 16px;
@@ -270,7 +273,7 @@
       margin: 0 0 18px 0;
     }
     .ew-tl-card ul li {
-      color: #c8d5e8;
+      color: #46566b;
       font-size: 0.875rem;
       padding: 4px 0 4px 20px;
       position: relative;
@@ -279,13 +282,13 @@
       content: '•';
       position: absolute;
       left: 6px;
-      color: rgba(68,229,194,0.5);
+      color: #08705e;
     }
     .ew-tl-note {
-      background: rgba(68,229,194,0.05);
-      border: 1px solid rgba(68,229,194,0.18);
+      background: #f1f6fa;
+      border: 1px solid #d9e1ea;
       padding: 12px 14px;
-      border-radius: 3px;
+      border-radius: 8px;
       margin-top: 8px;
     }
     .ew-tl-note-warn {
@@ -299,8 +302,8 @@
       border-color: rgba(239,68,68,0.25);
     }
     .ew-tl-note-safe {
-      border: 1px solid rgba(68,229,194,0.28);
-      background: rgba(68,229,194,0.05);
+      border: 1px solid #d9e1ea;
+      background: #f1f6fa;
     }
     .ew-note-label {
       display: block;
@@ -308,47 +311,47 @@
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #46566b;
       margin-bottom: 5px;
     }
-    .ew-tl-note-warn .ew-note-label { color: #f59e0b; }
-    .ew-tl-note-danger .ew-note-label { color: #ef4444; }
-    .ew-tl-note-safe .ew-note-label { color: rgba(68,229,194,0.75); }
+    .ew-tl-note-warn .ew-note-label { color: #8a4b08; }
+    .ew-tl-note-danger .ew-note-label { color: #b91c1c; }
+    .ew-tl-note-safe .ew-note-label { color: #08705e; }
     .ew-tl-note p {
-      color: #9ab0c8;
+      color: #46566b;
       font-size: 0.84rem;
       margin: 0;
       line-height: 1.5;
     }
-    .ew-tl-note-safe p { color: #44e5c2; font-weight: 600; }
+    .ew-tl-note-safe p { color: #08705e; font-weight: 600; }
     .ew-warn-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: rgba(245,158,11,0.12);
       border: 1px solid rgba(245,158,11,0.35);
-      color: #f59e0b;
+      color: #8a4b08;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 4px 10px;
-      border-radius: 3px;
+      border-radius: 8px;
       margin-top: 12px;
     }
     .ew-verified-tag {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(68,229,194,0.1);
-      border: 1px solid rgba(68,229,194,0.35);
-      color: #44e5c2;
+      background: #edfaf6;
+      border: 1px solid #d9e1ea;
+      color: #08705e;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 4px 10px;
-      border-radius: 3px;
+      border-radius: 8px;
       margin-top: 12px;
     }
     .ew-warn-tag .material-symbols-outlined,
@@ -356,9 +359,9 @@
 
     /* ── WIRING TYPE REFERENCE GRID ─────────────────────────────────────── */
     .ew-grid-section {
-      background: #0d1a2e;
-      border-top: 1px solid rgba(68,229,194,0.1);
-      border-bottom: 1px solid rgba(68,229,194,0.1);
+      background: #ffffff;
+      border-top: 1px solid #d9e1ea;
+      border-bottom: 1px solid #d9e1ea;
     }
     .ew-wiring-grid {
       display: grid;
@@ -366,44 +369,18 @@
       gap: 20px;
     }
     .ew-wiring-card {
-      background: #112236;
-      border: 1px solid rgba(68,229,194,0.18);
-      border-radius: 6px;
+      background: #ffffff;
+      border: 1px solid #d9e1ea;
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: box-shadow 0.22s;
     }
-    .ew-wiring-card:hover { box-shadow: 0 4px 20px rgba(68,229,194,0.1); }
+    .ew-wiring-card:hover { box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08); }
     .ew-wiring-card-danger { border: 2px solid rgba(239,68,68,0.55); }
     .ew-wiring-card-maintenance { border: 1px solid rgba(245,158,11,0.38); }
-    .ew-wiring-card-safe { border: 1px solid rgba(68,229,194,0.38); }
-    .ew-card-img-wrap {
-      position: relative;
-      aspect-ratio: 16/9;
-      background: #1a2a4a;
-      overflow: hidden;
-    }
-    .ew-card-img-wrap img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .ew-card-img-fallback {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #1a2a4a;
-      color: #64748b;
-      font-size: 0.8rem;
-      text-align: center;
-      padding: 8px;
-    }
+    .ew-wiring-card-safe { border: 1px solid #d9e1ea; }
     .ew-card-body {
       padding: 20px 22px;
       display: flex;
@@ -413,23 +390,23 @@
     }
     .ew-card-era {
       display: inline-block;
-      background: #1e2d42;
-      color: #9fcaff;
+      background: #e4edf4;
+      color: #46566b;
       padding: 2px 8px;
-      border-radius: 3px;
+      border-radius: 8px;
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.04em;
       align-self: flex-start;
     }
     .ew-card-body h4 {
-      color: #ffffff;
+      color: #0f1b2d;
       font-size: 1rem;
       font-weight: 700;
       margin: 0;
     }
     .ew-card-body p {
-      color: #9ab0c8;
+      color: #46566b;
       font-size: 0.855rem;
       margin: 0;
       line-height: 1.55;
@@ -446,9 +423,9 @@
       margin-top: 4px;
     }
     .ew-card-status .material-symbols-outlined { font-size: 14px; }
-    .ew-status-safe { color: #44e5c2; }
-    .ew-status-danger { color: #ef4444; }
-    .ew-status-maintenance { color: #f59e0b; }
+    .ew-status-safe { color: #08705e; }
+    .ew-status-danger { color: #b91c1c; }
+    .ew-status-maintenance { color: #8a4b08; }
 
     /* ── BENTO: TABLE + CHECKLIST ───────────────────────────────────────── */
     .ew-bento {
@@ -466,59 +443,60 @@
       min-width: 0;
     }
     .ew-table-wrap {
+      background: #ffffff;
       max-width: 100%;
       overflow-x: auto;
-      border: 1px solid rgba(68,229,194,0.18);
-      border-radius: 6px;
+      border: 1px solid #d9e1ea;
+      border-radius: 14px;
     }
     .ew-table {
       width: 100%;
       border-collapse: collapse;
       min-width: 440px;
     }
-    .ew-table thead tr { background: #0f1d30; }
+    .ew-table thead tr { background: #f1f6fa; }
     .ew-table thead th {
       padding: 13px 16px;
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #dae2fd;
+      color: #0f1b2d;
       text-align: left;
-      border-bottom: 1px solid rgba(68,229,194,0.18);
+      border-bottom: 1px solid #d9e1ea;
     }
     .ew-table tbody td {
       padding: 13px 16px;
       font-size: 0.86rem;
-      color: #c0cfe8;
-      border-bottom: 1px solid rgba(255,255,255,0.045);
+      color: #46566b;
+      border-bottom: 1px solid #d9e1ea;
       vertical-align: top;
     }
     .ew-table tbody tr:last-child td { border-bottom: none; }
-    .ew-table tbody tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
-    .ew-table tbody tr:hover td { background: rgba(68,229,194,0.03); }
-    .ew-table tbody td:first-child strong { color: #f0f4ff; }
-    .ew-danger-cell { color: #ef4444 !important; }
-    .ew-warn-cell { color: #f59e0b !important; }
-    .ew-safe-cell { color: #44e5c2 !important; }
+    .ew-table tbody tr:nth-child(even) td { background: #f8fafc; }
+    .ew-table tbody tr:hover td { background: #f1f6fa; }
+    .ew-table tbody td:first-child strong { color: #0f1b2d; }
+    .ew-danger-cell { color: #b91c1c !important; }
+    .ew-warn-cell { color: #8a4b08 !important; }
+    .ew-safe-cell { color: #08705e !important; }
 
     /* Checklist sidebar */
     .ew-sidebar { position: sticky; top: 24px; }
     .ew-checklist-card {
-      background: #131b2e;
-      border: 1px solid rgba(68,229,194,0.2);
+      background: #ffffff;
+      border: 1px solid #d9e1ea;
       border-radius: 8px;
       padding: 28px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     .ew-checklist-card h3 {
-      color: #ffffff;
+      color: #0f1b2d;
       font-size: 1.1rem;
       font-weight: 700;
       margin-bottom: 8px;
     }
     .ew-checklist-sub {
-      color: rgba(68,229,194,0.6);
+      color: #08705e;
       font-size: 0.83rem;
       margin-bottom: 20px;
       line-height: 1.5;
@@ -539,7 +517,7 @@
     .ew-checkbox {
       width: 17px;
       height: 17px;
-      border: 2px solid rgba(255,255,255,0.45);
+      border: 2px solid #8696aa;
       flex-shrink: 0;
       margin-top: 2px;
       border-radius: 2px;
@@ -547,7 +525,7 @@
     .ew-checklist li span {
       font-size: 0.875rem;
       line-height: 1.45;
-      color: #dae2fd;
+      color: #0f1b2d;
     }
     .ew-export-btn {
       width: 100%;
@@ -557,7 +535,7 @@
       padding: 11px 16px;
       font-size: 0.875rem;
       font-weight: 700;
-      border-radius: 4px;
+      border-radius: 14px;
       cursor: pointer;
       letter-spacing: 0.03em;
       transition: background 0.18s;
@@ -577,9 +555,9 @@
       text-align: center;
     }
     .ew-faq-item {
-      border: 1px solid rgba(68,229,194,0.18);
-      border-radius: 4px;
-      background: #112236;
+      border: 1px solid #d9e1ea;
+      border-radius: 14px;
+      background: #ffffff;
       margin-bottom: 10px;
       overflow: hidden;
     }
@@ -591,7 +569,7 @@
       padding: 16px 20px;
       font-weight: 700;
       font-size: 0.92rem;
-      color: #dae2fd;
+      color: #0f1b2d;
       background: transparent;
       border: none;
       cursor: pointer;
@@ -599,19 +577,19 @@
       gap: 12px;
       font-family: inherit;
     }
-    .ew-faq-btn:hover { background: rgba(68,229,194,0.04); }
+    .ew-faq-btn:hover { background: #f1f6fa; }
     .ew-faq-arrow {
       font-size: 20px;
-      color: #64748b;
+      color: #46566b;
       flex-shrink: 0;
       transition: transform 0.22s;
     }
     .ew-faq-answer {
-      border-top: 1px solid rgba(68,229,194,0.1);
+      border-top: 1px solid #d9e1ea;
       padding: 14px 20px 18px;
     }
     .ew-faq-answer p {
-      color: #9ab0c8;
+      color: #46566b;
       font-size: 0.875rem;
       margin: 0;
       line-height: 1.62;
@@ -619,14 +597,14 @@
 
     /* ── RELATED GUIDES ─────────────────────────────────────────────────── */
     .ew-related {
-      background: rgba(68,229,194,0.04);
-      border: 1px solid rgba(68,229,194,0.18);
+      background: #f1f6fa;
+      border: 1px solid #d9e1ea;
       border-radius: 8px;
       padding: 26px 30px;
       margin: 0 0 48px;
     }
     .ew-related h3 {
-      color: #44e5c2;
+      color: #08705e;
       font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 14px;
@@ -640,11 +618,11 @@
       gap: 10px;
     }
     .ew-related li {
-      color: #c8d5e8;
+      color: #46566b;
       font-size: 0.875rem;
       line-height: 1.55;
     }
-    .ew-related a { color: #44e5c2; font-weight: 600; }
+    .ew-related a { color: #08705e; font-weight: 600; }
 
     /* ── RESPONSIVE ──────────────────────────────────────────────────────── */
     @media (max-width: 1024px) {
@@ -679,12 +657,12 @@
       .ew-tl-dot-danger { left: 10px; width: 18px; height: 18px; }
       .ew-wiring-grid { grid-template-columns: 1fr; }
       .ew-section { padding: 40px 0; }
+      .ew-section.ew-wrap { padding-right: 20px; padding-left: 20px; }
     }
     @media (max-width: 375px) {
       .ew-hero-h1 { font-size: 1.65rem; }
     }
   </style>
-  <link rel="stylesheet" href="/guide-pages.css">
 </head>
 <body>
 <nav>
@@ -752,9 +730,9 @@
 
         <!-- Left: text -->
         <div>
-          <nav class="ew-breadcrumb" aria-label="Breadcrumb">
+          <div class="ew-breadcrumb" role="navigation" aria-label="Breadcrumb">
             <a href="/">Home</a> / <a href="/item-history-guides">Item History Guides</a> / Electrical Wiring History
-          </nav>
+          </div>
           <span class="ew-badge">Educational Reference</span>
           <h1 class="ew-hero-h1">Electrical Wiring History</h1>
           <p class="ew-hero-sub">From knob-and-tube to modern NM-B cable: a technical guide to residential wiring evolution.</p>
@@ -870,7 +848,7 @@
               </span>
               <div class="ew-tl-note ew-tl-note-warn" style="margin-top:12px;">
                 <span class="ew-note-label">Visual Indicator</span>
-                <p>Silver-colored conductors at panel and junction boxes. May have "AL" or "ALUMINUM" printed on outer sheathing. See also: <a href="/electrical-service-panel-history" style="color:#f59e0b;">Electrical Panel History</a>.</p>
+                <p>Silver-colored conductors at panel and junction boxes. May have "AL" or "ALUMINUM" printed on outer sheathing. See also: <a href="/electrical-service-panel-history" style="color:#8a4b08;">Electrical Panel History</a>.</p>
               </div>
             </div>
           </div>
@@ -937,9 +915,6 @@
 
             <!-- Knob-and-Tube -->
             <div class="ew-wiring-card ew-wiring-card-danger">
-              <div class="ew-card-img-wrap">
-                <div class="ew-card-img-fallback">Knob-and-Tube Wiring</div>
-              </div>
               <div class="ew-card-body">
                 <h4>Knob-and-Tube</h4>
                 <span class="ew-card-era">Late 1800s–1930s</span>
@@ -953,9 +928,6 @@
 
             <!-- Armored/BX -->
             <div class="ew-wiring-card ew-wiring-card-maintenance">
-              <div class="ew-card-img-wrap">
-                <div class="ew-card-img-fallback">Armored / BX Cable</div>
-              </div>
               <div class="ew-card-body">
                 <h4>Armored / BX Cable</h4>
                 <span class="ew-card-era">1940s–1960s+</span>
@@ -969,9 +941,6 @@
 
             <!-- Modern NM-B -->
             <div class="ew-wiring-card ew-wiring-card-safe">
-              <div class="ew-card-img-wrap">
-                <div class="ew-card-img-fallback">Modern NM-B Cable</div>
-              </div>
               <div class="ew-card-body">
                 <h4>Modern NM-B</h4>
                 <span class="ew-card-era">2000s–Today</span>

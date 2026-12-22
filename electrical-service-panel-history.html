@@ -84,7 +84,7 @@
     }
     .ep-badge {
       display: inline-block;
-      background: #ef4444;
+      background: #b91c1c;
       color: #ffffff;
       font-size: 0.68rem;
       font-weight: 700;
@@ -148,13 +148,18 @@
 
     /* ── PAGE WRAPPER ────────────────────────────────────────────────────── */
     .ep-page {
-      color: #dae2fd;
+      background: #edf2f7;
+      color: #0f1b2d;
     }
+    .ep-bc-wrap a { color: #08705e; }
+    .ep-page { display: flow-root; }
+    .ep-section.ep-wrap { padding-right: 48px; padding-left: 48px; }
+    .ep-tl-note a { color: #08705e; font-weight: 600; text-decoration: underline; }
     .ep-page h2 {
-      color: #ffffff;
+      color: #0f1b2d;
     }
     .ep-page h3 {
-      color: #ffffff;
+      color: #0f1b2d;
     }
     .ep-wrap {
       max-width: 1280px;
@@ -173,7 +178,7 @@
       margin-bottom: 12px;
     }
     .ep-section-header p {
-      color: #9ab0c8;
+      color: #46566b;
       font-size: 1rem;
       max-width: 540px;
     }
@@ -189,6 +194,8 @@
       max-width: 1280px;
       margin: 0 auto;
       padding: 28px 48px 0;
+      font-size: 0.875rem;
+      color: #46566b;
     }
 
     /* ── EVOLUTIONARY TIMELINE ───────────────────────────────────────────── */
@@ -205,7 +212,7 @@
       top: 0;
       bottom: 0;
       width: 2px;
-      background: rgba(68,229,194,0.22);
+      background: #c5d3de;
       transform: translateX(-50%);
     }
     .ep-tl-row {
@@ -217,20 +224,20 @@
     }
     .ep-tl-card {
       width: 45%;
-      background: #112236;
-      border: 1px solid rgba(68,229,194,0.2);
+      background: #ffffff;
+      border: 1px solid #d9e1ea;
       padding: 28px 32px;
-      border-radius: 4px;
+      border-radius: 14px;
       transition: box-shadow 0.22s;
     }
     .ep-tl-card:hover {
-      box-shadow: 0 4px 20px rgba(68,229,194,0.1);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     .ep-tl-card-critical {
       border: 2px solid #ef4444;
     }
     .ep-tl-card-critical:hover {
-      box-shadow: 0 4px 20px rgba(239,68,68,0.15);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     .ep-tl-spacer { width: 45%; }
     .ep-tl-dot {
@@ -238,7 +245,7 @@
       height: 16px;
       background: #44e5c2;
       border-radius: 50%;
-      border: 3px solid #0b1326;
+      border: 3px solid #edf2f7;
       outline: 2px solid #44e5c2;
       flex-shrink: 0;
       z-index: 2;
@@ -255,12 +262,12 @@
       font-weight: 700;
       letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: rgba(68,229,194,0.75);
+      color: #08705e;
       margin-bottom: 10px;
     }
-    .ep-era-label-danger { color: #ef4444; }
+    .ep-era-label-danger { color: #b91c1c; }
     .ep-tl-card h3 {
-      color: #ffffff;
+      color: #0f1b2d;
       font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 16px;
@@ -271,7 +278,7 @@
       margin: 0 0 18px 0;
     }
     .ep-tl-card ul li {
-      color: #c8d5e8;
+      color: #46566b;
       font-size: 0.875rem;
       padding: 4px 0 4px 20px;
       position: relative;
@@ -280,13 +287,13 @@
       content: '•';
       position: absolute;
       left: 6px;
-      color: rgba(68,229,194,0.5);
+      color: #08705e;
     }
     .ep-tl-note {
-      background: rgba(68,229,194,0.05);
-      border: 1px solid rgba(68,229,194,0.18);
+      background: #f1f6fa;
+      border: 1px solid #d9e1ea;
       padding: 12px 14px;
-      border-radius: 3px;
+      border-radius: 8px;
       margin-top: 8px;
     }
     .ep-tl-note + .ep-tl-note { margin-top: 8px; }
@@ -296,8 +303,8 @@
       border-color: rgba(245,158,11,0.28);
     }
     .ep-tl-note-safe {
-      border: 1px solid rgba(68,229,194,0.28);
-      background: rgba(68,229,194,0.05);
+      border: 1px solid #d9e1ea;
+      background: #f1f6fa;
     }
     .ep-note-label {
       display: block;
@@ -305,19 +312,19 @@
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: #64748b;
+      color: #46566b;
       margin-bottom: 5px;
     }
-    .ep-tl-note-warn .ep-note-label { color: #f59e0b; }
-    .ep-tl-note-safe .ep-note-label { color: rgba(68,229,194,0.75); }
+    .ep-tl-note-warn .ep-note-label { color: #8a4b08; }
+    .ep-tl-note-safe .ep-note-label { color: #08705e; }
     .ep-tl-note p {
-      color: #9ab0c8;
+      color: #46566b;
       font-size: 0.84rem;
       margin: 0;
       line-height: 1.5;
     }
     .ep-tl-note-safe p {
-      color: #44e5c2;
+      color: #08705e;
       font-weight: 600;
     }
     .ep-brand-alerts {
@@ -326,7 +333,7 @@
     }
     .ep-brand-alert-card {
       flex: 1;
-      background: rgba(11,19,38,0.6);
+      background: #fef2f2;
       border: 1px solid rgba(239,68,68,0.2);
       padding: 10px 12px;
       border-radius: 2px;
@@ -337,26 +344,26 @@
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: #ef4444;
+      color: #b91c1c;
       margin-bottom: 4px;
     }
     .ep-brand-alert-card strong {
       display: block;
-      color: #ffffff;
+      color: #0f1b2d;
       font-size: 0.78rem;
       margin-bottom: 2px;
     }
     .ep-brand-alert-card p {
-      color: #9ab0c8;
+      color: #46566b;
       font-size: 0.73rem;
       margin: 0;
     }
 
     /* ── BRAND REFERENCE GRID ────────────────────────────────────────────── */
     .ep-brand-section {
-      background: #0d1a2e;
-      border-top: 1px solid rgba(68,229,194,0.1);
-      border-bottom: 1px solid rgba(68,229,194,0.1);
+      background: #ffffff;
+      border-top: 1px solid #d9e1ea;
+      border-bottom: 1px solid #d9e1ea;
     }
     .ep-brand-grid {
       display: grid;
@@ -364,34 +371,34 @@
       gap: 18px;
     }
     .ep-brand-card {
-      background: #112236;
-      border: 1px solid rgba(68,229,194,0.18);
+      background: #ffffff;
+      border: 1px solid #d9e1ea;
       padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
-      border-radius: 4px;
+      border-radius: 14px;
       transition: box-shadow 0.2s;
     }
     .ep-brand-card:hover {
-      box-shadow: 0 4px 16px rgba(68,229,194,0.07);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     .ep-brand-card-danger {
       border: 2px solid #ef4444;
-      box-shadow: 0 2px 8px rgba(239,68,68,0.1);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     .ep-brand-card-warning {
       border: 1px solid rgba(245,158,11,0.38);
     }
     .ep-brand-card h4 {
-      color: #ffffff;
+      color: #0f1b2d;
       font-size: 0.95rem;
       font-weight: 700;
       margin-bottom: 6px;
     }
     .ep-brand-card p {
-      color: #9ab0c8;
+      color: #46566b;
       font-size: 0.82rem;
       margin: 0;
       line-height: 1.5;
@@ -403,7 +410,7 @@
       margin-bottom: 6px;
     }
     .ep-danger-icon {
-      color: #ef4444;
+      color: #b91c1c;
       font-size: 20px;
     }
     .ep-brand-status {
@@ -418,10 +425,10 @@
     .ep-brand-status .material-symbols-outlined {
       font-size: 13px;
     }
-    .ep-status-safe    { color: #44e5c2; }
-    .ep-status-info    { color: #64748b; }
-    .ep-status-danger  { color: #ef4444; }
-    .ep-status-warning { color: #f59e0b; }
+    .ep-status-safe    { color: #08705e; }
+    .ep-status-info    { color: #46566b; }
+    .ep-status-danger  { color: #b91c1c; }
+    .ep-status-warning { color: #8a4b08; }
 
     /* ── BENTO: TABLE + FAQ | SIDEBAR ────────────────────────────────────── */
     .ep-bento {
@@ -451,10 +458,11 @@
       min-width: 0;
     }
     .ep-table-wrap {
+      background: #ffffff;
       max-width: 100%;
       overflow-x: auto;
-      border: 1px solid rgba(68,229,194,0.18);
-      border-radius: 6px;
+      border: 1px solid #d9e1ea;
+      border-radius: 14px;
     }
     .ep-table {
       width: 100%;
@@ -462,7 +470,7 @@
       min-width: 460px;
     }
     .ep-table thead tr {
-      background: #0f1d30;
+      background: #f1f6fa;
     }
     .ep-table thead th {
       padding: 13px 16px;
@@ -470,29 +478,29 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #dae2fd;
+      color: #0f1b2d;
       text-align: left;
-      border-bottom: 1px solid rgba(68,229,194,0.18);
+      border-bottom: 1px solid #d9e1ea;
     }
     .ep-table tbody td {
       padding: 13px 16px;
       font-size: 0.86rem;
-      color: #c0cfe8;
-      border-bottom: 1px solid rgba(255,255,255,0.045);
+      color: #46566b;
+      border-bottom: 1px solid #d9e1ea;
       vertical-align: top;
     }
     .ep-table tbody tr:last-child td { border-bottom: none; }
-    .ep-table tbody tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
-    .ep-table tbody tr:hover td { background: rgba(68,229,194,0.03); }
-    .ep-table tbody td:first-child strong { color: #f0f4ff; }
-    .ep-danger-cell { color: #ef4444 !important; }
+    .ep-table tbody tr:nth-child(even) td { background: #f8fafc; }
+    .ep-table tbody tr:hover td { background: #f1f6fa; }
+    .ep-table tbody td:first-child strong { color: #0f1b2d; }
+    .ep-danger-cell { color: #b91c1c !important; }
 
     /* FAQ ACCORDION */
     .ep-faq-col { display: flex; flex-direction: column; gap: 0; }
     .ep-details {
-      border: 1px solid rgba(68,229,194,0.18);
-      border-radius: 4px;
-      background: #112236;
+      border: 1px solid #d9e1ea;
+      border-radius: 14px;
+      background: #ffffff;
       margin-bottom: 10px;
       overflow: hidden;
     }
@@ -503,7 +511,7 @@
       padding: 15px 18px;
       font-weight: 700;
       font-size: 0.92rem;
-      color: #dae2fd;
+      color: #0f1b2d;
       cursor: pointer;
       list-style: none;
       user-select: none;
@@ -511,22 +519,22 @@
     }
     .ep-details summary::-webkit-details-marker { display: none; }
     .ep-details summary::marker { display: none; }
-    .ep-details summary:hover { background: rgba(68,229,194,0.04); }
-    .ep-details[open] { border-color: rgba(68,229,194,0.45); }
-    .ep-details[open] summary { background: rgba(68,229,194,0.05); }
+    .ep-details summary:hover { background: #f1f6fa; }
+    .ep-details[open] { border-color: #d9e1ea; }
+    .ep-details[open] summary { background: #f1f6fa; }
     .ep-chevron {
       font-size: 20px;
-      color: #64748b;
+      color: #46566b;
       transition: transform 0.2s;
       flex-shrink: 0;
     }
     .ep-details[open] .ep-chevron { transform: rotate(180deg); }
     .ep-details-body {
       padding: 14px 18px 18px;
-      border-top: 1px solid rgba(68,229,194,0.1);
+      border-top: 1px solid #d9e1ea;
     }
     .ep-details-body p {
-      color: #9ab0c8;
+      color: #46566b;
       font-size: 0.875rem;
       margin: 0;
       line-height: 1.62;
@@ -535,20 +543,20 @@
     /* CHECKLIST SIDEBAR */
     .ep-sidebar { position: sticky; top: 24px; }
     .ep-checklist-card {
-      background: #131b2e;
-      border: 1px solid rgba(68,229,194,0.2);
+      background: #ffffff;
+      border: 1px solid #d9e1ea;
       border-radius: 8px;
       padding: 30px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
     .ep-checklist-card h3 {
-      color: #ffffff;
+      color: #0f1b2d;
       font-size: 1.15rem;
       font-weight: 700;
       margin-bottom: 8px;
     }
     .ep-checklist-sub {
-      color: rgba(68,229,194,0.6) !important;
+      color: #08705e !important;
       font-size: 0.83rem;
       margin-bottom: 22px;
       line-height: 1.5;
@@ -565,12 +573,12 @@
       display: flex;
       align-items: flex-start;
       gap: 11px;
-      color: #dae2fd;
+      color: #0f1b2d;
     }
     .ep-checkbox {
       width: 17px;
       height: 17px;
-      border: 2px solid rgba(255,255,255,0.45);
+      border: 2px solid #8696aa;
       flex-shrink: 0;
       margin-top: 2px;
       border-radius: 2px;
@@ -578,19 +586,19 @@
     .ep-checklist li span {
       font-size: 0.875rem;
       line-height: 1.45;
-      color: #dae2fd;
+      color: #0f1b2d;
     }
 
     /* ── RELATED GUIDES ─────────────────────────────────────────────────── */
     .ep-related {
-      background: rgba(68,229,194,0.04);
-      border: 1px solid rgba(68,229,194,0.18);
+      background: #f1f6fa;
+      border: 1px solid #d9e1ea;
       border-radius: 8px;
       padding: 26px 30px;
       margin: 0 0 48px;
     }
     .ep-related h3 {
-      color: #44e5c2;
+      color: #08705e;
       font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 14px;
@@ -604,12 +612,12 @@
       gap: 10px;
     }
     .ep-related li {
-      color: #c8d5e8;
+      color: #46566b;
       font-size: 0.875rem;
       line-height: 1.55;
     }
     .ep-related a {
-      color: #44e5c2;
+      color: #08705e;
       font-weight: 600;
     }
 
@@ -648,13 +656,13 @@
       .ep-brand-grid { grid-template-columns: 1fr; }
       .ep-brand-alerts { flex-direction: column; }
       .ep-section { padding: 40px 0; }
+      .ep-section.ep-wrap { padding-right: 20px; padding-left: 20px; }
       .ep-bento-main { gap: 36px; }
     }
     @media (max-width: 375px) {
       .ep-hero-h1 { font-size: 1.65rem !important; }
     }
   </style>
-  <link rel="stylesheet" href="/guide-pages.css">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://www.decodemyitem.com/electrical-service-panel-history#faq", "mainEntity": [{"@type": "Question", "name": "How can I tell how old an electrical panel is?", "acceptedAnswer": {"@type": "Answer", "text": "Look for the panel's brand name, breaker style (fuses vs. breakers), service amperage, and design characteristics. The type of breaker or fuse is often the strongest indicator. If you can't determine the age, a licensed electrician can evaluate it."}}, {"@type": "Question", "name": "Does an old panel always need to be replaced?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. An old panel that's functioning properly and not flagged for safety concerns may not require immediate replacement. However, flagged brands (FPE, Zinsco) or panels with signs of corrosion, damage, or insufficient capacity should be evaluated. Consult a licensed electrician."}}, {"@type": "Question", "name": "Why are some panel brands flagged during inspections?", "acceptedAnswer": {"@type": "Answer", "text": "Certain legacy designs proved unreliable in field testing. Federal Pacific and Zinsco are primary examples where mechanical failures led to fire hazards. Insurance carriers often mandate replacement for these specific brands, and home inspectors flag them for further evaluation by a licensed electrician."}}]}
   </script>

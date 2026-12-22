@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="responsive-navigation.css">
   <link rel="stylesheet" href="rcv-acv-linkout.css">
+  <link rel="stylesheet" href="light-theme.css?v=2">
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
     html, body {
@@ -150,7 +151,6 @@
       .how-steps { gap: 6px; }
       
       .results-wrapper { padding: 0 12px 24px; }
-      .results-card { padding: 16px !important; border-radius: 12px; }
       .results-header { padding: 0 0 16px 0; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
       .results-header h3 { font-size: 16px !important; margin: 0 0 8px 0; }
       .results-body { padding: 0; }
@@ -237,6 +237,7 @@
 </ul>
 </nav>
 
+<main>
 <!-- HERO -->
 <section class="page-hero" style="padding-bottom:0;">
   <div class="tool-hero">
@@ -252,9 +253,9 @@
 </section>
 
 <!-- TOOL -->
-<section class="section" id="decoder-tool" style="padding-top:0;padding-bottom:16px;">
+<section class="section" id="decoder-tool" style="padding-top:0;padding-bottom:40px;">
   <div class="tool-focus-wrap">
-    <div style="max-width:780px;margin:0 auto;padding:0 16px 48px;border:1.5px solid rgba(0,201,167,0.4);border-radius:18px;box-shadow:0 0 32px rgba(0,201,167,0.12),0 20px 48px rgba(0,0,0,0.4);background:var(--navy-mid,#0d1f33);overflow:hidden;">
+    <div class="seo-tool-shell">
       <div class="home-tools-wrap">
         <div class="home-tools-grid">
           <div class="decoder-card-shell">
@@ -293,9 +294,9 @@
                 </div>
 
                 <p class="search-hint serial-helper-text">Enter the serial number exactly as shown on the product label</p>
-                <p class="search-link" style="margin-top:10px;">No serial number? Use the smart lookup panel.</p>
+                <p class="search-link" style="margin:10px 0 14px;text-align:left;">No serial number? Use the smart lookup panel.</p>
                 <div class="tool-panel-action">
-                  <button id="decodeBtn" class="btn-primary power-btn" type="button" disabled onclick="decodeSerial()">&#128269; Decode Serial Number</button>
+                  <button id="decodeBtn" class="btn-primary power-btn" type="button" disabled onclick="decodeSerial()">Decode Serial Number</button>
                 </div>
               </div>
             </div>
@@ -311,7 +312,7 @@
 </section>
 
 <!-- RESULTS -->
-<div class="results-wrapper" style="padding:0 16px 32px;">
+<div class="results-wrapper">
   <div id="ageLoading" class="results-card hidden">
     <div class="loading-inner">
       <span class="loading-emoji lightning" id="loadingEmoji">&#127785;&#65039;</span>
@@ -326,7 +327,7 @@
 
   <div id="serialResults" class="results-card hidden">
     <div class="results-header">
-      <h3>&#128202; Decoded Results</h3>
+      <h3>Decoded Results</h3>
       <div class="brand-logo-wrap" id="serialBrandLogo"></div>
     </div>
     <div class="results-body">
@@ -372,6 +373,8 @@
     </div>
   </div>
 </div>
+
+</main>
 
 <!-- FEEDBACK MODAL -->
 <div id="feedbackModal" class="modal-overlay hidden" onclick="if(event.target===this)closeFeedbackModal()">

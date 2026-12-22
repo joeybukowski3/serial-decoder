@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="responsive-navigation.css">
   <link rel="stylesheet" href="seo-landing.css">
+  <link rel="stylesheet" href="light-theme.css?v=2">
   <style>
     :root {
       --navy-darkest: #020616;
@@ -27,6 +28,16 @@
       --text-muted: #9fcaff;
       --on-primary: #00382d;
       --error: #f87171;
+    }
+
+    /* Dark text inside the light table, status bar and brand list */
+    .lld-table-wrapper,
+    .lld-status,
+    .lld-brand-listbox {
+      --primary: #08705e;
+      --on-surface: #0f1b2d;
+      --text-muted: #46566b;
+      --error: #b91c1c;
     }
 
     .lld-container {
@@ -103,8 +114,8 @@
 
     .lld-status {
       padding: 12px 16px;
-      background: rgba(68, 229, 194, 0.08);
-      border: 1px solid rgba(68, 229, 194, 0.2);
+      background: #f1f6fa;
+      border: 1px solid #d9e1ea;
       border-radius: 8px;
       font-size: 13px;
       color: var(--on-surface);
@@ -119,9 +130,9 @@
     }
 
     .lld-table-wrapper {
-      background: rgba(13, 26, 46, 0.8);
-      border: 1px solid rgba(68, 229, 194, 0.2);
-      border-radius: 12px;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.42);
       overflow-x: auto;
       margin-bottom: 32px;
     }
@@ -134,8 +145,8 @@
     }
 
     .lld-table th {
-      background: rgba(68, 229, 194, 0.1);
-      border-bottom: 2px solid rgba(68, 229, 194, 0.3);
+      background: #f1f6fa;
+      border-bottom: 2px solid #d9e1ea;
       padding: 16px;
       text-align: left;
       font-size: 12px;
@@ -148,14 +159,14 @@
 
     .lld-table td {
       padding: 14px 16px;
-      border-bottom: 1px solid rgba(68, 229, 194, 0.1);
+      border-bottom: 1px solid #d9e1ea;
       font-size: 14px;
       color: var(--on-surface);
       vertical-align: middle;
     }
 
     .lld-table tr:hover {
-      background: rgba(68, 229, 194, 0.04);
+      background: #f1f6fa;
     }
 
     .lld-input,
@@ -163,10 +174,10 @@
       width: 100%;
       min-width: 0;           /* prevents grid blowout */
       padding: 12px 14px;
-      background: #1e3352;   /* solid readable dark */
-      border: 1px solid rgba(68, 229, 194, 0.25);
-      border-radius: 6px;
-      color: #e8edf8;         /* bright, clearly readable */
+      background: #ffffff;
+      border: 1px solid #8696aa;
+      border-radius: 10px;
+      color: #0f1b2d;
       font-family: 'Sora', sans-serif;
       font-size: 14px;
       transition: all 0.2s;
@@ -174,57 +185,56 @@
       appearance: none;
     }
 
-    /* Option list colors for dark-theme selects */
+    /* Option list colors */
     .lld-select option {
-      background: #1e3352;
-      color: #e8edf8;
+      background: #ffffff;
+      color: #0f1b2d;
     }
 
     .lld-input::placeholder {
-      color: #6b8ab8;
+      color: #46566b;
     }
 
     .lld-input:focus,
     .lld-select:focus {
       outline: none;
-      background: #243d60;
-      border-color: rgba(68, 229, 194, 0.6);
-      box-shadow: 0 0 0 3px rgba(68, 229, 194, 0.1);
+      background: #ffffff;
+      border-color: #0fa58a;
+      box-shadow: 0 0 0 3px rgba(15, 184, 153, 0.22);
     }
 
     /* The site-wide `input[type=text], select, textarea { color: #1a2d42;
        background: #eef2f6 }` rule in shared.css is more specific (0,1,1)
        than a single-class `.lld-input` selector (0,1,0), so it silently
        wins the cascade for EVERY Large Loss text field -- brand search,
-       serial number, and model number alike -- not just brand. That's
-       invisible once :focus flips a field's background back to dark navy
-       while the still-shared.css-dark-navy text goes unchanged.
+       serial number, and model number alike -- not just brand.
        `input.lld-input[type="text"]` (0,2,1) beats shared.css outright
        regardless of source order, so pin every state here once instead of
        repeating this fix per field. */
     input.lld-input[type="text"],
     input.lld-input[type="text"]:hover {
-      background: #1e3352;
-      color: #e8edf8;
+      background: #ffffff;
+      border-color: #8696aa;
+      color: #0f1b2d;
     }
 
     input.lld-input[type="text"]::placeholder {
-      color: #6b8ab8;
+      color: #46566b;
       opacity: 1;
     }
 
     input.lld-input[type="text"]:focus {
-      background: #243d60;
-      color: #e8edf8;
+      background: #ffffff;
+      color: #0f1b2d;
     }
 
     input.lld-input[type="text"]:-webkit-autofill,
     input.lld-input[type="text"]:-webkit-autofill:hover,
     input.lld-input[type="text"]:-webkit-autofill:focus {
-      -webkit-text-fill-color: #e8edf8;
-      caret-color: #e8edf8;
-      -webkit-box-shadow: 0 0 0 1000px #1e3352 inset;
-      box-shadow: 0 0 0 1000px #1e3352 inset;
+      -webkit-text-fill-color: #0f1b2d;
+      caret-color: #0f1b2d;
+      -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+      box-shadow: 0 0 0 1000px #ffffff inset;
       transition: background-color 9999s ease-in-out 0s;
     }
 
@@ -263,10 +273,10 @@
       list-style: none;
       margin: 0;
       padding: 4px;
-      background: #1e3352;
-      border: 1px solid rgba(68, 229, 194, 0.4);
+      background: #ffffff;
+      border: 1px solid #d9e1ea;
       border-radius: 8px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       max-height: min(360px, 60vh);
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -282,7 +292,7 @@
     .lld-brand-listbox li {
       padding: 9px 12px;
       border-radius: 5px;
-      color: #e8edf8;
+      color: #0f1b2d;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
@@ -291,7 +301,7 @@
 
     .lld-brand-listbox li.active,
     .lld-brand-listbox li:hover {
-      background: rgba(68, 229, 194, 0.18);
+      background: #edfaf6;
       color: var(--primary);
     }
 
@@ -323,12 +333,12 @@
 
     .result-status.pending {
       background: rgba(159, 202, 255, 0.2);
-      color: #9fcaff;
+      color: #46566b;
     }
 
     .result-status.loading {
       background: rgba(255, 194, 120, 0.2);
-      color: #ffc278;
+      color: #8a4b08;
       animation: pulse 1.5s infinite;
     }
 
@@ -350,8 +360,8 @@
     .lld-action-btn {
       padding: 6px 10px;
       font-size: 12px;
-      border: 1px solid rgba(68, 229, 194, 0.3);
-      background: rgba(68, 229, 194, 0.1);
+      border: 1px solid #8696aa;
+      background: #ffffff;
       color: var(--primary);
       border-radius: 4px;
       cursor: pointer;
@@ -361,7 +371,7 @@
 
     .lld-action-btn:hover {
       background: rgba(68, 229, 194, 0.2);
-      border-color: rgba(68, 229, 194, 0.6);
+      border-color: #d9e1ea;
     }
 
     .lld-action-btn:disabled {
@@ -378,8 +388,8 @@
     }
 
     .lld-expansion {
-      background: rgba(68, 229, 194, 0.05);
-      border-top: 1px solid rgba(68, 229, 194, 0.15);
+      background: #f1f6fa;
+      border-top: 1px solid #d9e1ea;
       padding: 20px;
     }
 
@@ -422,7 +432,7 @@
       display: inline-block;
       width: 12px;
       height: 12px;
-      border: 2px solid rgba(68, 229, 194, 0.3);
+      border: 2px solid #d9e1ea;
       border-top-color: var(--primary);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
@@ -457,7 +467,7 @@
       .lld-hero p { font-size: 14px; }
 
       /* Remove horizontal scroll — cards fill full width */
-      .lld-table-wrapper { overflow-x: visible; }
+      .lld-table-wrapper { overflow: hidden; }
 
       /* Reflow table as block */
       .lld-table        { display: block; min-width: unset; }
@@ -471,7 +481,7 @@
         grid-template-rows: auto auto auto auto;
         gap: 7px 10px;
         padding: 14px 12px;
-        border-bottom: 1px solid rgba(68, 229, 194, 0.12);
+        border-bottom: 1px solid #d9e1ea;
         border-radius: 0;
         align-items: start;
       }
@@ -649,6 +659,7 @@
 </ul>
 </nav>
 
+  <main>
   <section class="lld-container">
     <div class="lld-hero">
       <h1>Large Loss Decoder</h1>
@@ -680,7 +691,7 @@
         <thead>
           <tr>
             <th style="width: 40px;">#</th>
-            <th style="width: 110px;">Category</th>
+            <th style="width: 150px;">Category</th>
             <th style="width: 130px;">Brand</th>
             <th style="width: 150px;">Serial Number</th>
             <th style="width: 140px;">Model (Optional)</th>
@@ -824,6 +835,8 @@
     </div>
 
   </div>
+
+  </main>
 
   <footer class="footer-sitemap">
   <div class="footer-sitemap-grid">
@@ -1646,7 +1659,7 @@
         const ageCell = row.querySelector('.lld-result');
         if (rowData.result.error) {
           ageCell.textContent = 'Error';
-          ageCell.style.color = '#f87171';
+          ageCell.style.color = '#b91c1c';
         } else {
           ageCell.textContent = rowData.result.estimatedYear || rowData.result.year || 'Unknown';
           ageCell.style.color = '';
@@ -1672,7 +1685,7 @@
       populateExpansionFields(rowData, container) {
         const result = rowData.result;
         if (!result || result.error) {
-          container.innerHTML = `<p style="grid-column: 1/-1; color: #f87171;">${result?.error || 'No result'}</p>`;
+          container.innerHTML = `<p style="grid-column: 1/-1; color: #b91c1c;">${result?.error || 'No result'}</p>`;
           return;
         }
         const fields = [
