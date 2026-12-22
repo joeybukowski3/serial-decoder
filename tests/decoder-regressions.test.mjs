@@ -2544,3 +2544,19 @@ test('ASUS letters after S stay undecoded until the 2026 letter is confirmed', (
   assert.equal(asus.decode('S5N0CV123456').year, '2025');
   assert.equal(asus.decode('T1N0CV123456'), null);
 });
+
+test('Vizio letters stop at L (2023) and newer models use a two-digit code', () => {
+  const vizio = api.decoderData.electronics.decoders.vizio;
+  assert.equal(vizio.decode('V505M-K09').year, '2022');
+  assert.equal(vizio.decode('M55Q6-L4').year, '2023');
+  for (const model of ['V505-M01', 'V505-N01', 'V505-P01']) assert.equal(vizio.decode(model), null, model);
+  assert.equal(vizio.decode('VQP65C-84').year, '2023');
+  for (const model of ['V4K55M-0801', 'VFD40M-08', 'VHD24M-0810', 'V4K86C-0804']) assert.equal(vizio.decode(model).year, '2024/2025', model);
+  for (const model of ['VQD50X-10', 'VQM65C-1004', 'VFQ40M-1004']) assert.equal(vizio.decode(model).year, '2026', model);
+  assert.equal(vizio.decode('V4K55M-84'), null);
+  assert.equal(api.isLikelyVizioModelValue('V4K55M-0801'), true);
+  // The look-alike step used to read 08 as D8 (2016) and 10 as L0 (2023).
+  assert.equal(api.decodeWithLookalikeSwaps(vizio, 'V4K55M-0801', '').result.year, '2024/2025');
+  assert.equal(api.decodeWithLookalikeSwaps(vizio, 'VQD50X-10', '').result.year, '2026');
+  assert.equal(api.decodeWithLookalikeSwaps(vizio, 'VQD50X-12', '').result, null);
+});
