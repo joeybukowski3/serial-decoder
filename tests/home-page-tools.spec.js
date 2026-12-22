@@ -18,9 +18,15 @@ async function resultScrolls(page, id) {
   return page.evaluate((targetId) => window.__resultScrolls.filter((entry) => entry.id === targetId), id);
 }
 
+// The Item Assist offer is paused on the live site; this turns it on so its card stays tested.
+async function turnOnItemAssistCards(page) {
+  await page.evaluate(() => { window.ITEM_ASSIST_RESULT_CARDS_ON = true; });
+}
+
 test.describe('home page immediate tool access', () => {
   test('randomized Apple serial shows an incomplete date and one Item Assist card', async ({ page }) => {
     await page.goto('/index.html?cat=electronics', { waitUntil: 'networkidle' });
+    await turnOnItemAssistCards(page);
     await page.selectOption('#brand', 'apple');
     await page.fill('#serial', 'JXJQYGDQP3');
     await page.click('#decodeBtn');
@@ -50,6 +56,7 @@ test.describe('home page immediate tool access', () => {
         individualManufactureYear: null } });
     });
     await page.goto('/index.html?mode=smart#panel-smart', { waitUntil: 'networkidle' });
+    await turnOnItemAssistCards(page);
     await page.fill('#smart-lookup-input', 'A2901');
     await page.locator('[data-smart-lookup-submit="1"]').click();
     await expect(page.locator('#smart-lookup-age-panel')).toContainText('Estimated introduction year of the model');
@@ -82,6 +89,7 @@ test.describe('home page immediate tool access', () => {
         evidence: [], summary: 'Model evidence leaves 2014.', provider: 'local-db', errorCode: null } });
     });
     await page.goto('/index.html?cat=appliances', { waitUntil: 'networkidle' });
+    await turnOnItemAssistCards(page);
     await page.selectOption('#brand', 'lg');
     await page.fill('#serial', '412TATG1H105');
     await page.click('#decodeBtn');
@@ -90,6 +98,21 @@ test.describe('home page immediate tool access', () => {
     await page.click('#narrowDateBtn');
     await expect(page.locator('#resultYear')).toHaveText('2014');
     await expect(page.locator('#serialResults .ia-upsell-card')).toHaveCount(1);
+  });
+
+  test('results show no Item Assist offer while it is paused', async ({ page }) => {
+    await page.route('**/api/age-lookup', (route) => route.fulfill({ json: { brand: 'Samsung', exactModel: 'QN65Q80A', category: 'television',
+      yearContext: { value: 2021, type: 'model-year-family', label: 'Model-year family', isExactUnitDate: false } } }));
+    await openHome(page, 1280, 900);
+    await page.selectOption('#brand', 'whirlpool');
+    await page.fill('#serial', 'TRD3481274');
+    await page.click('#decodeBtn');
+    await expect(page.locator('#serialResults')).toBeVisible({ timeout: 15000 });
+    await page.fill('#smart-lookup-input', 'Samsung QN65Q80A');
+    await page.click('[data-smart-lookup-submit="1"]');
+    await expect(page.locator('#smart-lookup-age-panel')).toContainText('2021');
+    await expect(page.locator('.ia-upsell-card')).toHaveCount(0);
+    await expect(page.locator('a[href*="itemassist.com"]')).toHaveCount(0);
   });
 
   test('mobile explanation tiles default collapsed and toggle by pointer and keyboard', async ({ page }) => {

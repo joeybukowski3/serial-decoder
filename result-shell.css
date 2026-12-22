@@ -134,6 +134,17 @@
   min-width: 0;
 }
 
+/* No side card on this result: let the result card use the full width. */
+.rs-primary-row:has(> #itemAssistMount:empty),
+.rs-primary-row:has(> #smartLookupItemAssistMount:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#itemAssistMount:empty,
+#smartLookupItemAssistMount:empty {
+  display: none;
+}
+
 /* ─── Primary result card ─── */
 
 .serial-result-hero,
