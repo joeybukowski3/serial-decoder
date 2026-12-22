@@ -6,7 +6,14 @@
     <atom:link href="https://www.decodemyitem.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Serial number, item age and item history guides for appliances, HVAC, water heaters and electronics.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Serial Number Location Guide</title>
+      <link>https://www.decodemyitem.com/serial-number-location-guide</link>
+      <guid isPermaLink="true">https://www.decodemyitem.com/serial-number-location-guide</guid>
+      <pubDate>Tue, 22 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Find the serial number label on any refrigerator, washer, dryer, dishwasher, range, furnace, AC, water heater, TV or computer, with drawings and spots by brand.</description>
+    </item>
     <item>
       <title>Goodman History &amp; Serial Number Dating</title>
       <link>https://www.decodemyitem.com/goodman-history</link>
@@ -237,13 +244,6 @@
       <guid isPermaLink="true">https://www.decodemyitem.com/samsung-tv-serial-number-decoder</guid>
       <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
       <description>Decode supported Samsung TV and monitor serial year/month positions, understand repeating year codes, find TV identifiers, and separate TV logic from Samsung appliance and phone formats.</description>
-    </item>
-    <item>
-      <title>Serial Number Location Guide</title>
-      <link>https://www.decodemyitem.com/serial-number-location-guide</link>
-      <guid isPermaLink="true">https://www.decodemyitem.com/serial-number-location-guide</guid>
-      <pubDate>Thu, 10 Dec 2026 12:00:00 GMT</pubDate>
-      <description>Where to find the serial number on refrigerators, washers, water heaters, HVAC units, TVs, and more - with label locations by brand and product type.</description>
     </item>
     <item>
       <title>Sony TV Model Number Year Guide</title>
