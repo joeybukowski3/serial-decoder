@@ -235,6 +235,7 @@ body:not(#_) main > :is(.bp-hero, .bp-intro-strip, .bp-tool-section, .results-wr
 body:not(#_) main > .bp-tool-section { padding-bottom: 32px; }
 body:not(#_) main > .results-wrapper { margin-bottom: 28px; }
 body:not(#_) .bp-tool-section .tool-focus-wrap { max-width: none; padding: 0; }
+body:not(#_) .bp-hero-icon-wrap { display: flex; margin: 0 auto 12px; }
 body:not(#_) .bp-hero-title { color: #ffffff; }
 body:not(#_) :is(.bp-hero-sub, .bp-step, .bp-intro-strip p) { color: #c9d6ea; }
 body:not(#_) .bp-cta-btn { background: #14d3ac !important; color: #04251e !important; }
