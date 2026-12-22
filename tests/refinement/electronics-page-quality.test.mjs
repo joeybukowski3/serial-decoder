@@ -8,11 +8,11 @@ const read = (file) => fs.readFileSync(new URL(file, root), 'utf8');
 
 const retained = {
   'apple.html': /legacy serials versus randomized serials/i,
-  'hp.html': /what the supported hp rule reads/i,
+  'hp.html': /reading characters 4, 5 and 6/i,
   'sony.html': /what the sony suffix can determine/i,
-  'bosch.html': /how the supported bosch fd path works/i,
-  'vizio.html': /why vizio uses a model path/i,
-  'samsung-tv-serial-number-decoder.html': /supported samsung tv serial positions/i
+  'bosch.html': /how to work out an fd date yourself/i,
+  'vizio.html': /vizio year letters/i,
+  'samsung-tv-serial-number-decoder.html': /finding the year and month in the serial/i
 };
 const noindex = ['google-pixel.html', 'panasonic.html'];
 const targetFiles = [...Object.keys(retained), ...noindex];
@@ -60,7 +60,7 @@ test('narrow pages do not position model or randomized identifiers as universal 
 
 test('worked examples match repository-backed decoder fixtures', () => {
   const examples = new Map([
-    ['apple.html', ['C02X12ABCDEF', '2019 or 2029', 'week field']],
+    ['apple.html', ['C02XK1ABCDEF', '2019 or 2029', 'week 42']],
     ['hp.html', ['CNX7120BXX', '2007, 2017 or 2027', 'production week 12']],
     ['sony.html', ['XR65A90K', '2022 model-year family']],
     ['bosch.html', ['FD8605123456', '2006', 'May']],

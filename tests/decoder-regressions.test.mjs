@@ -2438,6 +2438,26 @@ test('serial look-alike swaps apply only when exactly one reading fits the forma
   assert.equal(api.decodeWithLookalikeSwaps(api.decoderData.appliances.decoders.whirlpool, 'K5170794', '').classification.status, 'unsupported');
 });
 
+test('result card confidence matches what supports the year', () => {
+  const level = (year, state) => api.getResultConfidence(year, state)?.level ?? null;
+  const one = { brandId: 'lg', candidates: [2019] };
+  const many = { brandId: 'lg', candidates: [2004, 2014, 2024] };
+  assert.equal(level('', one), null);
+  assert.equal(level('Randomized serial — date unavailable', one), null);
+  assert.equal(level('2019', one), 'high');
+  assert.equal(level('2019', { ...one, refinementResponse: { status: 'unavailable' } }), 'high');
+  assert.equal(level('2004/2014/2024', many), 'unconfirmed');
+  assert.equal(level('2014', { ...many, refinementResponse: { status: 'resolved', confidenceGrade: 'B' } }), 'medium');
+  assert.equal(level('2019', { ...one, refinementResponse: { status: 'conflict', confidenceGrade: 'X' } }), 'conflict');
+  assert.equal(level('2019', { ...one, refinementResponse: { status: 'resolved', confidenceGrade: 'C' } }), 'low');
+  assert.equal(level('2019', { ...one, rawResult: { lookalikeSwap: { from: 'O', to: '0' } } }), 'medium');
+  assert.equal(level('2004', { ...one, candidates: [2004], rawResult: { eraFiltered: true } }), 'medium');
+  assert.equal(level('2022', { brandId: 'sony', candidates: [2022] }), 'low');
+  assert.equal(level('2024', { brandId: 'google_pixel', candidates: [2024] }), 'medium');
+  const ranked = api.getResultConfidence('2014', { ...many, refinementResponse: { status: 'ranked', confidence: 'medium' } });
+  assert.equal(ranked.label, 'Best estimate, medium confidence');
+});
+
 // ── Audit: brand decoder accuracy pass (Dec 2026) ───────────────────────────
 
 test('Samsung year letter L decodes as 2026 for appliances, TVs and phones', () => {
