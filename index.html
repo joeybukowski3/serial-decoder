@@ -193,124 +193,6 @@
     .brand-logo-wrap { width: 32px; height: 32px; }
     .brand-logo-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
 
-    /* ─── BRAND TABLE ─── */
-.brand-table-wrap {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-.brand-group {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-}
-.brand-group-header {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #7a8fa8;
-  border-bottom: 1px solid var(--border);
-  background: rgba(255,255,255,0.03);
-}
-.brand-group-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-.brand-group-dot.appliances { background: #00c9a7; }
-.brand-group-dot.electronics { background: #3b82f6; }
-.brand-group-dot.hvac { background: #f59e0b; }
-
-.brand-list { display: flex; flex-direction: column; }
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-  transition: background 0.15s, color 0.15s;
-}
-.brand-row:last-child { border-bottom: none; }
-.brand-row:hover { background: rgba(0,201,167,0.07); }
-.brand-row:hover .brand-row-name { color: var(--teal); }
-.brand-row:hover .brand-row-arrow { opacity: 1; color: var(--teal); }
-.brand-row-name {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--white);
-  min-width: 90px;
-  flex-shrink: 0;
-}
-.brand-row-desc {
-  font-size: 11px;
-  color: #7a8fa8;
-  flex: 1;
-}
-.brand-row-arrow {
-  font-size: 12px;
-  color: #3a4f63;
-  opacity: 0;
-  transition: opacity 0.15s;
-  flex-shrink: 0;
-}
-.editorial-trust {
-  max-width: 1180px;
-  margin: 24px auto 0;
-  padding: 0 24px;
-}
-.editorial-trust-inner {
-  background: linear-gradient(135deg, rgba(68,229,194,0.1), rgba(99,102,241,0.08));
-  border: 1px solid rgba(68,229,194,0.28);
-  border-radius: 18px;
-  padding: 26px 28px;
-}
-.editorial-trust h2 {
-  color: var(--white);
-  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
-  margin: 5px 0 10px;
-}
-.editorial-trust p {
-  color: #d8e3ee;
-  line-height: 1.65;
-  max-width: 900px;
-}
-.editorial-trust p + p { margin-top: 8px; }
-.editorial-trust-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
-.editorial-trust-links a {
-  color: var(--teal);
-  border: 1px solid rgba(68,229,194,0.34);
-  border-radius: 999px;
-  padding: 8px 12px;
-  font-size: 0.84rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-.editorial-trust-links a:hover,
-.editorial-trust-links a:focus-visible {
-  background: rgba(68,229,194,0.12);
-  outline: 2px solid var(--teal);
-  outline-offset: 2px;
-}
-@media (max-width: 780px) {
-  .brand-table-wrap { grid-template-columns: 1fr; }
-  .editorial-trust { padding: 0 16px; }
-  .editorial-trust-inner { padding: 22px 18px; }
-}
-
     /* ─── FEEDBACK MODAL ─── */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
     .modal-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 20px; max-width: 480px; width: 100%; overflow: hidden; }
@@ -713,62 +595,6 @@
       }
     }
 
-    .home-hero {
-      padding: 32px 48px 20px;
-    }
-    .home-hero h1 {
-      font-size: clamp(1.65rem, 2.8vw, 2rem);
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 10px;
-      letter-spacing: -0.6px;
-      line-height: 1.15;
-    }
-    .home-hero .hero-sub {
-      font-size: 1rem;
-      line-height: 1.5;
-      max-width: 750px;
-      color: #ffffff;
-    }
-    .home-hero .hero-paths {
-      width: min(100%, 1040px);
-      max-width: 1040px;
-      margin: 14px auto 0;
-    }
-    .home-hero .hero-path {
-      display: grid;
-      grid-template-columns: 36px minmax(0, 1fr);
-      column-gap: 12px;
-      align-content: center;
-      padding: 14px 18px;
-      text-align: left;
-    }
-    .hero-path-toggle {
-      display: contents;
-      color: inherit;
-      font: inherit;
-      text-align: inherit;
-    }
-    .home-hero .hero-path-icon {
-      grid-column: 1;
-      grid-row: 1 / span 3;
-      margin: 0;
-    }
-    .home-hero .hero-path-title,
-    .hero-path-mobile-summary,
-    .hero-path-details {
-      grid-column: 2;
-    }
-    .home-hero .hero-path-title { margin-bottom: 4px; }
-    .hero-path-mobile-summary,
-    .hero-path-chevron { display: none; }
-    .home-hero .hero-path-desc {
-      max-width: none;
-      margin-bottom: 7px;
-      line-height: 1.45;
-    }
-    .hero-path-details[hidden] { display: block; }
-    .home-tools-section { padding-top: 0; padding-bottom: 12px; }
     #smart-lookup-input {
       height: 50px;
       min-height: 50px;
@@ -859,80 +685,6 @@
       .serial-quick-link { margin-left: 0; }
     }
     @media (max-width: 600px) {
-      .home-hero { padding: 20px 16px 12px; }
-      .home-hero h1 { margin-bottom: 8px; }
-      .home-hero .hero-paths {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 8px;
-        width: 100%;
-        padding: 0;
-        margin: 10px auto 0;
-        border: 0;
-        overflow: visible;
-        background: transparent;
-      }
-      .home-hero .hero-path {
-        display: block;
-        padding: 0;
-        border: 1px solid rgba(255,255,255,0.12);
-        border-radius: 12px;
-        overflow: hidden;
-        background: rgba(255,255,255,0.04);
-      }
-      .hero-path-toggle {
-        display: grid;
-        grid-template-columns: 30px minmax(0, auto) minmax(0, 1fr) 20px;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        min-height: 52px;
-        padding: 8px 10px;
-        border: 0;
-        background: transparent;
-        color: inherit;
-        cursor: pointer;
-      }
-      .hero-path-toggle:focus-visible {
-        outline: 2px solid var(--teal);
-        outline-offset: -3px;
-      }
-      .home-hero .hero-path-icon {
-        grid-column: 1;
-        grid-row: auto;
-        width: 28px;
-        height: 28px;
-        margin: 0;
-      }
-      .home-hero .hero-path-title {
-        grid-column: 2;
-        margin: 0;
-        white-space: nowrap;
-      }
-      .hero-path-mobile-summary {
-        display: block;
-        grid-column: 3;
-        min-width: 0;
-        overflow: hidden;
-        color: rgba(255,255,255,0.58);
-        font-size: 10px;
-        line-height: 1.3;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .hero-path-chevron {
-        display: block;
-        grid-column: 4;
-        font-size: 12px;
-        transition: transform 0.2s ease;
-      }
-      .hero-path-toggle[aria-expanded="true"] .hero-path-chevron { transform: rotate(180deg); }
-      .hero-path-details {
-        padding: 0 12px 12px 50px;
-      }
-      .hero-path-details[hidden] { display: none; }
-      .home-hero .hero-path-desc { margin-bottom: 7px; }
-      .hero-path-divider { display: none; }
       .home-tools-section { padding-right: 16px; padding-left: 16px; }
       .decoder-card-shell,
       .home-tools-grid .search-box { min-width: 0; }
@@ -956,6 +708,398 @@
         white-space: normal;
       }
       .results-wrapper { padding: 0 16px 20px !important; }
+    }
+
+    /* ─── HOME LAYOUT: dark top, light sections, dark footer ─── */
+    body[data-page-kind="home"] {
+      --page-width: 1200px;
+      --ink: #0f1b2d;
+      --ink-soft: #46566b;
+      --line: #d9e1ea;
+      --teal-ink: #08705e;
+      --card-tint: #f1f6fa;
+      --card-mint: #edfaf6;
+    }
+    .home-hero { padding: 52px 24px 30px; }
+    .home-hero h1 {
+      max-width: 860px;
+      margin-bottom: 14px;
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -1px;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+    .home-hero .hero-sub {
+      max-width: 640px;
+      margin-bottom: 0;
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.6;
+      color: #c9d6ea;
+    }
+    .home-tools-section { padding: 0 24px 48px; scroll-margin-top: 84px; }
+    .home-tools-wrap { max-width: var(--page-width); }
+    .results-wrapper { max-width: calc(var(--page-width) + 48px); padding: 0 24px; }
+    .results-wrapper .results-card { margin-bottom: 48px; }
+
+    /* Tool cards */
+    .home-tools-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; }
+    .home-tools-grid .search-box {
+      background: #ffffff;
+      border: 0;
+      border-radius: 18px;
+      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.42);
+    }
+    .tool-card-head { padding: 22px 28px 18px; background: var(--card-tint); }
+    .tool-card-head h2 { margin: 0 0 4px; font-size: 1.3rem; color: var(--ink); }
+    .tool-card-head p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+    .home-tools-grid .search-tabs {
+      padding: 0 28px;
+      background: var(--card-tint);
+      border-bottom: 1px solid var(--line);
+    }
+    .home-tools-grid .search-tab.cat-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 6px;
+      font-size: 13px;
+      line-height: 1.15;
+      color: var(--ink-soft);
+      border-bottom-width: 3px;
+    }
+    .home-tools-grid .search-tab.cat-tab:hover { color: var(--ink); background: #e4edf4; }
+    .home-tools-grid .search-tab.cat-tab.active {
+      color: var(--teal-ink);
+      border-bottom-color: #0fb899;
+      background: #ffffff;
+    }
+    .home-tools-grid .search-tab.cat-tab:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: -3px; }
+    /* Fixed box so the icon name never shows as text while the icon font loads */
+    .home-icon {
+      flex-shrink: 0;
+      width: 1em;
+      height: 1em;
+      overflow: hidden;
+      font-size: 22px;
+      line-height: 1;
+    }
+    .home-tools-grid .search-panel { padding: 24px 28px 28px; }
+    .home-tools-grid .search-input,
+    .home-tools-grid .search-select,
+    .home-tools-grid .form-input,
+    .home-tools-grid .form-select {
+      background-color: #ffffff;
+      border: 1px solid #8696aa;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .home-tools-grid select {
+      padding-right: 36px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230f1b2d' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+    .home-tools-grid .search-input::placeholder,
+    .home-tools-grid .form-input::placeholder { color: #5f7085; }
+    .home-tools-grid .search-input:focus,
+    .home-tools-grid .search-select:focus,
+    .home-tools-grid .form-input:focus,
+    .home-tools-grid .form-select:focus {
+      border-color: #0fa58a;
+      box-shadow: 0 0 0 3px rgba(15, 184, 153, 0.22);
+    }
+    /* Every field is the same height, including the ones script.js adds for some brands */
+    .home-tools-grid .search-input,
+    .home-tools-grid .search-select,
+    .home-tools-grid .form-input,
+    .home-tools-grid .form-select { height: 50px; margin-top: 0; margin-bottom: 10px; }
+    .home-tools-grid .home-tool-row .search-input { margin-bottom: 0; }
+    /* Both cards share the same rows, so their fields start on the same line */
+    @supports (grid-template-rows: subgrid) {
+      @media (min-width: 861px) {
+        .home-tools-grid { grid-template-rows: auto auto 1fr; row-gap: 0; }
+        .decoder-card-shell { display: contents; }
+        .home-tools-grid .search-box { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; height: auto; }
+        .smart-card .tool-card-head { grid-row: 1 / span 2; border-bottom: 1px solid var(--line); }
+      }
+    }
+    .home-tools-grid .search-hint,
+    .home-tools-grid .search-link,
+    .home-tools-grid .era-note,
+    .home-tools-grid .guided-search-note { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+    .home-tools-grid .search-link { text-align: left; }
+    .home-tools-grid .model-group .search-hint { margin-bottom: 10px; }
+    .home-tools-grid .search-link a { font-weight: 600; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+    .home-tools-grid .power-btn { width: 100%; height: 54px; gap: 8px; font-size: 16px; }
+    .home-tools-grid .power-btn.btn-primary {
+      background: #14d3ac;
+      color: #04251e;
+      box-shadow: 0 8px 20px rgba(15, 184, 153, 0.32);
+    }
+    .home-tools-grid .power-btn.btn-primary:hover { background: #2fe3be; }
+    .home-tools-grid .power-btn.btn-primary:disabled { opacity: 1; background: #a5e9da; color: #0b4a3e; }
+    .home-tools-grid .smart-submit {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      transition: background 0.2s, color 0.2s;
+    }
+    .home-tools-grid .smart-submit:hover { background: var(--ink); color: #ffffff; }
+    .home-tools-grid .power-btn:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 3px; }
+    .home-tools-grid .serial-quick-result { border-color: #8fdccb; background: #edfaf6; }
+    .home-tools-grid .serial-quick-label,
+    .home-tools-grid .serial-quick-meta { color: var(--ink-soft); }
+    .home-tools-grid .serial-quick-value { color: var(--ink); }
+    .home-tools-grid .serial-quick-link { color: var(--teal-ink); }
+
+    /* Results: light cards. result-shell.css keeps its dark colors for the other pages. */
+    /* :is(…, #ageResults) gives these rules enough weight to beat its #ageResults rules. */
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) {
+      --rs-navy: #ffffff;
+      --rs-navy-mid: var(--card-tint);
+      --rs-card-bg: #ffffff;
+      --rs-border: var(--line);
+      --rs-teal: var(--teal-ink);
+      --rs-amber: #8a4b08;
+      --rs-purple: #5a3db0;
+      --rs-text: var(--ink);
+      --rs-text-mid: var(--ink-soft);
+      --rs-text-dim: #56667a;
+      border: 0 !important;
+      border-radius: 18px !important;
+      background: #ffffff !important;
+      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.42) !important;
+    }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-header {
+      padding: 18px 28px !important;
+      background: var(--card-tint) !important;
+      border-bottom-color: var(--line) !important;
+    }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-header h3 {
+      font-size: 1.3rem !important;
+      letter-spacing: -0.5px;
+      text-transform: none;
+      color: var(--ink) !important;
+    }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-header h3::before { content: none; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .brand-logo-wrap,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .brand-logo-wrap * { color: var(--ink) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-body { padding: 24px 28px; background: #ffffff !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-footer { padding: 18px 28px; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .sl-top-summary-layer { margin: 0; padding: 0 !important; border: 0; background: none; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-search-summary { background: var(--card-tint); border-color: var(--line); }
+    body[data-page-kind="home"] #serialResults .rs-search-summary,
+    body[data-page-kind="home"] #serialResults .rs-primary-row { margin-bottom: 0; }
+    body[data-page-kind="home"] #smart-lookup-results .rs-search-summary,
+    body[data-page-kind="home"] #smart-lookup-results .rs-primary-row { margin-bottom: 16px; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-notice,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-evidence-unavailable,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-evidence-unavailable p { color: #3f2a80 !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-confidence-badge--low,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-confidence-badge--conflict,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .serial-refinement-confidence--low { color: #a61b1b !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .narrow-date-fields .form-input { border-color: #8696aa !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .narrow-date-fields .form-input::placeholder { color: #5f7085; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .decode-btn { background: #14d3ac !important; color: #04251e !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .decode-again-btn { font-size: 14px; font-weight: 700; border-radius: 10px; box-shadow: none !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .decode-again-btn.btn-teal { border-color: #8696aa !important; color: var(--ink) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .copy-btn,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .error-btn { font-size: 14px; border-radius: 10px; border-color: #8696aa !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card {
+      padding: 20px;
+      border: 1px solid #c5e8de;
+      border-radius: 14px;
+      background: var(--card-mint);
+    }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card .rcv-acv-sidebar-title { color: var(--teal-ink) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card .rcv-acv-sidebar-body { color: var(--ink-soft) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card .rcv-acv-sidebar-cta { background: #14d3ac; box-shadow: none; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card .rcv-acv-sidebar-cta:focus-visible { outline-color: var(--ink); }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-title,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-price strong { color: var(--ink) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-eyebrow,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-icon { color: #8a4b08 !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-stripe,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-trust { color: var(--ink-soft) !important; }
+
+    /* Smart Lookup results carry their own dark colors, so each part is set here */
+    body[data-page-kind="home"] #smart-lookup-results .rs-primary-card { background: var(--card-tint) !important; border-color: var(--line) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-context-primary {
+      background: #ffffff !important;
+      border-color: var(--line) !important;
+      box-shadow: inset 3px 0 0 #0fb899;
+    }
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-identity,
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-specs,
+    body[data-page-kind="home"] #smart-lookup-results .determination-details,
+    body[data-page-kind="home"] #smart-lookup-results .result-row { border-color: var(--line) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-identity h3,
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-context-value,
+    body[data-page-kind="home"] #smart-lookup-results .rs-search-summary-value,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-best-result .smart-lookup-best-product strong,
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-variants strong,
+    body[data-page-kind="home"] #smart-lookup-results .info-block strong,
+    body[data-page-kind="home"] #smart-lookup-results .smart-replacement-result h3 { color: var(--ink) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .rs-search-summary-label,
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-identity .smart-lookup-source-note,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-canonical-note,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-precision-note,
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-specs .result-label,
+    body[data-page-kind="home"] #smart-lookup-results .info-block p,
+    body[data-page-kind="home"] #smart-lookup-results .info-block li,
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-variants li,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-refinement li,
+    body[data-page-kind="home"] #smart-lookup-results .determination-details summary,
+    body[data-page-kind="home"] #smart-lookup-results .determination-details li,
+    body[data-page-kind="home"] #smart-lookup-results .smart-replacement-result p,
+    body[data-page-kind="home"] #smart-lookup-results .smart-replacement-result li { color: var(--ink-soft) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .info-block,
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-variants,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-refinement,
+    body[data-page-kind="home"] #smart-lookup-results .smart-replacement-result [class^="lkq-"]:is(div, section, article) {
+      background: #ffffff !important;
+      border-color: var(--line) !important;
+      color: var(--ink-soft) !important;
+    }
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-edit-link { background: #ffffff; border-color: #8696aa; color: var(--ink) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-edit-link:hover { background: var(--card-tint); }
+
+    /* Trust strip closes the dark top */
+    .trust-bar { gap: 14px 40px; padding: 20px 24px; background: #111d35; border-color: rgba(255, 255, 255, 0.1); }
+    .trust-item { font-size: 14px; color: #c9d6ea; }
+    .trust-bar .trust-item .home-icon { font-size: 22px; color: var(--teal); }
+    .trust-item strong { color: #ffffff; }
+
+    /* Light sections */
+    .home-band { padding: 80px 24px; color: var(--ink); }
+    .home-band--white { background: #ffffff; }
+    .home-band--gray { background: #edf2f7; }
+    .home-band-inner { max-width: var(--page-width); margin: 0 auto; }
+    .home-band h2 { margin-bottom: 8px; font-size: clamp(1.5rem, 2.8vw, 2.1rem); color: var(--ink); }
+    .home-band p { color: var(--ink-soft); }
+    .home-band-intro { max-width: 720px; }
+
+    .home-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .home-steps li { padding: 24px; background: var(--card-mint); border: 1px solid #c5e8de; border-radius: 16px; }
+    .home-step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      margin-bottom: 16px;
+      border-radius: 50%;
+      background: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .home-steps h3 { margin-bottom: 6px; font-size: 1.1rem; color: var(--ink); }
+    .home-steps a { font-weight: 600; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+    .editorial-trust { margin-top: 24px; padding: 28px 24px; background: var(--card-tint); border: 1px solid var(--line); border-radius: 16px; }
+    .editorial-trust h3 { margin-bottom: 14px; font-size: 1.3rem; color: var(--ink); }
+    .editorial-trust-copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; }
+    .editorial-trust-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .editorial-trust-links a {
+      padding: 10px 16px;
+      background: #ffffff;
+      border: 1px solid #8696aa;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .editorial-trust-links a:hover { border-color: var(--teal-ink); color: var(--teal-ink); opacity: 1; }
+    .home-band a:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 2px; }
+
+    /* Brand directory */
+    .brand-group {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+      padding: 24px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .brand-group h3 { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding-top: 4px; font-size: 1.1rem; line-height: 1.3; color: var(--ink); }
+    .brand-group h3 .home-icon { color: var(--teal-ink); }
+    .brand-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .brand-row {
+      display: grid;
+      align-content: start;
+      gap: 4px;
+      padding: 16px 18px;
+      background: var(--card-tint);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .brand-row:hover { border-color: #0fa58a; box-shadow: 0 6px 18px rgba(15, 27, 45, 0.12); opacity: 1; }
+    .brand-row-name { font-size: 16px; font-weight: 700; color: var(--ink); }
+    .brand-row:hover .brand-row-name { color: var(--teal-ink); }
+    .brand-row-desc { font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
+    .brand-more { display: inline-block; margin-top: 24px; padding: 14px 24px; border-radius: 12px; background: var(--ink); font-size: 15px; font-weight: 700; color: #ffffff; }
+    .brand-more:hover { background: #1f3350; opacity: 1; }
+
+    /* Header and footer line up with the page content */
+    @media (min-width: 601px) {
+      body[data-page-kind="home"] > nav { padding: 0 max(24px, calc((100% - var(--page-width)) / 2)); }
+      body[data-page-kind="home"] .footer-sitemap { padding-right: 24px; padding-left: 24px; }
+    }
+    @media (min-width: 1081px) {
+      body[data-page-kind="home"] .nav-dropdown-panel { right: max(24px, calc((100% - var(--page-width)) / 2)); left: max(24px, calc((100% - var(--page-width)) / 2)); }
+    }
+    body[data-page-kind="home"] .footer-sitemap-grid,
+    body[data-page-kind="home"] .footer-bottom { max-width: var(--page-width); }
+    body[data-page-kind="home"] .footer-col ul li a,
+    body[data-page-kind="home"] .footer-bottom-copy,
+    body[data-page-kind="home"] .footer-bottom-links a { color: #a3b3c9; }
+
+    @media (max-width: 1000px) {
+      .brand-group { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 860px) {
+      .home-tools-grid { grid-template-columns: 1fr; }
+      .home-steps,
+      .editorial-trust-copy { grid-template-columns: 1fr; }
+      .brand-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-band { padding: 56px 24px; }
+    }
+    @media (max-width: 600px) {
+      .home-hero { padding: 30px 16px 22px; }
+      .home-hero .hero-sub { font-size: 0.95rem; }
+      .home-tools-section { padding: 0 16px 32px; }
+      .tool-card-head { padding: 20px 18px 14px; }
+      .home-tools-grid .search-tabs { gap: 0; padding: 0 6px; }
+      .home-tools-grid .search-tab.cat-tab { flex-direction: column; gap: 5px; padding: 10px 2px; border-radius: 0; font-size: 11px; }
+      .home-tools-grid .search-panel { padding: 18px 18px 20px; }
+      .trust-bar { display: grid; justify-content: start; gap: 12px; padding: 20px 16px; }
+      body[data-page-kind="home"] .footer-sitemap { padding-right: 16px; padding-left: 16px; text-align: left; }
+      body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-header,
+      body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-body,
+      body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-footer { padding-right: 18px !important; padding-left: 18px !important; }
+      .brand-group { padding: 18px; }
+      .editorial-trust { padding: 22px 18px; }
+      .home-steps li { padding: 20px 18px; }
+      .home-band { padding: 48px 16px; }
+      .home-steps { gap: 14px; margin-top: 26px; }
+      .brand-list { gap: 10px; }
+      .brand-row { padding: 14px; }
+      .results-wrapper .results-card { margin-bottom: 32px; }
     }
   </style>
   <script type="application/ld+json">
@@ -1047,34 +1191,7 @@
 <section class="page-hero home-hero">
   <h1>Fast, Accurate Serial Number Decoding &amp; Item Age Verification</h1>
 
-  <div class="hero-paths" data-home-explainers>
-    <div class="hero-path">
-      <button class="hero-path-toggle" type="button" aria-expanded="true" aria-controls="decoder-explainer-details">
-        <span class="hero-path-icon hero-icon-teal" aria-hidden="true">&#x2015;</span>
-        <span class="hero-path-title">Serial number decoder</span>
-        <span class="hero-path-mobile-summary">Decode a supported serial</span>
-        <span class="hero-path-chevron" aria-hidden="true">&#9660;</span>
-      </button>
-      <div class="hero-path-details" id="decoder-explainer-details">
-        <p class="hero-path-desc">Select the category and brand, then enter the serial. Supported formats can return a manufacture period and estimated age; repeating codes may show more than one valid year.</p>
-        <span class="hero-path-tag">&#9889; Rule-based format checks</span>
-      </div>
-    </div>
-    <div class="hero-path-divider">or</div>
-    <div class="hero-path">
-      <button class="hero-path-toggle" type="button" aria-expanded="true" aria-controls="smart-explainer-details">
-        <span class="hero-path-icon hero-icon-purple" aria-hidden="true">&#10024;</span>
-        <span class="hero-path-title">Smart lookup</span>
-        <span class="hero-path-mobile-summary">Research a model or description</span>
-        <span class="hero-path-chevron" aria-hidden="true">&#9660;</span>
-      </button>
-      <div class="hero-path-details" id="smart-explainer-details">
-        <p class="hero-path-desc">Enter a model number or plain description. AI-powered research returns an estimated age and replacement context — no serial required.</p>
-        <span class="hero-path-tag">&#9432; Best when the label is missing</span>
-      </div>
-    </div>
-  </div>
-
+  <p class="hero-sub">Enter a serial number to see when it was made. No serial number? Smart Lookup can estimate age from a model number or description.</p>
 </section>
 
 <!-- ─── DECODER TOOL ─── -->
@@ -1083,12 +1200,16 @@
     <div class="home-tools-grid">
       <div class="decoder-card-shell">
       <div class="search-box">
+        <div class="tool-card-head">
+          <h2>Serial Number Decoder</h2>
+          <p>Choose a category and brand, then enter the serial number.</p>
+        </div>
         <!-- Decoder Category Tabs -->
         <div class="search-tabs">
-          <button class="search-tab cat-tab active" data-cat="appliances"   onclick="selectCategory('appliances', this)">🏠 <span class="category-tab-label">Appliances</span></button>
-          <button class="search-tab cat-tab"         data-cat="waterHeaters" onclick="selectCategory('waterHeaters', this)">💧 <span class="category-tab-label category-tab-label--water">Water<br>Heaters</span></button>
-          <button class="search-tab cat-tab"         data-cat="hvac"        onclick="selectCategory('hvac', this)">❄️ <span class="category-tab-label">HVAC</span></button>
-          <button class="search-tab cat-tab"         data-cat="electronics" onclick="selectCategory('electronics', this)">📺 <span class="category-tab-label">Electronics</span></button>
+          <button class="search-tab cat-tab active" data-cat="appliances"   onclick="selectCategory('appliances', this)"><span class="material-symbols-outlined home-icon" aria-hidden="true">kitchen</span><span class="category-tab-label">Appliances</span></button>
+          <button class="search-tab cat-tab"         data-cat="waterHeaters" onclick="selectCategory('waterHeaters', this)"><span class="material-symbols-outlined home-icon" aria-hidden="true">water_heater</span><span class="category-tab-label category-tab-label--water">Water<br>Heaters</span></button>
+          <button class="search-tab cat-tab"         data-cat="hvac"        onclick="selectCategory('hvac', this)"><span class="material-symbols-outlined home-icon" aria-hidden="true">mode_fan</span><span class="category-tab-label">HVAC</span></button>
+          <button class="search-tab cat-tab"         data-cat="electronics" onclick="selectCategory('electronics', this)"><span class="material-symbols-outlined home-icon" aria-hidden="true">tv</span><span class="category-tab-label">Electronics</span></button>
         </div>
 
         <!-- DECODER PANEL -->
@@ -1119,28 +1240,29 @@
 
               <p class="search-hint serial-helper-text">Enter the serial number exactly as shown on the product label</p>
 
-              <p class="search-link" style="margin-top:10px;">No serial number? Use the smart lookup panel.</p>
+              <p class="search-link" style="margin-top:10px;">No serial number? <a href="#panel-smart">Use Smart Lookup</a></p>
               <div class="tool-panel-action">
-                <button id="decodeBtn" class="btn-primary power-btn" type="button" disabled onclick="decodeSerial()">🔍 Decode Serial Number</button>
+                <button id="decodeBtn" class="btn-primary power-btn" type="button" disabled onclick="decodeSerial()"><span class="material-symbols-outlined home-icon" aria-hidden="true">search</span>Decode Serial Number</button>
               </div>
               <div id="serialQuickResult" class="serial-quick-result" role="status" aria-live="polite" hidden></div>
         </div>
       </div>
       </div>
 
-      <div class="search-box">
-        <div class="search-tabs">
-          <button class="search-tab smart-tab active" type="button" disabled>✨ Smart Lookup</button>
+      <div class="search-box smart-card">
+        <div class="tool-card-head">
+          <h2>Smart Lookup</h2>
+          <p>Use this when the label is missing or hard to read. AI-powered research estimates the age from a model number or description.</p>
         </div>
 
         <div class="search-panel" id="panel-smart">
           <label class="sr-only" for="smart-lookup-input">Model Number or Description</label>
           <input type="text" id="smart-lookup-input" class="search-input"
-                 placeholder="e.g., LG WM4000HWA or LG front load washing machine">
-          <p class="search-hint">Enter a model number or item description. Works for appliances, HVAC, electronics, generators, commercial equipment, and more.</p>
-          <p class="search-link" style="margin-top:10px;">Have a serial number? Use the Decode Serial Number panel on the left.</p>
+                 placeholder="e.g., LG WM4000HWA or LG washer">
+          <p class="search-hint">Works for appliances, HVAC, electronics, generators, commercial equipment, and more.</p>
+          <p class="search-link" style="margin-top:10px;">Have a serial number? <a href="#decoder-tool">Use the decoder</a></p>
           <div class="tool-panel-action">
-            <button class="btn-amber power-btn" type="button" data-smart-lookup-submit="1">Search</button>
+            <button class="power-btn smart-submit" type="button" data-smart-lookup-submit="1">Search</button>
           </div>
         </div></div>
   </div>
@@ -1160,7 +1282,7 @@
   <!-- Serial Decode Results -->
   <div id="serialResults" class="results-card hidden">
     <div class="results-header">
-      <h3>📊 Decoded Results</h3>
+      <h3>Decoded Results</h3>
       <div class="brand-logo-wrap" id="serialBrandLogo"></div>
     </div>
     <div class="results-body">
@@ -1221,82 +1343,92 @@
 
 <!-- ─── TRUST BAR ─── -->
 <div class="trust-bar">
-  <div class="trust-item"><span>🏢</span><span><strong>Brand and era</strong> aware</span></div>
-  <div class="trust-item"><span>⚡</span><span><strong>Rule-based</strong> serial checks</span></div>
-  <div class="trust-item"><span>🤖</span><span><strong>AI Fallback</strong> via Smart Lookup</span></div>
-  <div class="trust-item"><span>🏠</span><span>Appliances, HVAC, Electronics &amp; Water Heaters</span></div>
+  <div class="trust-item"><span class="material-symbols-outlined home-icon" aria-hidden="true">sell</span><span><strong>Brand and era</strong> aware</span></div>
+  <div class="trust-item"><span class="material-symbols-outlined home-icon" aria-hidden="true">rule</span><span><strong>Rule-based</strong> serial checks</span></div>
+  <div class="trust-item"><span class="material-symbols-outlined home-icon" aria-hidden="true">auto_awesome</span><span><strong>AI Fallback</strong> via Smart Lookup</span></div>
+  <div class="trust-item"><span class="material-symbols-outlined home-icon" aria-hidden="true">home</span><span>Appliances, HVAC, Electronics &amp; Water Heaters</span></div>
 </div>
 
-<section class="editorial-trust" aria-labelledby="editorial-trust-title">
-  <div class="editorial-trust-inner">
-    <span class="section-label">How Decode My Item works</span>
-    <h2 id="editorial-trust-title">Evidence first, estimates where needed</h2>
-    <p>Decode My Item compares the category, brand, serial pattern, and likely production era. Some supported formats identify a month or week; repeating codes and modern randomized identifiers may only support a range or no public date at all.</p>
-    <p>Rules are researched against manufacturer references and tested examples. The site is independent from manufacturers, and Smart Lookup provides a model-based recovery path when deterministic serial decoding is unavailable.</p>
-    <div class="editorial-trust-links" aria-label="Research and support links">
-      <a href="/methodology">Read the Methodology</a>
-      <a href="/about">About Decode My Item</a>
-      <a href="/find-model-serial-number">Find Model &amp; Serial Numbers</a>
-      <a href="/feedback">Report a Correction</a>
+<!-- ─── HOW IT WORKS ─── -->
+<section class="home-band home-band--white" aria-labelledby="how-it-works-title">
+  <div class="home-band-inner">
+    <h2 id="how-it-works-title">How Decode My Item works</h2>
+    <p class="home-band-intro">Three steps from the label on your item to its age.</p>
+    <ol class="home-steps">
+      <li>
+        <span class="home-step-number" aria-hidden="true">1</span>
+        <h3>Choose the category and brand</h3>
+        <p>Each manufacturer writes its serial numbers differently, so the brand sets which rules apply.</p>
+      </li>
+      <li>
+        <span class="home-step-number" aria-hidden="true">2</span>
+        <h3>Enter the serial number</h3>
+        <p>Type it exactly as shown on the product label. <a href="/find-model-serial-number">Find Model &amp; Serial Numbers</a></p>
+      </li>
+      <li>
+        <span class="home-step-number" aria-hidden="true">3</span>
+        <h3>See the date and age</h3>
+        <p>Get the manufacture period and estimated age. If more than one year fits, you will see each one.</p>
+      </li>
+    </ol>
+    <div class="editorial-trust">
+      <h3>Evidence first, estimates where needed</h3>
+      <div class="editorial-trust-copy">
+        <p>Decode My Item compares the category, brand, serial pattern, and likely production era. Some supported formats identify a month or week; repeating codes and modern randomized identifiers may only support a range or no public date at all.</p>
+        <p>Rules are researched against manufacturer references and tested examples. The site is independent from manufacturers, and Smart Lookup provides a model-based recovery path when deterministic serial decoding is unavailable.</p>
+      </div>
+      <div class="editorial-trust-links" aria-label="Research and support links">
+        <a href="/methodology">Read the Methodology</a>
+        <a href="/about">About Decode My Item</a>
+        <a href="/feedback">Report a Correction</a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ─── POPULAR BRANDS ─── -->
-<section class="section alt">
-  <div class="brand-directory-shell">
-    <span class="section-label">Browse by Brand</span>
-    <h2 class="section-title">Serial Number Lookup by Brand</h2>
-    <p class="section-sub">Dedicated serial number decode guides for major appliance and electronics brands.</p>
-
-    <div class="brand-table-wrap">
+<section class="home-band home-band--gray">
+  <div class="home-band-inner">
+    <h2>Serial Number Lookup by Brand</h2>
+    <p class="home-band-intro">Dedicated serial number decode guides for major appliance and electronics brands.</p>
 
       <div class="brand-group">
-        <div class="brand-group-header">
-          <span class="brand-group-dot appliances"></span>Appliances
-        </div>
+        <h3><span class="material-symbols-outlined home-icon" aria-hidden="true">kitchen</span>Appliances</h3>
         <div class="brand-list">
-          <a href="/ge-serial-number-lookup" class="brand-row"><span class="brand-row-name">GE</span><span class="brand-row-desc">Refrigerators, ranges, washers</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/whirlpool-serial-number-lookup" class="brand-row"><span class="brand-row-name">Whirlpool</span><span class="brand-row-desc">All Whirlpool family brands</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/samsung-serial-number-lookup" class="brand-row"><span class="brand-row-name">Samsung</span><span class="brand-row-desc">Appliances &amp; TVs</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/lg-serial-number-lookup" class="brand-row"><span class="brand-row-name">LG</span><span class="brand-row-desc">Appliances &amp; TVs</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/bosch" class="brand-row"><span class="brand-row-name">Bosch</span><span class="brand-row-desc">Dishwashers, washers, ranges</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/maytag-serial-number-lookup" class="brand-row"><span class="brand-row-name">Maytag</span><span class="brand-row-desc">Pre &amp; post-2006 formats</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/frigidaire-serial-number-lookup" class="brand-row"><span class="brand-row-name">Frigidaire</span><span class="brand-row-desc">Refrigerators, ranges, washers</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/kenmore-serial-number-lookup" class="brand-row"><span class="brand-row-name">Kenmore</span><span class="brand-row-desc">OEM identification guide</span><span class="brand-row-arrow">&#8594;</span></a>
+          <a href="/ge-serial-number-lookup" class="brand-row"><span class="brand-row-name">GE</span><span class="brand-row-desc">Refrigerators, ranges, washers</span></a>
+          <a href="/whirlpool-serial-number-lookup" class="brand-row"><span class="brand-row-name">Whirlpool</span><span class="brand-row-desc">All Whirlpool family brands</span></a>
+          <a href="/samsung-serial-number-lookup" class="brand-row"><span class="brand-row-name">Samsung</span><span class="brand-row-desc">Appliances &amp; TVs</span></a>
+          <a href="/lg-serial-number-lookup" class="brand-row"><span class="brand-row-name">LG</span><span class="brand-row-desc">Appliances &amp; TVs</span></a>
+          <a href="/bosch" class="brand-row"><span class="brand-row-name">Bosch</span><span class="brand-row-desc">Dishwashers, washers, ranges</span></a>
+          <a href="/maytag-serial-number-lookup" class="brand-row"><span class="brand-row-name">Maytag</span><span class="brand-row-desc">Pre &amp; post-2006 formats</span></a>
+          <a href="/frigidaire-serial-number-lookup" class="brand-row"><span class="brand-row-name">Frigidaire</span><span class="brand-row-desc">Refrigerators, ranges, washers</span></a>
+          <a href="/kenmore-serial-number-lookup" class="brand-row"><span class="brand-row-name">Kenmore</span><span class="brand-row-desc">OEM identification guide</span></a>
         </div>
       </div>
 
       <div class="brand-group">
-        <div class="brand-group-header">
-          <span class="brand-group-dot electronics"></span>Electronics
-        </div>
+        <h3><span class="material-symbols-outlined home-icon" aria-hidden="true">tv</span>Electronics</h3>
         <div class="brand-list">
-          <a href="/apple" class="brand-row"><span class="brand-row-name">Apple</span><span class="brand-row-desc">Legacy serials &amp; model identification</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/hp" class="brand-row"><span class="brand-row-name">HP</span><span class="brand-row-desc">Year/week codes &amp; product IDs</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/asus-serial-number-decoder" class="brand-row"><span class="brand-row-name">ASUS</span><span class="brand-row-desc">Laptops, motherboards, desktops</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/samsung-tv-serial-number-decoder" class="brand-row"><span class="brand-row-name">Samsung TV</span><span class="brand-row-desc">TV serial year/month codes</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/sony" class="brand-row"><span class="brand-row-name">Sony</span><span class="brand-row-desc">BRAVIA model-year suffixes</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/vizio" class="brand-row"><span class="brand-row-name">Vizio</span><span class="brand-row-desc">TV model-year lookup</span><span class="brand-row-arrow">&#8594;</span></a>
+          <a href="/apple" class="brand-row"><span class="brand-row-name">Apple</span><span class="brand-row-desc">Legacy serials &amp; model identification</span></a>
+          <a href="/hp" class="brand-row"><span class="brand-row-name">HP</span><span class="brand-row-desc">Year/week codes &amp; product IDs</span></a>
+          <a href="/asus-serial-number-decoder" class="brand-row"><span class="brand-row-name">ASUS</span><span class="brand-row-desc">Laptops, motherboards, desktops</span></a>
+          <a href="/samsung-tv-serial-number-decoder" class="brand-row"><span class="brand-row-name">Samsung TV</span><span class="brand-row-desc">TV serial year/month codes</span></a>
+          <a href="/sony" class="brand-row"><span class="brand-row-name">Sony</span><span class="brand-row-desc">BRAVIA model-year suffixes</span></a>
+          <a href="/vizio" class="brand-row"><span class="brand-row-name">Vizio</span><span class="brand-row-desc">TV model-year lookup</span></a>
         </div>
       </div>
 
       <div class="brand-group">
-        <div class="brand-group-header">
-          <span class="brand-group-dot hvac"></span>HVAC &amp; Water Heaters
-        </div>
+        <h3><span class="material-symbols-outlined home-icon" aria-hidden="true">mode_fan</span>HVAC &amp; Water Heaters</h3>
         <div class="brand-list">
-          <a href="/carrier-serial-number-lookup" class="brand-row"><span class="brand-row-name">Carrier</span><span class="brand-row-desc">HVAC systems &amp; heat pumps</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/goodman-serial-number-lookup" class="brand-row"><span class="brand-row-name">Goodman</span><span class="brand-row-desc">HVAC systems</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/trane-serial-number-lookup" class="brand-row"><span class="brand-row-name">Trane</span><span class="brand-row-desc">HVAC systems</span><span class="brand-row-arrow">&#8594;</span></a>
-          <a href="/rheem-serial-number-lookup" class="brand-row"><span class="brand-row-name">Rheem HVAC</span><span class="brand-row-desc">Heating and cooling serials</span><span class="brand-row-arrow">&#8594;</span></a>
+          <a href="/carrier-serial-number-lookup" class="brand-row"><span class="brand-row-name">Carrier</span><span class="brand-row-desc">HVAC systems &amp; heat pumps</span></a>
+          <a href="/goodman-serial-number-lookup" class="brand-row"><span class="brand-row-name">Goodman</span><span class="brand-row-desc">HVAC systems</span></a>
+          <a href="/trane-serial-number-lookup" class="brand-row"><span class="brand-row-name">Trane</span><span class="brand-row-desc">HVAC systems</span></a>
+          <a href="/rheem-serial-number-lookup" class="brand-row"><span class="brand-row-name">Rheem HVAC</span><span class="brand-row-desc">Heating and cooling serials</span></a>
         </div>
       </div>
 
-    </div>
-    <p style="margin-top:14px;font-size:12px;color:#7a8fa8;">
-      <a href="#decoder-tool" style="color:var(--teal);text-decoration:none;">More brands available in Decoder Tool Search Menu &#8594;</a>
-    </p>
+    <a href="/brands" class="brand-more">See all brands</a>
   </div>
 </section>
 
