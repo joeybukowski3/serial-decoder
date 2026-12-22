@@ -107,6 +107,22 @@ for (const width of [1280, 390]) {
     await browser.close();
   });
 
+  test(`calculator pages show no Item Assist card or price while the offer is paused at ${width}px`, async () => {
+    const browser = await chromium.launch();
+    const { page } = await openPage(browser, '/rcv-acv-calculator.html?age=6', width);
+    await page.evaluate(() => { window.ITEM_ASSIST_RESULT_CARDS_ON = false; });
+    await page.fill('#calcReplacementCost', '1200');
+    await page.fill('#calcAnnualRate', '10');
+    await page.click('#calcCalculateBtn');
+    await expect(page.locator('#calcResultBody')).toBeVisible();
+    await expect(page.locator('#iaRcvCard')).toBeHidden();
+    for (const path of ['/rcv-acv-calculator.html', '/sales-tax-decalculator.html', '/large-loss-decoder.html']) {
+      if (!page.url().includes(path)) await page.goto(new URL(path, page.url()).href);
+      expect(await page.locator('main').innerText()).not.toMatch(/Item Assist|starting at \$/i);
+    }
+    await browser.close();
+  });
+
   // The $25 card is off these pages until Item Assist checkout opens (ITEM_ASSIST_CHECKOUT_OPEN in generate-seo-pages.js).
   for (const path of ['/goodman-serial-number-lookup.html', '/goodman-history.html']) {
     test(`${path} shows no Item Assist card or link before a decode at ${width}px`, async () => {
