@@ -27,6 +27,7 @@ async function openPage(browser, viewport) {
   });
   page.on('pageerror', (err) => consoleErrors.push(err.message));
   await page.goto(`${BASE_URL}/index.html`, { waitUntil: 'load' });
+  await page.evaluate(() => { window.ITEM_ASSIST_RESULT_CARDS_ON = true; }); // paused on the live site
   return { context, page, consoleErrors };
 }
 

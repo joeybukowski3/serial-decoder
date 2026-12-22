@@ -18,6 +18,7 @@ async function openPage(browser, path, width) {
   const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
   await page.goto(`${BASE_URL}${path}`, { waitUntil: 'load' });
+  await page.evaluate(() => { window.ITEM_ASSIST_RESULT_CARDS_ON = true; }); // paused on the live site
   return { context, page, errors };
 }
 

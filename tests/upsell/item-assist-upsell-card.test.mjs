@@ -79,7 +79,8 @@ function makeContainer() {
   return el;
 }
 
-function loadUpsellContext() {
+// The offer is paused on the live site, so these tests turn it on to keep the card working for its return.
+function loadUpsellContext({ cardsOn = true } = {}) {
   const analyticsCalls = [];
   const serialResults = makeContainer();
   const resultsBody = makeContainer();
@@ -117,9 +118,18 @@ function loadUpsellContext() {
 
   vm.runInContext(fs.readFileSync('decoder-data.js', 'utf8'), ctx);
   vm.runInContext(fs.readFileSync('script.js', 'utf8'), ctx);
+  if (cardsOn) vm.runInContext('ITEM_ASSIST_RESULT_CARDS_ON = true', ctx);
 
   return { ctx, analyticsCalls, resultsBody };
 }
+
+test('the offer is off by default: no card and no analytics on decoder or Smart Lookup results', () => {
+  const { ctx, analyticsCalls, resultsBody } = loadUpsellContext({ cardsOn: false });
+  vm.runInContext('renderUpsellCard("resolved", { brand: "GE", resultId: "r1" })', ctx);
+  vm.runInContext('renderUpsellCard("noMatch", { brand: "LG", resultId: "s1" }, { service: "lkq_pricing", placement: "result-smart-lookup" })', ctx);
+  assert.equal(resultsBody.children.length, 0);
+  assert.equal(analyticsCalls.length, 0);
+});
 
 test('buildItemAssistReportUrl omits empty fields but always includes source', () => {
   const { ctx } = loadUpsellContext();
