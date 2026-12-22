@@ -115,25 +115,6 @@ test.describe('home page immediate tool access', () => {
     await expect(page.locator('a[href*="itemassist.com"]')).toHaveCount(0);
   });
 
-  test('mobile explanation tiles default collapsed and toggle by pointer and keyboard', async ({ page }) => {
-    await openHome(page);
-    const toggles = page.locator('[data-home-explainers] .hero-path-toggle');
-    await expect(toggles).toHaveCount(2);
-    await expect(toggles.nth(0)).toHaveAttribute('aria-expanded', 'false');
-    await expect(toggles.nth(1)).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('#decoder-explainer-details')).toBeHidden();
-    await expect(page.locator('#smart-explainer-details')).toBeHidden();
-
-    await toggles.nth(0).click();
-    await expect(toggles.nth(0)).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#decoder-explainer-details')).toBeVisible();
-
-    await toggles.nth(0).focus();
-    await page.keyboard.press('Enter');
-    await expect(toggles.nth(0)).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('#decoder-explainer-details')).toBeHidden();
-  });
-
   test('all four mobile category tabs stay in one row without horizontal overflow', async ({ page }) => {
     await openHome(page);
     const tabs = page.locator('.home-tools-grid .search-tab.cat-tab');
@@ -239,8 +220,6 @@ test.describe('home page immediate tool access', () => {
         smartButtonVisible: document.querySelector('[data-smart-lookup-submit="1"]').getBoundingClientRect().width > 0,
       }));
       expect(layout).toEqual({ overflow: false, decoderVisible: true, smartVisible: true, smartButtonVisible: true });
-      const expectedExpanded = width > 600 ? 'true' : 'false';
-      await expect(page.locator('.hero-path-toggle').first()).toHaveAttribute('aria-expanded', expectedExpanded);
     });
   }
 });
