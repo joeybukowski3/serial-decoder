@@ -4094,7 +4094,7 @@ const pages = [
   {
     slug: 'vizio',
     title: 'Vizio TV Model Number Year Guide',
-    description: 'Read the year letter in a Vizio TV model number, from C for 2015 to P for 2026, and learn why the serial number does not show the age.',
+    description: 'Find the year of a Vizio TV from its model number: year letters C to L for 2015 to 2023, and the number codes 08 and 10 for 2024 to 2026.',
     h1: 'Vizio TV Model Number Year Guide',
     badge: 'Model-based TV identification',
     category: 'electronics',
@@ -4103,7 +4103,7 @@ const pages = [
     primaryCtaLabel: 'Check a Vizio Model',
     inputLabel: 'Enter Vizio Model Number',
     actionLabel: 'Check Model Year',
-    intro: 'On most Vizio TVs sold since 2015, the letter after the hyphen in the model number is the model year. A V505-J09 is a 2021 TV because J stands for 2021.',
+    intro: 'On most Vizio TVs from 2015 to 2023, the letter after the hyphen in the model number gives the year. A V505-J09 is a 2021 TV because J stands for 2021. Newer models use a number there instead.',
     supportingIntro: 'Vizio serial numbers don\'t follow a date code that we can read, so a model number is required here. If you only have the serial, look on the back label or your receipt for the model.',
     decoderIntro: 'Vizio is already selected. Type the full model number, including the hyphen, such as V505-J09. The serial is optional.',
     decoderPlaceholder: 'Serial is optional for Vizio',
@@ -4112,13 +4112,14 @@ const pages = [
       'Type it in the model field with the hyphen.',
       'Read the model year from the result.'
     ],
-    decodeSectionTitle: 'Vizio year letters',
-    decodeSectionBody: 'The letter right after the hyphen gives the year: C 2015, D 2016, E 2017, F 2018, G 2019, H 2020, J 2021, K 2022, L 2023, M 2024, N 2025 and P 2026. Vizio skips I and O because they look like 1 and 0. The digits after the letter are a version number, not a month.',
+    decodeSectionTitle: 'Vizio year letters and number codes',
+    decodeSectionBody: 'The letter right after the hyphen gives the year: C 2015, D 2016, E 2017, F 2018, G 2019, H 2020, J 2021, K 2022 and L 2023. The digits after the letter are a version number, not a month. Vizio then dropped the letters. On newer models, look at the first two digits after the hyphen: 08 is the 2024 and 2025 lineup and 10 is the 2026 lineup. The 2023 Quantum Pro uses 84.',
     modelSectionTitle: 'Vizio TVs from before 2015',
     modelSectionBody: 'Older Vizio models don\'t have the year letter. We have an exact record for one of them, the VW32L HDTV10A from September 2007. For the rest, search the full model number to find when it was sold.',
     formatSectionTitle: 'What each Vizio number tells you',
     formats: [
-      { label: 'Model with a year letter', pattern: 'V505-J09, M55-E0', meaning: 'The letter after the hyphen is the model year, from 2015 to 2026.', confidence: 'Model year, not build date.' },
+      { label: 'Model with a year letter', pattern: 'V505-J09, M55-E0', meaning: 'The letter after the hyphen is the model year, from 2015 to 2023.', confidence: 'Model year, not build date.' },
+      { label: 'Model with a number code', pattern: 'V4K55M-0801, VQD50X-10', meaning: '08 is 2024 or 2025, and 10 is 2026. Stores often leave off the last two digits.', confidence: 'Lineup year, not build date.' },
       { label: 'Older model', pattern: 'VW32L HDTV10A', meaning: 'No year letter. Dated from a stored record when we have one.', confidence: 'Only for models on record.' },
       { label: 'Serial number', pattern: 'Starts with letters, such as LSPATBH4026090', meaning: 'Used for registration and warranty. Arbitrary serials are not decoded into dates.', confidence: 'No serial date decode.' }
     ],
@@ -4126,6 +4127,7 @@ const pages = [
     examples: [
       { label: '50-inch V-Series', serial: 'V505-J09', note: 'J is 2021. The 09 is a version number.' },
       { label: '55-inch M-Series', serial: 'M55-E0', note: 'E is 2017.' },
+      { label: '55-inch 4K TV', serial: 'V4K55M-0801', note: '08 is the 2024 and 2025 lineup. The 01 is a version number.' },
       { label: 'Older set', serial: 'VW32L HDTV10A', note: 'No year letter, but our record for this model gives September 2007.' }
     ],
     locationSectionTitle: 'Where to find Vizio identifiers',
@@ -4136,7 +4138,7 @@ const pages = [
     ],
     problemSectionTitle: 'Why a Vizio model may not decode',
     problems: [
-      'The hyphen was left out. The year letter is found by its place after the hyphen.',
+      'The hyphen was left out. The year code is found by its place after the hyphen.',
       'The serial was typed in the model field.',
       'The TV is from before 2015 and has no year letter.',
       'The number after the letter was read as a month. It isn\'t one.',
@@ -4146,6 +4148,7 @@ const pages = [
       ['Can a Vizio serial number tell me the TV\'s age?', 'No. We don\'t know of a dependable date code in Vizio serials, so the decoder uses the model number.'],
       ['What does J mean in V505-J09?', 'J is the letter for 2021.'],
       ['What does E mean in M55-E0?', 'E is the letter for 2017.'],
+      ['Why does my newer Vizio have no year letter?', 'Vizio stopped using them after 2023. A model ending in -08 or -08 plus two more digits is from the 2024 and 2025 lineup, and -10 is from 2026.'],
       ['Does the model year equal the manufacture date?', 'No. It tells you the generation. The TV may have been built a few months before or after that year.'],
       ['What if I only have the serial?', 'Check the back label, the box or your receipt for the model. Vizio support can also look it up from the serial.']
     ],

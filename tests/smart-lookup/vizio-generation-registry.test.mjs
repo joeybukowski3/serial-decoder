@@ -77,8 +77,8 @@ test('representative exact and constrained VIZIO models resolve to verified gene
     ['V505-G9', 2019, 'V-Series', 'verified-lineup-generation'],
     ['M558-G1', 2019, 'M-Series Quantum', 'verified-lineup-generation'],
     ['OLED65-H1', 2021, 'OLED', 'verified-lineup-generation'],
-    ['M65Q7-J01', 2022, 'M-Series Quantum', 'verified-lineup-generation'],
-    ['V435-J01', 2022, 'V-Series', 'verified-lineup-generation'],
+    ['M65Q7-J01', 2021, 'M-Series Quantum', 'verified-lineup-generation'],
+    ['V435-J01', 2021, 'V-Series', 'verified-lineup-generation'],
     ['VQP75C-84', 2023, 'Quantum Pro', 'verified-lineup-generation'],
   ];
 
