@@ -106,41 +106,16 @@ for (const width of [1280, 390]) {
     await browser.close();
   });
 
-  test(`serial lookup page card under the decoder box at ${width}px, replaced by the result card after a decode`, async () => {
-    const browser = await chromium.launch();
-    const { page, errors } = await openPage(browser, '/goodman-serial-number-lookup.html', width);
-    const card = page.locator('[data-ia-static-card]');
-    await expect(card).toBeVisible();
-    const [cta] = await expectCleanLinks(page, '[data-ia-static-card] a');
-    expect(cta).toContain('placement=lookup-goodman');
-    expect(await visibleCards(page)).toBe(1);
-    expect(await overflow(page)).toBeLessThanOrEqual(1);
-    await card.scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `${SHOTS}/lookup-goodman-${width}.png` });
-    await page.selectOption('#brand', 'goodman');
-    await page.fill('#serial', '1711054329');
-    await page.click('#decodeBtn');
-    await expect(page.locator('#itemAssistUpsellCard')).toBeVisible({ timeout: 15000 });
-    await expect(card).toBeHidden();
-    expect(await visibleCards(page)).toBe(1);
-    expect(errors).toEqual([]);
-    await browser.close();
-  });
-
-  test(`brand history page soft card and text link at ${width}px`, async () => {
-    const browser = await chromium.launch();
-    const { page, errors } = await openPage(browser, '/goodman-history.html', width);
-    const card = page.locator('[data-ia-static-card]');
-    await expect(card).toBeVisible();
-    const [cta] = await expectCleanLinks(page, '[data-ia-static-card] a');
-    expect(cta).toContain('placement=history-goodman');
-    const textLink = page.locator('#dating a[data-ia-placement="history-goodman-link"]');
-    await expect(textLink).toHaveText('have an Item Assist expert research it for $25');
-    expect(await visibleCards(page)).toBe(1);
-    expect(await overflow(page)).toBeLessThanOrEqual(1);
-    expect(errors).toEqual([]);
-    await card.scrollIntoViewIfNeeded();
-    await page.screenshot({ path: `${SHOTS}/history-goodman-${width}.png` });
-    await browser.close();
-  });
+  // The $25 card is off these pages until Item Assist checkout opens (ITEM_ASSIST_CHECKOUT_OPEN in generate-seo-pages.js).
+  for (const path of ['/goodman-serial-number-lookup.html', '/goodman-history.html']) {
+    test(`${path} shows no Item Assist card or link before a decode at ${width}px`, async () => {
+      const browser = await chromium.launch();
+      const { page, errors } = await openPage(browser, path, width);
+      expect(await visibleCards(page)).toBe(0);
+      await expect(page.locator('a[data-ia-placement], [data-ia-static-card]')).toHaveCount(0);
+      expect(await overflow(page)).toBeLessThanOrEqual(1);
+      expect(errors).toEqual([]);
+      await browser.close();
+    });
+  }
 }
