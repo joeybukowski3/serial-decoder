@@ -521,7 +521,7 @@ test('HP CNX7120BXX preserves decade ambiguity and production week', () => {
   const result = api.decoderData.electronics.decoders.hp.decode('CNX7120BXX');
 
   assert.ok(result);
-  assert.equal(result.year, '2007/2017');
+  assert.equal(result.year, '2007/2017/2027');
   assert.equal(result.month, 'Week 12');
 });
 
@@ -2498,4 +2498,29 @@ test('Sony suffix map stops at 2023 and explains 2024+ models', () => {
   const out = sony.decode('XR65A90M');
   assert.equal(out.year, 'No year suffix found');
   assert.match(out.month, /2024 on/);
+});
+
+// ── 2027 year codes ─────────────────────────────────────────────────────────
+
+test('Next-cycle year codes offer 2027 for every repeating-letter and year-digit brand', () => {
+  const { appliances, electronics, waterHeaters } = api.decoderData;
+  const cases = [
+    [appliances, ['ge', 'cafe'], 'AF123456A', '1979/1991/2003/2015/2027'],
+    [appliances, ['frigidaire', 'electrolux', 'philco', 'tappan', 'kelvinator', 'gibson', 'white_westinghouse', 'white_consolidated_industries_wci'], 'BA70212345', '1997/2007/2017/2027'],
+    [appliances, ['lg'], '701KWAB1234', '2007/2017/2027'],
+    [electronics, ['lg_tv'], '701KWAB1234', '2007/2017/2027'],
+    [electronics, ['hp'], 'CNX7020BXX', '2007/2017/2027'],
+    [electronics, ['panasonic'], '7B123456', '2007/2017/2027'],
+    [electronics, ['google_pixel'], '70234ABC', '2017/2027'],
+    [waterHeaters, ['bradford_white'], 'DA12345678', '1987/2007/2027']
+  ];
+  for (const [category, ids, serial, year] of cases) {
+    for (const id of ids) assert.equal(category.decoders[id].decode(serial).year, year, id);
+  }
+});
+
+test('ASUS letters after S stay undecoded until the 2026 letter is confirmed', () => {
+  const { asus } = api.decoderData.electronics.decoders;
+  assert.equal(asus.decode('S5N0CV123456').year, '2025');
+  assert.equal(asus.decode('T1N0CV123456'), null);
 });

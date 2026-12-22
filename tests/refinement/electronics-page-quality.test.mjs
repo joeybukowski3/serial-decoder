@@ -61,7 +61,7 @@ test('narrow pages do not position model or randomized identifiers as universal 
 test('worked examples match repository-backed decoder fixtures', () => {
   const examples = new Map([
     ['apple.html', ['C02X12ABCDEF', '2019 or 2029', 'week field']],
-    ['hp.html', ['CNX7120BXX', '2007 or 2017', 'production week 12']],
+    ['hp.html', ['CNX7120BXX', '2007, 2017 or 2027', 'production week 12']],
     ['sony.html', ['XR65A90K', '2022 model-year family']],
     ['bosch.html', ['FD8605123456', '2006', 'May']],
     ['vizio.html', ['VW32L HDTV10A', 'September 2007', 'V505-J09']],

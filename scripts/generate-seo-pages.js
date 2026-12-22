@@ -3865,7 +3865,7 @@ const pages = [
     ],
     exampleSectionTitle: 'HP date-code walkthrough',
     examples: [
-      { label: 'HP serial', serial: 'CNX7120BXX', note: 'The decoder reads 7 as candidate years 2007 or 2017 and 12 as production week 12. The model family must decide which decade is plausible.' },
+      { label: 'HP serial', serial: 'CNX7120BXX', note: 'The decoder reads 7 as candidate years 2007, 2017 or 2027 and 12 as production week 12. The model family must decide which decade is plausible.' },
       { label: 'Invalid week handling', serial: 'Week outside 01-53', note: 'The decoder preserves the year-cycle clue but labels the week field invalid instead of converting it to a false month.' },
       { label: 'Product support workflow', serial: 'Serial + product number', note: 'HP recommends keeping both identifiers: the serial is device-specific, while the product number selects the exact configuration and documentation.' }
     ],
