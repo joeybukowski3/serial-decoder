@@ -145,6 +145,8 @@ function isBrandSerialLookupPage(page) {
 // Item Assist card under the decoder box on serial lookup pages (approved design board 2, medium card).
 // It links to the services page without JavaScript; script.js swaps in the Stripe link when one is set and
 // hides this card once a decoder result shows its own card. No serial or model ever goes in the link.
+const ITEM_ASSIST_CHECKOUT_OPEN = false; // Set to true and regenerate to bring the card back once Item Assist checkout is open.
+
 function renderItemAssistLookupCard(page) {
   const placement = `lookup-${page.slug.replace(/-serial-number-lookup$/, '')}`;
   const href = `https://itemassist.com/services?service=age_verification&placement=${placement}&source=decodemyitem`;
@@ -1456,7 +1458,7 @@ ${page.wordmark ? `
         </div>
       </div>
     </div>
-${isBrandSerialLookupPage(page) ? `${renderItemAssistLookupCard(page)}\n` : ''}${renderExtraSections(page.preGridSections)}
+${ITEM_ASSIST_CHECKOUT_OPEN && isBrandSerialLookupPage(page) ? `${renderItemAssistLookupCard(page)}\n` : ''}${renderExtraSections(page.preGridSections)}
 
     <!-- ═══ CONTENT SECTIONS ═══ -->
     <div class="bp-content-wrap">
