@@ -27,6 +27,7 @@ const API_EXPORTS = [
   'sanitizeDecodeResult',
   'classifyDecodeResult',
   'decodeWithLookalikeSwaps',
+  'getResultConfidence',
   'isIncompleteResult',
   'extractKenmoreModelPrefix',
   'resolveKenmoreDecoderFromPrefix',

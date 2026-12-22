@@ -123,21 +123,21 @@
         </span>
 
         <h1 class="bp-hero-title">HP Serial Number Date Code and Product ID Guide</h1>
-        <p class="bp-hero-sub">HP labels carry several identifiers with different jobs. The serial identifies one device, the product number identifies its configuration, and the supported date-code path can return a year cycle and production week without proving one exact decade.</p>
+        <p class="bp-hero-sub">Most HP serials carry a production week and the last digit of the year, right in the middle. That tells you the week exactly and the year to within ten.</p>
 
         <ol class="bp-steps">
 
           <li class="bp-step">
             <span class="bp-step-num" style="background:#c084fc20;color:#c084fc;">1</span>
-            <span>Find the label or open HP System Information or HP Support Assistant.</span>
+            <span>Read the serial from the label, or on a laptop open HP System Information or HP Support Assistant.</span>
           </li>
           <li class="bp-step">
             <span class="bp-step-num" style="background:#c084fc20;color:#c084fc;">2</span>
-            <span>Enter the serial exactly as printed and review the candidate year cycle and week.</span>
+            <span>Enter it below to get the week and the possible years.</span>
           </li>
           <li class="bp-step">
             <span class="bp-step-num" style="background:#c084fc20;color:#c084fc;">3</span>
-            <span>Use the product number and model family to resolve the decade before relying on the estimate.</span>
+            <span>Use the model's release date to pick the decade.</span>
           </li>
         </ol>
 
@@ -150,7 +150,7 @@
 
     <!-- ═══ SUPPORTING INTRO ═══ -->
     <div class="bp-intro-strip">
-      <p>This page covers HP notebooks, desktops, all-in-ones, monitors, and printers only where the serial matches the current tested rule. Keep the product number beside the serial because it is usually the better route to exact drivers, documentation, and model-family context.</p>
+      <p>The three characters that matter are 4, 5 and 6. HP uses this layout on many laptops, desktops, monitors and printers, but not on every product, so check the answer against when your model was sold.</p>
     </div>
 
     <!-- ═══ DECODER TOOL ═══ -->
@@ -192,7 +192,7 @@
                     </div>
 
                     <!-- Helper Text -->
-                    <p class="search-hint serial-helper-text" style="margin-top: 16px;">HP is preselected. Enter the full serial; character 4 is read as a repeating year digit and characters 5-6 as a week number.</p>
+                    <p class="search-hint serial-helper-text" style="margin-top: 16px;">HP is already selected. Enter the whole serial. Character 4 is the last digit of the year and characters 5 and 6 are the week.</p>
 
                     <!-- Action Button -->
                     <div class="tool-panel-action" style="margin-top: 24px;">
@@ -203,9 +203,6 @@
               </div>
             </div>
           </div>
-        </div>
-        <div class="utility-strip">
-          <span>Built for fast serial/model research.</span><span>Useful for appliance age estimates, replacement research, and claim documentation.</span><span>Results may vary by brand, model family, and available serial data.</span>
         </div>
       </div>
     </section>
@@ -270,16 +267,16 @@
         <div class="bp-section-card">
           <div class="bp-section-card-head">
             <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">manage_search</span>
-            <h2>What the supported HP rule reads</h2>
+            <h2>Reading characters 4, 5 and 6</h2>
           </div>
-          <p>For a serial with at least six characters, the current rule reads character 4 as the last digit of a candidate year and characters 5-6 as the production week. Because a single digit repeats every decade, the output can remain ambiguous. An invalid week does not become a made-up month.</p>
+          <p>Take CND8370ABC. Character 4 is 8, so the year ends in 8. Characters 5 and 6 are 37, which is mid-September. HP uses one digit for the year, so 8 fits both 2008 and 2018. If characters 5 and 6 aren't a real week number, the decoder shows the year digit only.</p>
         </div>
         <div class="bp-section-card">
           <div class="bp-section-card-head">
             <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">category</span>
-            <h2>Serial number versus product number</h2>
+            <h2>Why HP also prints a product number</h2>
           </div>
-          <p>HP states that the serial identifies the specific device, while the model or product number identifies the product configuration within a series. Use the product number to find the correct drivers and support documents; use the serial for device-specific service and warranty workflows.</p>
+          <p>The serial belongs to one machine. The product number, marked P/N or ProdID, belongs to every machine built to the same specification. Search the product number to find when that model was sold, and you'll usually know which decade is right.</p>
         </div>
       </div>
 
@@ -287,33 +284,33 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">barcode_scanner</span>
-          <h2>HP identifiers and their roles</h2>
+          <h2>What is on an HP label</h2>
         </div>
         <div class="fmt-cards-grid">
 
       <div class="fmt-card">
         <div class="fmt-card-top">
-          <span class="fmt-label">Supported HP serial date field</span>
-          <span class="conf-pill conf-estimated">~ Estimated decade; tested rule.</span>
+          <span class="fmt-label">Serial number (S/N)</span>
+          <span class="conf-pill conf-med">~ Week is firm. Decade needs the model.</span>
         </div>
-        <code class="fmt-serial">Character 4 + characters 5-6</code>
-        <p class="fmt-meaning">Character 4 supplies a repeating year digit; characters 5-6 supply a production-week number when valid.</p>
+        <code class="fmt-serial">Often 10 characters, such as CNX7120BXX</code>
+        <p class="fmt-meaning">Character 4 is the year digit and characters 5 and 6 are the week.</p>
       </div>
       <div class="fmt-card">
         <div class="fmt-card-top">
-          <span class="fmt-label">Product number / P/N</span>
-          <span class="conf-pill conf-med">~ Identification only.</span>
+          <span class="fmt-label">Product number (P/N or ProdID)</span>
+          <span class="conf-pill conf-med">~ No build date.</span>
         </div>
-        <code class="fmt-serial">Configuration-specific identifier</code>
-        <p class="fmt-meaning">Separates variants within a model series and is the best key for drivers and documentation.</p>
+        <code class="fmt-serial">Short code, often with a # and region letters</code>
+        <p class="fmt-meaning">Identifies the exact configuration. Use it for drivers, manuals and release dates.</p>
       </div>
       <div class="fmt-card">
         <div class="fmt-card-top">
-          <span class="fmt-label">Model or product name</span>
-          <span class="conf-pill conf-med">~ Context, not manufacture date.</span>
+          <span class="fmt-label">Model name</span>
+          <span class="conf-pill conf-med">~ No build date.</span>
         </div>
-        <code class="fmt-serial">Family name shown in software or on label</code>
-        <p class="fmt-meaning">Provides generation and category context but does not identify one physical unit.</p>
+        <code class="fmt-serial">Pavilion, EliteBook, LaserJet and so on</code>
+        <p class="fmt-meaning">Covers a whole family sold over many years, so it is too broad to date a machine.</p>
       </div>
         </div>
       </div>
@@ -322,7 +319,7 @@
       <div class="bp-section-card bp-full-width">
         <div class="bp-section-card-head">
           <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">terminal</span>
-          <h2>HP date-code walkthrough</h2>
+          <h2>HP serials decoded</h2>
         </div>
         <div class="ex-terminals-grid">
 
@@ -334,27 +331,27 @@
           <span class="ex-eyebrow">HP serial</span>
         </div>
         <code class="ex-serial">CNX7120BXX</code>
-        <p class="ex-note">The decoder reads 7 as candidate years 2007 or 2017 and 12 as production week 12. The model family must decide which decade is plausible.</p>
+        <p class="ex-note">7 gives 2007 or 2017, and 12 is production week 12, in late March. The model tells you which decade fits.</p>
       </div>
       <div class="ex-terminal">
         <div class="ex-terminal-bar">
           <span class="ex-dot ex-dot-red"></span>
           <span class="ex-dot ex-dot-amber"></span>
           <span class="ex-dot ex-dot-green"></span>
-          <span class="ex-eyebrow">Invalid week handling</span>
+          <span class="ex-eyebrow">HP serial</span>
         </div>
-        <code class="ex-serial">Week outside 01-53</code>
-        <p class="ex-note">The decoder preserves the year-cycle clue but labels the week field invalid instead of converting it to a false month.</p>
+        <code class="ex-serial">CND8370ABC</code>
+        <p class="ex-note">8 gives 2008 or 2018, and 37 is a week in mid-September.</p>
       </div>
       <div class="ex-terminal">
         <div class="ex-terminal-bar">
           <span class="ex-dot ex-dot-red"></span>
           <span class="ex-dot ex-dot-amber"></span>
           <span class="ex-dot ex-dot-green"></span>
-          <span class="ex-eyebrow">Product support workflow</span>
+          <span class="ex-eyebrow">Serial with no valid week</span>
         </div>
-        <code class="ex-serial">Serial + product number</code>
-        <p class="ex-note">HP recommends keeping both identifiers: the serial is device-specific, while the product number selects the exact configuration and documentation.</p>
+        <code class="ex-serial">CND8990ABC</code>
+        <p class="ex-note">There is no week 99, so the decoder gives the year digit only and says the week can't be read.</p>
       </div>
         </div>
       </div>
@@ -396,29 +393,29 @@
         <div class="bp-section-card">
           <div class="bp-section-card-head">
             <span class="material-symbols-outlined bp-section-icon" style="color:#c084fc;">troubleshoot</span>
-            <h2>Common HP interpretation mistakes</h2>
+            <h2>When an HP date looks wrong</h2>
           </div>
           <ul class="bp-check-list">
 
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Using the product name from the front bezel as though it identifies the exact configuration.</span>
+        <span>The product number was typed in place of the serial.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Choosing a decade from the year digit without checking model generation.</span>
+        <span>The week number was read as a month. Week 12 is March, not December.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Treating a week field as a calendar month.</span>
+        <span>The newer decade was assumed. An old LaserJet with a 7 is more likely 2007.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Entering a product number in the serial field.</span>
+        <span>The part was replaced. A new motherboard or base cover can carry a different serial.</span>
       </li>
       <li class="bp-check-item">
         <span class="material-symbols-outlined bp-check-icon">check_circle</span>
-        <span>Assuming every HP product line and era follows the same date-code layout.</span>
+        <span>The product is a commercial or older line that doesn't follow this layout.</span>
       </li>
           </ul>
         </div>
@@ -434,35 +431,35 @@
           <span>Can an HP serial number show an exact year?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>The supported rule returns a repeating year digit, so model generation is needed when more than one decade is plausible.</p></div>
+        <div class="bp-faq-body"><p>It shows the last digit of the year. You need the model's sale dates to know the decade.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
           <span>What is the difference between an HP serial and product number?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>The serial identifies one device. The product number identifies a configuration within a product series.</p></div>
+        <div class="bp-faq-body"><p>The serial is unique to your machine. The product number is shared by every machine with the same configuration.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Does the supported HP result include a month?</span>
+          <span>Does the HP date include a month?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>No. It uses a production-week field, not a month field.</p></div>
+        <div class="bp-faq-body"><p>It gives a week from 1 to 53. Week 1 is early January and week 27 is early July.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>Where can I find HP identifiers without reading the label?</span>
+          <span>How do I find the serial if the label is gone?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>HP System Information, HP Support Assistant, and the HP app can display identifiers for supported product types.</p></div>
+        <div class="bp-faq-body"><p>On a working Windows computer, open HP System Information or HP Support Assistant. HP printers can usually print a status page that shows it.</p></div>
       </details>
       <details class="bp-faq-item">
         <summary class="bp-faq-summary">
-          <span>What if the HP rule does not match?</span>
+          <span>What if the HP serial doesn't decode?</span>
           <span class="material-symbols-outlined bp-faq-icon">expand_more</span>
         </summary>
-        <div class="bp-faq-body"><p>Keep the result unresolved and use the product number or Smart Lookup; do not force another brand or product-line rule.</p></div>
+        <div class="bp-faq-body"><p>Search the product number in Smart Lookup to find when the model was sold.</p></div>
       </details>
           </div>
         </div>
@@ -503,8 +500,8 @@
       <!-- Bottom CTA -->
       <div class="bp-cta-card">
         <span class="material-symbols-outlined" style="font-size:40px;color:#c084fc;margin-bottom:12px;">description</span>
-        <h2>Need to resolve the HP decade?</h2>
-        <p>Add the product number and model family in Smart Lookup when the serial year digit maps to more than one decade.</p>
+        <h2>Stuck between two decades?</h2>
+        <p>Search the HP product number in Smart Lookup. When the model was sold usually settles it.</p>
         <div class="bp-cta-row">
           <a href="#decoder-tool" class="bp-cta-btn" style="background:#c084fc;color:#00382d;">
             <span class="material-symbols-outlined" style="font-size:16px;">bolt</span> Decode a Serial
@@ -694,9 +691,9 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.decodemyitem.com/hp#webpage","name":"HP Serial Number Date Code and Product ID Guide","description":"Read the supported HP year-digit and production-week fields, distinguish product numbers from serial numbers, and verify ambiguous decade results with model context.","url":"https://www.decodemyitem.com/hp","isPartOf":{"@type":"WebSite","@id":"https://www.decodemyitem.com/#website","name":"Decode My Item","url":"https://www.decodemyitem.com"},"about":{"@type":"Thing","name":"HP Serial Number Date Code and Product ID Guide"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://www.decodemyitem.com/hp#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.decodemyitem.com"},{"@type":"ListItem","position":2,"name":"HP Serial Number Date Code and Product ID Guide","item":"https://www.decodemyitem.com/hp"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://www.decodemyitem.com/hp#app","name":"Decode My Item Serial Number Decoder","url":"https://www.decodemyitem.com/hp","description":"HP is preselected. Enter the full serial; character 4 is read as a repeating year digit and characters 5-6 as a week number.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.decodemyitem.com/hp#faq","mainEntity":[{"@type":"Question","name":"Can an HP serial number show an exact year?","acceptedAnswer":{"@type":"Answer","text":"The supported rule returns a repeating year digit, so model generation is needed when more than one decade is plausible."}},{"@type":"Question","name":"What is the difference between an HP serial and product number?","acceptedAnswer":{"@type":"Answer","text":"The serial identifies one device. The product number identifies a configuration within a product series."}},{"@type":"Question","name":"Does the supported HP result include a month?","acceptedAnswer":{"@type":"Answer","text":"No. It uses a production-week field, not a month field."}},{"@type":"Question","name":"Where can I find HP identifiers without reading the label?","acceptedAnswer":{"@type":"Answer","text":"HP System Information, HP Support Assistant, and the HP app can display identifiers for supported product types."}},{"@type":"Question","name":"What if the HP rule does not match?","acceptedAnswer":{"@type":"Answer","text":"Keep the result unresolved and use the product number or Smart Lookup; do not force another brand or product-line rule."}}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","@id":"https://www.decodemyitem.com/hp#howto","name":"HP Serial Number Date Code and Product ID Guide","description":"Find the label or open HP System Information or HP Support Assistant. Enter the serial exactly as printed and review the candidate year cycle and week. Use the product number and model family to resolve the decade before relying on the estimate.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Find the label or open HP System Information or HP Support Assistant."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Enter the serial exactly as printed and review the candidate year cycle and week."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Use the product number and model family to resolve the decade before relying on the estimate."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","@id":"https://www.decodemyitem.com/hp#app","name":"Decode My Item Serial Number Decoder","url":"https://www.decodemyitem.com/hp","description":"HP is already selected. Enter the whole serial. Character 4 is the last digit of the year and characters 5 and 6 are the week.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://www.decodemyitem.com/hp#faq","mainEntity":[{"@type":"Question","name":"Can an HP serial number show an exact year?","acceptedAnswer":{"@type":"Answer","text":"It shows the last digit of the year. You need the model's sale dates to know the decade."}},{"@type":"Question","name":"What is the difference between an HP serial and product number?","acceptedAnswer":{"@type":"Answer","text":"The serial is unique to your machine. The product number is shared by every machine with the same configuration."}},{"@type":"Question","name":"Does the HP date include a month?","acceptedAnswer":{"@type":"Answer","text":"It gives a week from 1 to 53. Week 1 is early January and week 27 is early July."}},{"@type":"Question","name":"How do I find the serial if the label is gone?","acceptedAnswer":{"@type":"Answer","text":"On a working Windows computer, open HP System Information or HP Support Assistant. HP printers can usually print a status page that shows it."}},{"@type":"Question","name":"What if the HP serial doesn't decode?","acceptedAnswer":{"@type":"Answer","text":"Search the product number in Smart Lookup to find when the model was sold."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","@id":"https://www.decodemyitem.com/hp#howto","name":"HP Serial Number Date Code and Product ID Guide","description":"Read the serial from the label, or on a laptop open HP System Information or HP Support Assistant. Enter it below to get the week and the possible years. Use the model's release date to pick the decade.","step":[{"@type":"HowToStep","position":1,"name":"Step 1","text":"Read the serial from the label, or on a laptop open HP System Information or HP Support Assistant."},{"@type":"HowToStep","position":2,"name":"Step 2","text":"Enter it below to get the week and the possible years."},{"@type":"HowToStep","position":3,"name":"Step 3","text":"Use the model's release date to pick the decade."}]}</script>
 <script type="module" src="/rcv-acv-linkout.js"></script>
 </body>
 </html>

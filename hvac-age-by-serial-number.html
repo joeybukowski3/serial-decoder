@@ -99,19 +99,19 @@
       <div class="tool-hero">
         <div class="tool-badge">HVAC age lookup</div>
         <h1>HVAC Age by Serial Number</h1>
-        <p>Use this HVAC age by serial number page when you need a quick manufacture date estimate from the equipment rating plate. The decoder below handles the brand-specific date logic for common residential HVAC platforms.</p>
+        <p>Every major HVAC brand prints the build date inside the serial number, but each one puts it in a different place. Choose the brand below, enter the serial from the rating plate, and you'll get the year and the week or month.</p>
         <div class="how-steps">
-          <div class="how-step"><span class="how-step-num">1</span> Select the right category</div>
-          <div class="how-step"><span class="how-step-num">2</span> Enter the serial number exactly</div>
-          <div class="how-step"><span class="how-step-num">3</span> Decode for an instant date estimate</div>
+          <div class="how-step"><span class="how-step-num">1</span> Pick the brand on the unit</div>
+          <div class="how-step"><span class="how-step-num">2</span> Type the serial from the plate</div>
+          <div class="how-step"><span class="how-step-num">3</span> Read the year and week</div>
         </div>
       </div>
     </section>
 
     <section class="section seo-copy-section">
       <div class="seo-copy-wrap">
-        <p>Use this HVAC age by serial number page when you need a quick manufacture date estimate from the equipment rating plate.</p>
-        <p>The decoder below handles the brand-specific date logic for common residential HVAC platforms.</p>
+        <p>The same digits mean different things on different brands. A serial that starts with 1403 is March 2014 on a Goodman, week 3 of 2014 on a Trane, and week 14 of 2003 on a Carrier. That's why the decoder asks for the brand first.</p>
+        <p>HVAC years are easier than appliance years, because most brands use two digits for the year. You rarely have to choose between decades.</p>
         <div class="inline-link-row">
           <a href="/smart-lookup">Smart Lookup</a>
           <a href="/appliances">Appliances</a><a href="/hvac">HVAC</a><a href="/electronics">Electronics</a>
@@ -228,9 +228,12 @@
 
     <section class="section seo-section-grid">
       <div class="seo-card">
-        <h2>How to Read HVAC Serial Numbers</h2>
-        <p>Identify the HVAC brand first, then enter the entire serial number exactly as shown on the data plate.</p>
-        <p>The age result depends on brand-specific formatting, so the same character pattern can mean different dates on different equipment.</p>
+        <h2>Where Each Brand Hides the Date</h2>
+        <p><strong>Carrier, Bryant and Payne:</strong> week, then year. 3812E12345 is week 38 of 2012.</p>
+        <p><strong>Goodman and Amana:</strong> year, then month. 1408123456 is August 2014.</p>
+        <p><strong>Trane and American Standard:</strong> year, then week, from 2010 on. 14363ABC2F is week 36 of 2014.</p>
+        <p><strong>Rheem and Ruud:</strong> a letter, then week and year. F151812345 is week 15 of 2018.</p>
+        <p><strong>Lennox:</strong> digits 3 and 4 are the year and the letter after them is the month. 5808K12345 is October 2008.</p>
       </div>
       <div class="seo-card">
         <h2>Where to Find the Serial Number</h2>
@@ -238,24 +241,24 @@
         <p>Take a clear photo of the plate before typing the serial so letters and zeros are not confused.</p>
       </div>
       <div class="seo-card">
-        <h2>Example Serial Number Breakdown</h2>
-        <p>Example: `2419A12345` may indicate week 24 of 2019 on one HVAC brand, but not on another.</p>
-        <p>That is why brand selection and a live decode are the safest way to estimate HVAC age.</p>
+        <h2>When a Serial Won't Decode</h2>
+        <p>Older units often used systems that aren't covered here. Trane also changed its layout in 2002 and again in 2010.</p>
+        <p>If the first try fails, check that you copied the serial and not the model number, then check for a 0 read as an O or an 8 read as a B.</p>
       </div>
       <div class="seo-card faq-card">
         <h2>FAQ</h2>
         <div class="faq-list">
           <div class="faq-item">
-            <h3>How do I tell how old my HVAC system is?</h3>
-            <p>Use the serial number from the rating plate and decode it with the correct brand selected.</p>
+            <h3>How accurate is an HVAC serial date?</h3>
+            <p>For the brands here it gives the week or month the unit was built. It may have been installed several months later.</p>
           </div>
           <div class="faq-item">
-            <h3>Can I do HVAC age lookup without the plate?</h3>
-            <p>Smart Lookup can help with fallback research, but the rating plate serial is the strongest source.</p>
+            <h3>Do furnaces and air conditioners use the same code?</h3>
+            <p>Within one brand, usually yes. Carrier uses the same week and year layout on its furnaces, air handlers and outdoor units.</p>
           </div>
           <div class="faq-item">
-            <h3>Does this help with condensers, furnaces, and air handlers?</h3>
-            <p>Yes. The workflow is intended for the main residential HVAC equipment categories.</p>
+            <h3>Should I use the indoor or outdoor unit?</h3>
+            <p>Check both. They're often replaced at different times, so one house can have two dates.</p>
           </div>
         </div>
       </div>
@@ -437,7 +440,7 @@
   <script defer src="smart-lookup-bundle.js"></script>
   <script defer src="script.js"></script>
   <script defer src="/serial-refinement-controller.js"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I tell how old my HVAC system is?","acceptedAnswer":{"@type":"Answer","text":"Use the serial number from the rating plate and decode it with the correct brand selected."}},{"@type":"Question","name":"Can I do HVAC age lookup without the plate?","acceptedAnswer":{"@type":"Answer","text":"Smart Lookup can help with fallback research, but the rating plate serial is the strongest source."}},{"@type":"Question","name":"Does this help with condensers, furnaces, and air handlers?","acceptedAnswer":{"@type":"Answer","text":"Yes. The workflow is intended for the main residential HVAC equipment categories."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is an HVAC serial date?","acceptedAnswer":{"@type":"Answer","text":"For the brands here it gives the week or month the unit was built. It may have been installed several months later."}},{"@type":"Question","name":"Do furnaces and air conditioners use the same code?","acceptedAnswer":{"@type":"Answer","text":"Within one brand, usually yes. Carrier uses the same week and year layout on its furnaces, air handlers and outdoor units."}},{"@type":"Question","name":"Should I use the indoor or outdoor unit?","acceptedAnswer":{"@type":"Answer","text":"Check both. They're often replaced at different times, so one house can have two dates."}}]}</script>
   <script defer src="responsive-navigation.js"></script>
 <script type="module" src="/rcv-acv-linkout.js"></script>
 </body>

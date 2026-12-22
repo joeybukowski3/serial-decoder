@@ -103,6 +103,7 @@
       }
       render(data, candidates[0]);
       if (window.lastSerialResolutionState) window.lastSerialResolutionState.refinementResponse = data;
+      if (typeof window.updateResultConfidence === 'function') window.updateResultConfidence();
       return data;
     }).catch(function (error) {
       if (localSequence === sequence && error && error.name !== 'AbortError') {
