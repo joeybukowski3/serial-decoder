@@ -2176,7 +2176,7 @@ const pages = [
       { label: 'Bosch, Thermador, Gaggenau', pattern: 'Example: FD9203', meaning: '92 plus 1920 is 2012, and 03 is March. From 2020 on, the year digits restart at 00.', confidence: 'Exact month and year.' },
       { label: 'Whirlpool, KitchenAid, Maytag', pattern: 'Example: F64512345', meaning: '6 is 2016 and 45 is the week, in early November.', confidence: 'Codes repeat after 30 years.' },
       { label: 'GE', pattern: 'Example: HV512345', meaning: 'H is May. V is 2023, 2011 or 1999.', confidence: 'Codes repeat every 12 years.' },
-      { label: 'Frigidaire', pattern: 'Example: TH74212345', meaning: 'The first digit, 7, is 2017 or 2007, and 42 is the week, in October.', confidence: 'Codes repeat every 10 years.' },
+      { label: 'Frigidaire', pattern: 'Example: TH74212345', meaning: 'The first digit, 7, is 2027, 2017 or 2007, and 42 is the week, in October.', confidence: 'Codes repeat every 10 years.' },
       { label: 'Samsung and LG', pattern: 'Brand-specific', meaning: 'Samsung hides a year and month character mid-serial. LG opens with the year digit and month.', confidence: 'Month is firm. Year may repeat.' }
     ],
     exampleSectionTitle: 'Two dishwashers, decoded',
@@ -2267,7 +2267,7 @@ const pages = [
     formats: [
       { label: 'Whirlpool, KitchenAid, Maytag', pattern: 'Example: XD94512345', meaning: 'On 10 characters the year is the 3rd. 9 is 2019 and 45 is the week.', confidence: 'Codes repeat after 30 years.' },
       { label: 'GE, Hotpoint, Café', pattern: 'Example: DL712345', meaning: 'D is February. L is 2018, 2006 or 1994.', confidence: 'Codes repeat every 12 years.' },
-      { label: 'Frigidaire and Electrolux', pattern: 'Example: VF71812345', meaning: 'After the factory letters, 7 is 2017 or 2007, and 18 is the week.', confidence: 'Codes repeat every 10 years.' },
+      { label: 'Frigidaire and Electrolux', pattern: 'Example: VF71812345', meaning: 'After the factory letters, 7 is 2027, 2017 or 2007, and 18 is the week.', confidence: 'Codes repeat every 10 years.' },
       { label: 'Samsung', pattern: 'Example: 0A1B4ACK900321Z', meaning: 'The 8th character, K, is 2018 and the 9th, 9, is September.', confidence: 'Codes repeat every 20 years.' },
       { label: 'LG', pattern: 'Example: 002KWAB12345', meaning: '0 is 2020 or 2010, and 02 is February.', confidence: 'Codes repeat every 10 years.' }
     ],
@@ -3934,7 +3934,7 @@ const pages = [
     ],
     exampleSectionTitle: 'HP serials decoded',
     examples: [
-      { label: 'HP serial', serial: 'CNX7120BXX', note: '7 gives 2007 or 2017, and 12 is production week 12, in late March. The model tells you which decade fits.' },
+      { label: 'HP serial', serial: 'CNX7120BXX', note: '7 gives 2007, 2017 or 2027, and 12 is production week 12, in late March. The model tells you which decade fits.' },
       { label: 'HP serial', serial: 'CND8370ABC', note: '8 gives 2008 or 2018, and 37 is a week in mid-September.' },
       { label: 'Serial with no valid week', serial: 'CND8990ABC', note: 'There is no week 99, so the decoder gives the year digit only and says the week can\'t be read.' }
     ],
