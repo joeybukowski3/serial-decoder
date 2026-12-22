@@ -717,6 +717,8 @@
       --ink-soft: #46566b;
       --line: #d9e1ea;
       --teal-ink: #08705e;
+      --card-tint: #f1f6fa;
+      --card-mint: #edfaf6;
     }
     .home-hero { padding: 52px 24px 30px; }
     .home-hero h1 {
@@ -750,12 +752,12 @@
       border-radius: 18px;
       box-shadow: 0 18px 44px rgba(2, 6, 23, 0.42);
     }
-    .tool-card-head { padding: 24px 28px 18px; }
+    .tool-card-head { padding: 22px 28px 18px; background: var(--card-tint); }
     .tool-card-head h2 { margin: 0 0 4px; font-size: 1.3rem; color: var(--ink); }
     .tool-card-head p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
     .home-tools-grid .search-tabs {
       padding: 0 28px;
-      background: #ffffff;
+      background: var(--card-tint);
       border-bottom: 1px solid var(--line);
     }
     .home-tools-grid .search-tab.cat-tab {
@@ -769,11 +771,11 @@
       color: var(--ink-soft);
       border-bottom-width: 3px;
     }
-    .home-tools-grid .search-tab.cat-tab:hover { color: var(--ink); background: #f3f7fa; }
+    .home-tools-grid .search-tab.cat-tab:hover { color: var(--ink); background: #e4edf4; }
     .home-tools-grid .search-tab.cat-tab.active {
       color: var(--teal-ink);
       border-bottom-color: #0fb899;
-      background: #edfaf6;
+      background: #ffffff;
     }
     .home-tools-grid .search-tab.cat-tab:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: -3px; }
     /* Fixed box so the icon name never shows as text while the icon font loads */
@@ -810,11 +812,27 @@
       border-color: #0fa58a;
       box-shadow: 0 0 0 3px rgba(15, 184, 153, 0.22);
     }
+    /* Every field is the same height, including the ones script.js adds for some brands */
+    .home-tools-grid .search-input,
+    .home-tools-grid .search-select,
+    .home-tools-grid .form-input,
+    .home-tools-grid .form-select { height: 50px; margin-top: 0; margin-bottom: 10px; }
+    .home-tools-grid .home-tool-row .search-input { margin-bottom: 0; }
+    /* Both cards share the same rows, so their fields start on the same line */
+    @supports (grid-template-rows: subgrid) {
+      @media (min-width: 861px) {
+        .home-tools-grid { grid-template-rows: auto auto 1fr; row-gap: 0; }
+        .decoder-card-shell { display: contents; }
+        .home-tools-grid .search-box { display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; height: auto; }
+        .smart-card .tool-card-head { grid-row: 1 / span 2; border-bottom: 1px solid var(--line); }
+      }
+    }
     .home-tools-grid .search-hint,
     .home-tools-grid .search-link,
     .home-tools-grid .era-note,
     .home-tools-grid .guided-search-note { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
     .home-tools-grid .search-link { text-align: left; }
+    .home-tools-grid .model-group .search-hint { margin-bottom: 10px; }
     .home-tools-grid .search-link a { font-weight: 600; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
     .home-tools-grid .power-btn { width: 100%; height: 54px; gap: 8px; font-size: 16px; }
     .home-tools-grid .power-btn.btn-primary {
@@ -838,6 +856,118 @@
     .home-tools-grid .serial-quick-value { color: var(--ink); }
     .home-tools-grid .serial-quick-link { color: var(--teal-ink); }
 
+    /* Results: light cards. result-shell.css keeps its dark colors for the other pages. */
+    /* :is(…, #ageResults) gives these rules enough weight to beat its #ageResults rules. */
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) {
+      --rs-navy: #ffffff;
+      --rs-navy-mid: var(--card-tint);
+      --rs-card-bg: #ffffff;
+      --rs-border: var(--line);
+      --rs-teal: var(--teal-ink);
+      --rs-amber: #8a4b08;
+      --rs-purple: #5a3db0;
+      --rs-text: var(--ink);
+      --rs-text-mid: var(--ink-soft);
+      --rs-text-dim: #56667a;
+      border: 0 !important;
+      border-radius: 18px !important;
+      background: #ffffff !important;
+      box-shadow: 0 18px 44px rgba(2, 6, 23, 0.42) !important;
+    }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-header {
+      padding: 18px 28px !important;
+      background: var(--card-tint) !important;
+      border-bottom-color: var(--line) !important;
+    }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-header h3 {
+      font-size: 1.3rem !important;
+      letter-spacing: -0.5px;
+      text-transform: none;
+      color: var(--ink) !important;
+    }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-header h3::before { content: none; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .brand-logo-wrap,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .brand-logo-wrap * { color: var(--ink) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-body { padding: 24px 28px; background: #ffffff !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-footer { padding: 18px 28px; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .sl-top-summary-layer { margin: 0; padding: 0 !important; border: 0; background: none; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-search-summary { background: var(--card-tint); border-color: var(--line); }
+    body[data-page-kind="home"] #serialResults .rs-search-summary,
+    body[data-page-kind="home"] #serialResults .rs-primary-row { margin-bottom: 0; }
+    body[data-page-kind="home"] #smart-lookup-results .rs-search-summary,
+    body[data-page-kind="home"] #smart-lookup-results .rs-primary-row { margin-bottom: 16px; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-notice,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-evidence-unavailable,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-evidence-unavailable p { color: #3f2a80 !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-confidence-badge--low,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rs-confidence-badge--conflict,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .serial-refinement-confidence--low { color: #a61b1b !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .narrow-date-fields .form-input { border-color: #8696aa !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .narrow-date-fields .form-input::placeholder { color: #5f7085; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .decode-btn { background: #14d3ac !important; color: #04251e !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .decode-again-btn { font-size: 14px; font-weight: 700; border-radius: 10px; box-shadow: none !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .decode-again-btn.btn-teal { border-color: #8696aa !important; color: var(--ink) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .copy-btn,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .error-btn { font-size: 14px; border-radius: 10px; border-color: #8696aa !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card {
+      padding: 20px;
+      border: 1px solid #c5e8de;
+      border-radius: 14px;
+      background: var(--card-mint);
+    }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card .rcv-acv-sidebar-title { color: var(--teal-ink) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card .rcv-acv-sidebar-body { color: var(--ink-soft) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card .rcv-acv-sidebar-cta { background: #14d3ac; box-shadow: none; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .rcv-acv-sidebar-card .rcv-acv-sidebar-cta:focus-visible { outline-color: var(--ink); }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-title,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-price strong { color: var(--ink) !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-eyebrow,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-icon { color: #8a4b08 !important; }
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-stripe,
+    body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .ia-upsell-card .ia-upsell-trust { color: var(--ink-soft) !important; }
+
+    /* Smart Lookup results carry their own dark colors, so each part is set here */
+    body[data-page-kind="home"] #smart-lookup-results .rs-primary-card { background: var(--card-tint) !important; border-color: var(--line) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-context-primary {
+      background: #ffffff !important;
+      border-color: var(--line) !important;
+      box-shadow: inset 3px 0 0 #0fb899;
+    }
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-identity,
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-specs,
+    body[data-page-kind="home"] #smart-lookup-results .determination-details,
+    body[data-page-kind="home"] #smart-lookup-results .result-row { border-color: var(--line) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-identity h3,
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-context-value,
+    body[data-page-kind="home"] #smart-lookup-results .rs-search-summary-value,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-best-result .smart-lookup-best-product strong,
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-variants strong,
+    body[data-page-kind="home"] #smart-lookup-results .info-block strong,
+    body[data-page-kind="home"] #smart-lookup-results .smart-replacement-result h3 { color: var(--ink) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .rs-search-summary-label,
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-identity .smart-lookup-source-note,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-canonical-note,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-precision-note,
+    body[data-page-kind="home"] #smart-lookup-results .smart-result-specs .result-label,
+    body[data-page-kind="home"] #smart-lookup-results .info-block p,
+    body[data-page-kind="home"] #smart-lookup-results .info-block li,
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-variants li,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-refinement li,
+    body[data-page-kind="home"] #smart-lookup-results .determination-details summary,
+    body[data-page-kind="home"] #smart-lookup-results .determination-details li,
+    body[data-page-kind="home"] #smart-lookup-results .smart-replacement-result p,
+    body[data-page-kind="home"] #smart-lookup-results .smart-replacement-result li { color: var(--ink-soft) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .info-block,
+    body[data-page-kind="home"] #smart-lookup-results .smart-year-variants,
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-refinement,
+    body[data-page-kind="home"] #smart-lookup-results .smart-replacement-result [class^="lkq-"]:is(div, section, article) {
+      background: #ffffff !important;
+      border-color: var(--line) !important;
+      color: var(--ink-soft) !important;
+    }
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-edit-link { background: #ffffff; border-color: #8696aa; color: var(--ink) !important; }
+    body[data-page-kind="home"] #smart-lookup-results .smart-lookup-edit-link:hover { background: var(--card-tint); }
+
     /* Trust strip closes the dark top */
     .trust-bar { gap: 14px 40px; padding: 20px 24px; background: #111d35; border-color: rgba(255, 255, 255, 0.1); }
     .trust-item { font-size: 14px; color: #c9d6ea; }
@@ -849,7 +979,7 @@
     .home-band--white { background: #ffffff; }
     .home-band--gray { background: #edf2f7; }
     .home-band-inner { max-width: var(--page-width); margin: 0 auto; }
-    .home-band h2 { margin-bottom: 10px; font-size: clamp(1.5rem, 2.8vw, 2.1rem); color: var(--ink); }
+    .home-band h2 { margin-bottom: 8px; font-size: clamp(1.5rem, 2.8vw, 2.1rem); color: var(--ink); }
     .home-band p { color: var(--ink-soft); }
     .home-band-intro { max-width: 720px; }
 
@@ -857,11 +987,11 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
-      margin: 36px 0 0;
+      margin: 24px 0 0;
       padding: 0;
       list-style: none;
     }
-    .home-steps li { padding: 26px 24px; background: #ffffff; border: 1px solid var(--line); border-radius: 16px; }
+    .home-steps li { padding: 24px; background: var(--card-mint); border: 1px solid #c5e8de; border-radius: 16px; }
     .home-step-number {
       display: inline-flex;
       align-items: center;
@@ -878,12 +1008,13 @@
     .home-steps h3 { margin-bottom: 6px; font-size: 1.1rem; color: var(--ink); }
     .home-steps a { font-weight: 600; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
 
-    .editorial-trust { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
+    .editorial-trust { margin-top: 24px; padding: 28px 24px; background: var(--card-tint); border: 1px solid var(--line); border-radius: 16px; }
     .editorial-trust h3 { margin-bottom: 14px; font-size: 1.3rem; color: var(--ink); }
     .editorial-trust-copy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; }
     .editorial-trust-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
     .editorial-trust-links a {
       padding: 10px 16px;
+      background: #ffffff;
       border: 1px solid #8696aa;
       border-radius: 10px;
       font-size: 14px;
@@ -896,11 +1027,13 @@
     /* Brand directory */
     .brand-group {
       display: grid;
-      grid-template-columns: 190px minmax(0, 1fr);
+      grid-template-columns: 170px minmax(0, 1fr);
       gap: 24px;
-      margin-top: 32px;
-      padding-top: 32px;
-      border-top: 1px solid #cbd5e1;
+      margin-top: 24px;
+      padding: 24px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
     }
     .brand-group h3 { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding-top: 4px; font-size: 1.1rem; line-height: 1.3; color: var(--ink); }
     .brand-group h3 .home-icon { color: var(--teal-ink); }
@@ -910,20 +1043,26 @@
       align-content: start;
       gap: 4px;
       padding: 16px 18px;
-      background: #ffffff;
+      background: var(--card-tint);
       border: 1px solid var(--line);
       border-radius: 12px;
-      box-shadow: 0 1px 3px rgba(15, 27, 45, 0.06);
       transition: border-color 0.15s, box-shadow 0.15s;
     }
     .brand-row:hover { border-color: #0fa58a; box-shadow: 0 6px 18px rgba(15, 27, 45, 0.12); opacity: 1; }
     .brand-row-name { font-size: 16px; font-weight: 700; color: var(--ink); }
     .brand-row:hover .brand-row-name { color: var(--teal-ink); }
     .brand-row-desc { font-size: 13px; line-height: 1.4; color: var(--ink-soft); }
-    .brand-more { display: inline-block; margin-top: 36px; padding: 14px 24px; border-radius: 12px; background: var(--ink); font-size: 15px; font-weight: 700; color: #ffffff; }
+    .brand-more { display: inline-block; margin-top: 24px; padding: 14px 24px; border-radius: 12px; background: var(--ink); font-size: 15px; font-weight: 700; color: #ffffff; }
     .brand-more:hover { background: #1f3350; opacity: 1; }
 
-    /* Footer: same width as the page, lighter links */
+    /* Header and footer line up with the page content */
+    @media (min-width: 601px) {
+      body[data-page-kind="home"] > nav { padding: 0 max(24px, calc((100% - var(--page-width)) / 2)); }
+      body[data-page-kind="home"] .footer-sitemap { padding-right: 24px; padding-left: 24px; }
+    }
+    @media (min-width: 1081px) {
+      body[data-page-kind="home"] .nav-dropdown-panel { right: max(24px, calc((100% - var(--page-width)) / 2)); left: max(24px, calc((100% - var(--page-width)) / 2)); }
+    }
     body[data-page-kind="home"] .footer-sitemap-grid,
     body[data-page-kind="home"] .footer-bottom { max-width: var(--page-width); }
     body[data-page-kind="home"] .footer-col ul li a,
@@ -948,7 +1087,14 @@
       .home-tools-grid .search-tabs { gap: 0; padding: 0 6px; }
       .home-tools-grid .search-tab.cat-tab { flex-direction: column; gap: 5px; padding: 10px 2px; border-radius: 0; font-size: 11px; }
       .home-tools-grid .search-panel { padding: 18px 18px 20px; }
-      .trust-bar { display: grid; justify-content: start; gap: 12px; padding: 20px 24px; }
+      .trust-bar { display: grid; justify-content: start; gap: 12px; padding: 20px 16px; }
+      body[data-page-kind="home"] .footer-sitemap { padding-right: 16px; padding-left: 16px; text-align: left; }
+      body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-header,
+      body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-body,
+      body[data-page-kind="home"] .results-card:is(.results-card, #ageResults) .results-footer { padding-right: 18px !important; padding-left: 18px !important; }
+      .brand-group { padding: 18px; }
+      .editorial-trust { padding: 22px 18px; }
+      .home-steps li { padding: 20px 18px; }
       .home-band { padding: 48px 16px; }
       .home-steps { gap: 14px; margin-top: 26px; }
       .brand-list { gap: 10px; }
@@ -1103,17 +1249,17 @@
       </div>
       </div>
 
-      <div class="search-box">
+      <div class="search-box smart-card">
         <div class="tool-card-head">
           <h2>Smart Lookup</h2>
-          <p>AI-powered research for when the label is missing or hard to read.</p>
+          <p>Use this when the label is missing or hard to read. AI-powered research estimates the age from a model number or description.</p>
         </div>
 
         <div class="search-panel" id="panel-smart">
           <label class="sr-only" for="smart-lookup-input">Model Number or Description</label>
           <input type="text" id="smart-lookup-input" class="search-input"
                  placeholder="e.g., LG WM4000HWA or LG washer">
-          <p class="search-hint">Enter a model number or item description. Works for appliances, HVAC, electronics, generators, commercial equipment, and more.</p>
+          <p class="search-hint">Works for appliances, HVAC, electronics, generators, commercial equipment, and more.</p>
           <p class="search-link" style="margin-top:10px;">Have a serial number? <a href="#decoder-tool">Use the decoder</a></p>
           <div class="tool-panel-action">
             <button class="power-btn smart-submit" type="button" data-smart-lookup-submit="1">Search</button>
@@ -1136,7 +1282,7 @@
   <!-- Serial Decode Results -->
   <div id="serialResults" class="results-card hidden">
     <div class="results-header">
-      <h3>📊 Decoded Results</h3>
+      <h3>Decoded Results</h3>
       <div class="brand-logo-wrap" id="serialBrandLogo"></div>
     </div>
     <div class="results-body">
