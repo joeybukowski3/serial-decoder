@@ -181,24 +181,37 @@
       <li><span class="step-num">1</span><span>The user selects the brand and enters the full serial number as shown on the product label.</span></li>
       <li><span class="step-num">2</span><span>The decoder applies the brand's documented format rules to extract the manufacture date.</span></li>
       <li><span class="step-num">3</span><span>The result is returned immediately — no external API calls are made for the serial decode path.</span></li>
-      <li><span class="step-num">4</span><span>A confidence level is assigned based on whether the result is a single unambiguous year or a dual-decade result (see below).</span></li>
+      <li><span class="step-num">4</span><span>The result shows a confidence level based on what supports the year (see below).</span></li>
     </ol>
 
     <hr class="divider">
 
-    <h2>Confidence Levels</h2>
+    <h2 id="confidence-levels">Confidence Levels</h2>
+    <p>Each decoded year on a results page carries one of these labels.</p>
     <div class="confidence-table">
       <div class="confidence-row">
         <span class="conf-badge high">High</span>
-        <p class="conf-desc">The serial number returned a single, unambiguous manufacture year with no decade ambiguity.</p>
+        <p class="conf-desc">The serial number decodes to a single manufacture year.</p>
       </div>
       <div class="confidence-row">
         <span class="conf-badge medium">Medium</span>
-        <p class="conf-desc">The brand's serial format reuses year codes on a repeating cycle (commonly 20–30 years), resulting in two possible valid years. Physical inspection or supporting documentation is needed to confirm the correct decade.</p>
+        <p class="conf-desc">The year depends on more than the serial code. For example, the serial fits several years and the model's production years leave only one, or one character had to be read as a look-alike (such as the letter O for a zero).</p>
       </div>
       <div class="confidence-row">
         <span class="conf-badge low">Low</span>
-        <p class="conf-desc">The serial number could not be decoded, or the brand (e.g., Kenmore) sources from multiple OEM manufacturers with different format rules. Additional information is required.</p>
+        <p class="conf-desc">The year comes from the model number, not the serial. It shows the model year, so the unit may have been built somewhat earlier or later.</p>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-badge medium">Best estimate</span>
+        <p class="conf-desc">The serial fits several years and the model points to one of them as the most likely. The other years are still possible, and the label shows how strong the evidence is.</p>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-badge low">Not confirmed</span>
+        <p class="conf-desc">The serial fits several years and nothing yet narrows them down. Adding the full model number may help.</p>
+      </div>
+      <div class="confidence-row">
+        <span class="conf-badge low">Conflicting</span>
+        <p class="conf-desc">The serial date and the model's known production years do not agree. Check both numbers against the label.</p>
       </div>
     </div>
 
@@ -225,7 +238,7 @@
     </div>
 
     <div class="caveat-block">
-      <strong>Important:</strong> Some manufacturers reuse serial year codes on repeating cycles. Always corroborate a Medium or Low confidence result with physical condition, purchase records, or installation documentation before using it in a formal claim determination.
+      <strong>Important:</strong> Some manufacturers reuse serial year codes on repeating cycles. Always corroborate any result below High confidence with physical condition, purchase records, or installation documentation before using it in a formal claim determination.
     </div>
 
     <hr class="divider">

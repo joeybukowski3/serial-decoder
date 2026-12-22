@@ -350,6 +350,8 @@
     if (!eyebrow || !main) return;
     var notice = hero.querySelector('.rs-notice');
     if (notice) notice.classList.add('hidden');
+    var confidence = hero.querySelector('#resultConfidence');
+    if (confidence) confidence.innerHTML = '';
     eyebrow.textContent = 'Refining Result';
     main.classList.add('rs-years--loading');
     main.setAttribute('role', 'status');
