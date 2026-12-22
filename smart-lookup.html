@@ -17,22 +17,8 @@
   <link rel="stylesheet" href="mobile-smart-lookup.css">
   <link rel="stylesheet" href="smart-lookup-decoder-cta.css">
   <link rel="stylesheet" href="rcv-acv-linkout.css">
+  <link rel="stylesheet" href="light-theme.css?v=1">
   <style>
-    .lookup-box {
-      max-width: 640px;
-      margin: 0 auto;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 28px 24px;
-    }
-    .lookup-box .section-label { margin-bottom: 16px; }
-    .tips { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 16px; max-width: 640px; margin-left: auto; margin-right: auto; }
-    .tip-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
-    .tip-icon { font-size: 22px; margin-bottom: 8px; }
-    .tip-title { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
-    .tip-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
-    
     .hidden { display: none !important; }
     
     @keyframes loading {
@@ -118,17 +104,15 @@
 </section>
 
 <!-- LOOKUP TOOL -->
-<section class="section" style="padding-top:32px;">
+<section class="section lookup-section">
   <div class="lookup-box">
-    <span class="section-label">&#10024; Smart Lookup</span>
-
     <label for="smart-lookup-input">Model Number or Description</label>
     <input type="text" id="smart-lookup-input" placeholder="e.g. 24ACC636A003, 50-gallon water heater..." />
 
     <label for="lookup-notes">Additional Notes (optional)</label>
     <textarea id="lookup-notes" placeholder="Any other details &mdash; color, size, features, where it was installed..."></textarea>
 
-    <button id="smartLookupBtn" class="btn-amber" style="width:100%; margin-top:12px;" data-smart-lookup-submit="1">&#10024; Run Smart Lookup</button>
+    <button id="smartLookupBtn" class="btn-amber" data-smart-lookup-submit="1">Run Smart Lookup</button>
     
     <!-- Loading state -->
     <div id="ageLoading" class="hidden" style="margin-top:20px;">
@@ -146,39 +130,49 @@
     </div>
     <p class="search-link" style="margin-top:12px;">Have a serial number? <a href="decoder-tool">Use the Serial Decoder &rarr;</a></p>
   </div>
+</section>
 
+<section class="light-band light-band--white">
   <!-- TIPS -->
-  <div class="tips" style="margin-top:32px;">
+  <div class="tips">
     <div class="tip-card">
-      <div class="tip-icon">&#127919;</div>
-      <div class="tip-title">Be Specific</div>
+      <span class="material-symbols-outlined tip-icon" aria-hidden="true">target</span>
+      <h3 class="tip-title">Be Specific</h3>
       <p class="tip-desc">Include the full model number when possible &mdash; this gives the AI the best chance of a precise date range.</p>
     </div>
     <div class="tip-card">
-      <div class="tip-icon">&#127991;</div>
-      <div class="tip-title">Add Context</div>
+      <span class="material-symbols-outlined tip-icon" aria-hidden="true">sell</span>
+      <h3 class="tip-title">Add Context</h3>
       <p class="tip-desc">Include the brand name and description for better results &mdash; e.g. "Dell Latitude 5550 Computer" instead of "Latitude 5550".</p>
     </div>
     <div class="tip-card">
-      <div class="tip-icon">&#9201;</div>
-      <div class="tip-title">Expect a Range</div>
+      <span class="material-symbols-outlined tip-icon" aria-hidden="true">date_range</span>
+      <h3 class="tip-title">Expect a Range</h3>
       <p class="tip-desc">Smart Lookup returns an estimated year range, not an exact date. Use Serial Decoder for precision.</p>
     </div>
   </div>
+</section>
 
-  <!-- HOW IT WORKS -->
-  <div class="smart-about" style="max-width:800px;margin:48px auto 0;line-height:1.7;">
-    <h2 style="font-size:22px;font-weight:700;margin-bottom:8px;">How Smart Lookup works</h2>
-    <p style="color:var(--text-muted);margin-bottom:12px;">Smart Lookup is for items where you have a model number, a brand, or a description but no decodable serial number. It researches public product information, such as manufacturer, retailer, and parts listings, and an AI model summarizes what those sources say about when that model was produced or sold.</p>
-    <p style="color:var(--text-muted);margin-bottom:12px;">If you have a serial number from a brand the site supports, the <a href="/">Serial Number Decoder</a> is the better tool: it applies documented manufacturer date formats instead of research.</p>
-    <h2 style="font-size:22px;font-weight:700;margin:28px 0 8px;">Reading the result</h2>
-    <ul style="color:var(--text-muted);padding-left:20px;margin-bottom:12px;">
-      <li style="margin-bottom:6px;"><strong>A range, not a date.</strong> A model number usually tells you when a product line was sold, which can span several years. It does not tell you when your specific unit was built or installed.</li>
-      <li style="margin-bottom:6px;"><strong>Sources.</strong> Where the research found supporting pages, they are listed with the result so you can check them yourself.</li>
-      <li style="margin-bottom:6px;"><strong>&ldquo;Not enough evidence yet.&rdquo;</strong> If the sources do not support an answer, Smart Lookup says so instead of guessing. Try adding the brand, the full model number from the rating label, or the product type.</li>
-    </ul>
-    <h2 style="font-size:22px;font-weight:700;margin:28px 0 8px;">Limits and privacy</h2>
-    <p style="color:var(--text-muted);margin-bottom:12px;">Lookups are rate-limited to keep the tool free. Your query text is sent to third-party search and AI services to run the research (see the <a href="/privacy-policy">Privacy Policy</a>), so enter product details only, not names, addresses, or claim numbers. For how age estimates are reached across the site, see <a href="/methodology">Methodology</a>. Not sure where the model number is? Use the <a href="/serial-number-location-guide">Serial Number Location Guide</a>.</p>
+<!-- HOW IT WORKS -->
+<section class="light-band light-band--gray">
+  <div class="smart-about">
+    <div class="about-card">
+      <h2>How Smart Lookup works</h2>
+      <p>Smart Lookup is for items where you have a model number, a brand, or a description but no decodable serial number. It researches public product information, such as manufacturer, retailer, and parts listings, and an AI model summarizes what those sources say about when that model was produced or sold.</p>
+      <p>If you have a serial number from a brand the site supports, the <a href="/">Serial Number Decoder</a> is the better tool: it applies documented manufacturer date formats instead of research.</p>
+    </div>
+    <div class="about-card">
+      <h2>Reading the result</h2>
+      <ul>
+        <li><strong>A range, not a date.</strong> A model number usually tells you when a product line was sold, which can span several years. It does not tell you when your specific unit was built or installed.</li>
+        <li><strong>Sources.</strong> Where the research found supporting pages, they are listed with the result so you can check them yourself.</li>
+        <li><strong>&ldquo;Not enough evidence yet.&rdquo;</strong> If the sources do not support an answer, Smart Lookup says so instead of guessing. Try adding the brand, the full model number from the rating label, or the product type.</li>
+      </ul>
+    </div>
+    <div class="about-card">
+      <h2>Limits and privacy</h2>
+      <p>Lookups are rate-limited to keep the tool free. Your query text is sent to third-party search and AI services to run the research (see the <a href="/privacy-policy">Privacy Policy</a>), so enter product details only, not names, addresses, or claim numbers. For how age estimates are reached across the site, see <a href="/methodology">Methodology</a>. Not sure where the model number is? Use the <a href="/serial-number-location-guide">Serial Number Location Guide</a>.</p>
+    </div>
   </div>
 </section>
 

@@ -1286,6 +1286,7 @@ function renderPage(page) {
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="responsive-navigation.css">
   <link rel="stylesheet" href="seo-landing.css">${isBrandSerialLookupPage(page) ? '\n  <link rel="stylesheet" href="item-assist-cta.css">' : ''}
+  <link rel="stylesheet" href="light-theme.css?v=1">
   <style>
     .section, .seo-copy-wrap, .table-wrap, .bp-content-wrap, .bp-section-card { min-width: 0; }
     .conf-pill { max-width: 100%; white-space: normal; overflow-wrap: anywhere; flex-shrink: 1; }
