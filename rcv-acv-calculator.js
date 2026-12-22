@@ -159,6 +159,9 @@ function initRcvAcvCalculator() {
 
   // Item Assist full claim report card (approved design board 2), shown under the estimate once there is one.
   // Its links go to the Item Assist services page; only placement and service are tracked, never the figures.
+  // Paused with the cards on results: set to true here and in script.js to bring the offer back.
+  // (script.js is not loaded on this page.)
+  window.ITEM_ASSIST_RESULT_CARDS_ON = window.ITEM_ASSIST_RESULT_CARDS_ON || false;
   const itemAssistCard = document.getElementById('iaRcvCard');
   let itemAssistViewed = false;
   function trackItemAssist(name, extra) {
@@ -169,7 +172,7 @@ function initRcvAcvCalculator() {
     } catch (error) { /* analytics is optional */ }
   }
   function showItemAssistCard() {
-    if (!itemAssistCard) return;
+    if (!itemAssistCard || !window.ITEM_ASSIST_RESULT_CARDS_ON) return;
     itemAssistCard.hidden = false;
     if (!itemAssistViewed) {
       itemAssistViewed = true;
