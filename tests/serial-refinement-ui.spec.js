@@ -111,6 +111,7 @@ test('serial candidates and loading status remain visible through legacy summary
     await page.click('#decodeBtn');
     await expect(page.locator('#serialResults')).toBeVisible({ timeout: 750 });
     await expect(page.locator('#resultYear')).toHaveText('2004/2014/2024');
+    await expect(page.locator('#resultConfidence')).toBeEmpty();
     await expect(page.locator('#narrowDateOutput')).toContainText('Checking model-era evidence');
     await expectRefinementVisible(page);
 
@@ -120,6 +121,7 @@ test('serial candidates and loading status remain visible through legacy summary
 
     release();
     await expect(page.locator('#resultYear')).toHaveText('2014');
+    await expect(page.locator('.rs-confidence-badge')).toHaveText('Medium confidence');
     await expect(page.locator('.serial-refinement-evidence summary')).toHaveText('Evidence used');
     await expectRefinementVisible(page);
     expectCleanDiagnostics(diagnostics);
@@ -574,6 +576,7 @@ test('conflict refinement preserves original candidates and remains visible', as
     await page.click('#decodeBtn');
     await expect(page.locator('#resultYear')).toHaveText('1994/2024');
     await expect(page.locator('.serial-refinement-status--conflict')).toBeVisible();
+    await expect(page.locator('.rs-confidence-badge')).toHaveText('Conflicting evidence');
     await expectRefinementVisible(page);
     expectCleanDiagnostics(diagnostics);
   } finally {
@@ -686,6 +689,7 @@ test('ranked result shows preferred year prominently with alternatives and ident
     await page.click('#decodeBtn');
     await expect(page.locator('#resultYear')).toHaveText('2022');
     await expect(page.locator('.serial-refinement-status--ranked')).toBeVisible();
+    await expect(page.locator('.rs-confidence-badge')).toHaveText('Best estimate, medium confidence');
     await expect(page.locator('.serial-refinement-result-label')).toHaveText('Best Estimate');
     await expect(page.locator('.serial-refinement-result-date')).toContainText('2022');
     await expect(page.locator('.serial-refinement-alternative-years')).toHaveText('1992');
