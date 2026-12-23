@@ -17,9 +17,17 @@
   <link rel="stylesheet" href="mobile-smart-lookup.css">
   <link rel="stylesheet" href="smart-lookup-decoder-cta.css">
   <link rel="stylesheet" href="rcv-acv-linkout.css">
-  <link rel="stylesheet" href="light-theme.css?v=3">
+  <link rel="stylesheet" href="light-theme.css?v=4">
   <style>
     .hidden { display: none !important; }
+    body .lookup-section .lookup-box { overflow: hidden; }
+    .lookup-box-head { margin: -28px -28px 24px; padding: 18px 28px; background: #e7e1fc; }
+    .lookup-box-head h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.2rem; color: #43279a; }
+    .lookup-box-head .material-symbols-outlined { flex-shrink: 0; width: 1em; height: 1em; overflow: hidden; font-size: 22px; line-height: 1; }
+    @media (max-width: 600px) {
+      .lookup-box-head { margin: -20px -18px 20px; padding: 16px 18px; }
+      .lookup-box-head h2 { font-size: 1.05rem; }
+    }
     
     @keyframes loading {
       0% { width: 0%; }
@@ -106,6 +114,9 @@
 <!-- LOOKUP TOOL -->
 <section class="section lookup-section">
   <div class="lookup-box">
+    <div class="lookup-box-head">
+      <h2><span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>Look up by model or description</h2>
+    </div>
     <label for="smart-lookup-input">Model Number or Description</label>
     <input type="text" id="smart-lookup-input" placeholder="e.g. 24ACC636A003, 50-gallon water heater..." />
 
