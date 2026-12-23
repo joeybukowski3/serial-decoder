@@ -24,6 +24,19 @@ async function turnOnItemAssistCards(page) {
 }
 
 test.describe('home page immediate tool access', () => {
+  for (const width of [390, 1280]) {
+    test(`"Possible Error?" opens the report form on screen at ${width}px`, async ({ page }) => {
+      await openHome(page, width);
+      await page.selectOption('#brand', 'whirlpool');
+      await page.fill('#serial', 'TRD3481274');
+      await page.click('#decodeBtn');
+      await page.locator('#serialResults').getByRole('button', { name: /Possible Error/ }).click();
+      await expect(page.locator('#feedbackModal .modal-card')).toBeInViewport({ ratio: 0.95 });
+      await page.locator('#feedbackModal .cancel-btn').click();
+      await expect(page.locator('#feedbackModal')).toBeHidden();
+    });
+  }
+
   test('randomized Apple serial shows an incomplete date and one Item Assist card', async ({ page }) => {
     await page.goto('/index.html?cat=electronics', { waitUntil: 'networkidle' });
     await turnOnItemAssistCards(page);

@@ -963,6 +963,12 @@
       .brand-row { padding: 14px; }
       .results-wrapper .results-card { margin-bottom: 32px; }
     }
+    /* "Possible Error?" form, same light look as the decoder page */
+    #feedbackModal .modal-card { background: #ffffff; border-color: var(--line); }
+    #feedbackModal .modal-header { background: var(--card-tint); border-bottom-color: var(--line); }
+    #feedbackModal .modal-header h3 { color: var(--ink); }
+    #feedbackModal :is(.modal-close, .cancel-btn, .fb-thanks) { color: var(--ink-soft); }
+    #feedbackModal .cancel-btn { border-color: #8696aa; }
   </style>
   <script type="application/ld+json">
   {
@@ -1419,7 +1425,9 @@
     </ul>
     <div class="warning-note">
       <strong>Note:</strong> Many serial number codes repeat every 10–20 years. Always verify the decade using physical condition, model features, purchase receipts, or installation records.
-    </div></div>
+    </div>
+  </div>
+</div>
 
 <!-- ─── FEEDBACK MODAL ─── -->
 <div id="feedbackModal" class="modal-overlay hidden" onclick="if(event.target===this)closeFeedbackModal()">
@@ -1456,7 +1464,9 @@
       <div id="fbActions" class="modal-actions">
         <button class="decode-btn" onclick="submitFeedback()">Submit Feedback</button>
         <button class="cancel-btn" onclick="closeFeedbackModal()">Cancel</button>
-      </div></div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- Panel switching helpers (must be before decoder-data.js / script.js) -->
@@ -1466,7 +1476,7 @@ function selectCatAndShowDecoder(cat, btn) {
 }
 </script>
 
-<section class="guide-faq">
+<section class="guide-faq" hidden>
   <div class="eyebrow">Popular Lookups</div>
   <h2>Find appliance age, decode serial numbers, or start from the model number</h2>
   <div class="location-guide-grid">
