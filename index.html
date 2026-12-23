@@ -769,6 +769,19 @@
       border-bottom-color: #0fb899;
       background: #ffffff;
     }
+    /* Each decoder category has its own color */
+    .cat-tab[data-cat="appliances"] { --cat: #08705e; --cat-tint: #dcf5ee; }
+    .cat-tab[data-cat="waterHeaters"] { --cat: #a3430c; --cat-tint: #fdebdc; }
+    .cat-tab[data-cat="hvac"] { --cat: #1a5fa8; --cat-tint: #e0edfb; }
+    .cat-tab[data-cat="electronics"] { --cat: #96306f; --cat-tint: #f9e6f2; }
+    .home-tools-grid .search-tabs { gap: 6px; }
+    .home-tools-grid .search-tab.cat-tab { background: var(--cat-tint); border-radius: 10px 10px 0 0; }
+    .home-tools-grid .search-tab.cat-tab .home-icon { color: var(--cat); }
+    .home-tools-grid .search-tab.cat-tab:hover { background: var(--cat-tint); color: var(--cat); }
+    .home-tools-grid .search-tab.cat-tab.active { background: #ffffff; border-bottom-color: var(--cat); color: var(--cat); }
+    .smart-card .tool-card-head { background: #e7e1fc; }
+    .smart-card .tool-card-head h2 { display: flex; align-items: center; gap: 8px; color: #43279a; }
+    .smart-card .tool-card-head p { color: #3f3a5c; }
     .home-tools-grid .search-tab.cat-tab:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: -3px; }
     /* Fixed box so the icon name never shows as text while the icon font loads */
     .home-icon {
@@ -963,8 +976,8 @@
       .home-hero .hero-sub { font-size: 0.95rem; }
       .home-tools-section { padding: 0 16px 32px; }
       .tool-card-head { padding: 20px 18px 14px; }
-      .home-tools-grid .search-tabs { gap: 0; padding: 0 6px; }
-      .home-tools-grid .search-tab.cat-tab { flex-direction: column; gap: 5px; padding: 10px 2px; border-radius: 0; font-size: 11px; }
+      .home-tools-grid .search-tabs { gap: 4px; padding: 0 6px; }
+      .home-tools-grid .search-tab.cat-tab { flex-direction: column; gap: 5px; padding: 10px 2px; border-radius: 8px 8px 0 0; font-size: 11px; }
       .home-tools-grid .search-panel { padding: 18px 18px 20px; }
       .trust-bar { display: grid; justify-content: start; gap: 12px; padding: 20px 16px; }
       .brand-group { padding: 18px; }
@@ -1132,7 +1145,7 @@
 
       <div class="search-box smart-card">
         <div class="tool-card-head">
-          <h2>Smart Lookup</h2>
+          <h2><span class="material-symbols-outlined home-icon" aria-hidden="true">auto_awesome</span>Smart Lookup</h2>
           <p>Use this when the label is missing or hard to read. AI-powered research estimates the age from a model number or description.</p>
         </div>
 
