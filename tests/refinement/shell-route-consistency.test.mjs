@@ -107,7 +107,7 @@ test('legacy static page family uses one modernized shell without obsolete heade
 
   for (const file of pages) {
     const html = fs.readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
-    assert.match(html, /<body class="legacy-static-page">/, `${file} must opt into the shared static-page theme`);
+    assert.match(html, /<body class="legacy-static-page light-page">/, `${file} must opt into the shared static-page theme`);
     assert.match(html, /<link rel="stylesheet" href="legacy-static\.css">/, `${file} must load the shared static-page theme`);
     assert.equal((html.match(/<main\b/g) || []).length, 1, `${file} must have one main element`);
     assert.equal((html.match(/<\/main>/g) || []).length, 1, `${file} must close its main element once`);

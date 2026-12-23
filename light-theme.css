@@ -241,6 +241,10 @@ body:not(#_) .bp-hero-title { color: #ffffff; }
 body:not(#_) :is(.bp-hero-sub, .bp-step, .bp-intro-strip p) { color: #c9d6ea; }
 body:not(#_) .bp-cta-btn { background: #14d3ac !important; color: #04251e !important; }
 
+body:not(#_) main > .page-hero { background-color: var(--navy); }
+body:not(#_) main > .page-hero :is(h1, p) { color: #ffffff; }
+body:not(#_) main > .page-hero ~ .results-wrapper { background: none; }
+
 /* Decoder card */
 body:not(#_) .seo-tool-shell { overflow: hidden; }
 body:not(#_) .seo-tool-shell .home-tools-wrap { max-width: none; }
@@ -376,6 +380,97 @@ body:not(#_).legacy-static-page main a.brand-pill { background: #ffffff; border-
 body:not(#_).legacy-static-page main a.brand-pill:hover { border-color: var(--teal-ink); color: var(--teal-ink); }
 body:not(#_).legacy-static-page main :is(.coverage-note, .brands-note) { background: var(--card-mint); border-color: #c5e8de; }
 
+/* Keep the "Enter Serial Number" label with its own box when the row stacks */
+@media (max-width: 900px) {
+  .home-tool-row .serial-label { order: 2; }
+}
+
+/* ─── Guide and info pages (class="light-page" on the body) ───
+   These pages take their colors from variables, so the light part swaps the
+   variables and the dark parts put them back. */
+body.light-page {
+  --navy-mid: #ffffff;
+  --card-bg: #ffffff;
+  --border: var(--line);
+  --teal: var(--teal-ink);
+  --amber: #8a4b08;
+  --white: var(--ink);
+  --muted: var(--ink-soft);
+  --text-muted: var(--ink-soft);
+  --primary: var(--teal-ink);
+  --on-primary: #ffffff;
+  --secondary: #1f5f9e;
+  --tertiary: #8a4b08;
+  --surface-card: #ffffff;
+  --surface-low: var(--card-mint);
+  --surface-con: #e4edf4;
+  --surface-high: #e4edf4;
+  --surface-lowest: var(--card-tint);
+  --on-surface: var(--ink);
+  --on-surface-var: var(--ink-soft);
+  --outline: #8696aa;
+  --outline-var: var(--line);
+  background: #edf2f7;
+  color: var(--ink);
+}
+body.light-page > :is(nav, .hero, .quick-nav, .page-hero, .ai-hero, footer),
+body.light-page .appl-card-img {
+  --navy-mid: #131b2e;
+  --border: #3c4a45;
+  --teal: #44e5c2;
+  --amber: #ffc278;
+  --white: #dae2fd;
+  --muted: #c9d6ea;
+  --text-muted: #a3b3c9;
+  --primary: #44e5c2;
+  --on-primary: #00382d;
+  --secondary: #9fcaff;
+  --tertiary: #ffc278;
+  --surface-deep: #0d1a2e;
+  --surface-card: #112236;
+  --surface-high: #222a3d;
+  --surface-lowest: #060e20;
+  --on-surface: #dae2fd;
+  --on-surface-var: #c9d6ea;
+  --outline: #85948e;
+  --outline-var: #3c4a45;
+}
+body.light-page > :is(.hero, .quick-nav, .page-hero, .ai-hero) { background-color: var(--navy, #0b1326); color: #dae2fd; }
+body.light-page > .page-hero h1 { color: #ffffff; }
+body.light-page > nav { color: #dae2fd; }
+body.light-page .btn-primary { background: #14d3ac; color: #04251e; box-shadow: none; }
+body.light-page input[type="email"] { width: 100%; margin-bottom: 16px; padding: 11px 14px; background: #ffffff; border: 1px solid #8696aa; border-radius: 10px; color: var(--ink); font-family: Sora, sans-serif; }
+body.light-page :is(input[type="text"], select, textarea) { background-color: #ffffff; border-color: #8696aa; color: var(--ink); }
+body.light-page :is(.contact-form-box, .feedback-form-box, .feedback-card, .glass-card) { background: #ffffff; border-color: var(--line); }
+body.light-page .loc-block { background: var(--card-tint); border-color: var(--line); }
+body.light-page main nav { position: static; height: auto; padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+
+body.light-page > section table { background: #ffffff; }
+body.light-page > section > .brand-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+body.light-page .chat-input { margin-bottom: 0; }
+
+/* About, Privacy, Disclaimer and Find Your Model pages */
+body:not(#_).light-page.legacy-static-page { background: #edf2f7; }
+body:not(#_).light-page :is(.about-card, .static-card, .guide-card, .legacy-page-hero) { box-shadow: 0 1px 2px rgba(15, 27, 45, 0.06), 0 6px 18px rgba(15, 27, 45, 0.06); }
+body:not(#_).light-page .legacy-page-hero { border: 1px solid var(--line); border-radius: 16px; }
+body:not(#_).light-page .brand-intro { margin-inline: auto; background: var(--card-mint); border-color: #c5e8de; }
+body:not(#_).light-page .about-card { padding: 0; }
+body:not(#_).light-page .about-pillars { margin-bottom: 28px; }
+body:not(#_).light-page .guide-card { background: #ffffff; border-color: var(--line); }
+body:not(#_).light-page .guide-card li { color: var(--ink-soft); }
+body:not(#_).light-page .guide-chip { background: var(--card-tint); border-color: var(--line); color: var(--teal-ink); }
+body:not(#_).light-page main details { background: #ffffff; border-color: var(--line); color: var(--ink-soft); }
+body:not(#_).light-page main summary { color: var(--ink); }
+body:not(#_).light-page .global-category-tabs { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-bottom: 20px; }
+body:not(#_).light-page .global-category-tab { background: #ffffff; border: 1px solid #8696aa; color: var(--ink); }
+body:not(#_).light-page .global-category-tab.active { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+body.light-page > main { padding-top: 48px; }
+body.light-page > .section { padding: 40px 24px; }
+body.light-page > .section + .section { padding-top: 0; }
+body.light-page > .section > .prose { max-width: 860px; padding: 28px 32px; background: #ffffff; border: 1px solid var(--line); border-radius: 16px; }
+body.light-page .prose > h2:first-child { margin-top: 0; }
+body.light-page :is(.prose, .faq-section, .spot-tip) p a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 /* "Possible Error?" form */
 body:not(#_):is([data-page-kind="brand-page"], [data-page-kind="decoder-tool"]) .modal-card { background: #ffffff; border-color: var(--line); }
 body:not(#_):is([data-page-kind="brand-page"], [data-page-kind="decoder-tool"]) .modal-header { background: var(--card-tint); border-bottom-color: var(--line); }
@@ -387,6 +482,8 @@ body:not(#_):is([data-page-kind="brand-page"], [data-page-kind="decoder-tool"]) 
   .smart-about { grid-template-columns: 1fr; gap: 14px; }
 }
 @media (max-width: 600px) {
+  body.light-page > .section { padding: 24px 16px; }
+  body.light-page > .section > .prose { padding: 20px 18px; }
   body:not(#_)[data-page-kind="brand-page"] { --bp-gutter: 16px; }
   body:not(#_).legacy-static-page main { width: calc(100% - 32px); }
   .lookup-section { padding: 0 16px 36px; }
