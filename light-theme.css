@@ -253,7 +253,15 @@ body:not(#_) .seo-tool-shell .search-box { max-width: none; background: none; bo
 body:not(#_) .seo-tool-shell .search-tabs { padding: 10px 28px 0; background: var(--card-tint); border-bottom: 1px solid var(--line); }
 body:not(#_) .seo-tool-shell .search-tab { padding: 14px 6px; border-bottom: 3px solid transparent; font-size: 13px; color: var(--ink-soft); }
 body:not(#_) .seo-tool-shell .search-tab:hover { background: #e4edf4; color: var(--ink); }
-body:not(#_) .seo-tool-shell .search-tab.active { border-bottom-color: #0fb899; background: #ffffff; color: var(--teal-ink); }
+/* Each decoder category has its own color, as on the home page */
+.cat-tab[data-cat="appliances"] { --cat: #08705e; --cat-tint: #dcf5ee; }
+.cat-tab[data-cat="waterHeaters"] { --cat: #a3430c; --cat-tint: #fdebdc; }
+.cat-tab[data-cat="hvac"] { --cat: #1a5fa8; --cat-tint: #e0edfb; }
+.cat-tab[data-cat="electronics"] { --cat: #96306f; --cat-tint: #f9e6f2; }
+body:not(#_) .seo-tool-shell .search-tabs { gap: 6px; }
+body:not(#_) .seo-tool-shell .cat-tab,
+body:not(#_) .seo-tool-shell .cat-tab:hover { background: var(--cat-tint); border-radius: 10px 10px 0 0; color: var(--cat); }
+body:not(#_) .seo-tool-shell .search-tab.active { border-bottom-color: var(--cat); background: #ffffff; color: var(--cat); }
 body:not(#_) .seo-tool-shell .search-panel { padding: 24px 28px 28px; }
 @media (min-width: 700px) {
   body:not(#_) .seo-tool-shell .search-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); column-gap: 16px; }
@@ -493,7 +501,7 @@ body:not(#_):is([data-page-kind="brand-page"], [data-page-kind="decoder-tool"]) 
   .about-card,
   body:not(#_) main > .section .seo-copy-wrap,
   body:not(#_) .bp-section-card { padding: 18px; }
-  body:not(#_) .seo-tool-shell .search-tabs { flex-wrap: nowrap !important; gap: 0; padding: 8px 6px 0; }
-  body:not(#_) .seo-tool-shell .search-tab { min-width: 0; padding: 12px 2px; border-radius: 0; font-size: 11px; white-space: normal; }
+  body:not(#_) .seo-tool-shell .search-tabs { flex-wrap: nowrap !important; gap: 4px; padding: 8px 6px 0; }
+  body:not(#_) .seo-tool-shell .search-tab { min-width: 0; padding: 12px 2px; border-radius: 8px 8px 0 0; font-size: 11px; white-space: normal; }
   body:not(#_) .seo-tool-shell .search-panel { padding: 18px; }
 }
