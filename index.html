@@ -902,6 +902,19 @@
       color: var(--ink);
     }
     .editorial-trust-links a:hover { border-color: var(--teal-ink); color: var(--teal-ink); opacity: 1; }
+    .home-lookups { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 32px; }
+    .home-lookup-card { padding: 24px; background: var(--card-tint); border: 1px solid var(--line); border-radius: 16px; }
+    .home-lookup-card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 1.1rem; color: var(--ink); }
+    .home-lookup-card ul { margin-top: 12px; padding: 0; list-style: none; }
+    .home-lookup-card li + li { border-top: 1px solid var(--line); }
+    .home-lookup-card li a { display: block; padding: 11px 0; font-weight: 600; color: var(--teal-ink); }
+    .home-lookup-card li a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .home-faq-title { margin: 40px 0 14px; font-size: 1.1rem; color: var(--ink); }
+    .home-faq details { background: #ffffff; border: 1px solid var(--line); border-radius: 12px; }
+    .home-faq details + details { margin-top: 10px; }
+    .home-faq summary { padding: 15px 18px; font-weight: 600; color: var(--ink); cursor: pointer; }
+    .home-faq p { max-width: 860px; padding: 0 18px 16px; }
+    .home-faq p a { font-weight: 600; color: var(--teal-ink); text-decoration: underline; text-underline-offset: 3px; }
     .home-band a:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 2px; }
 
     /* Brand directory */
@@ -916,7 +929,7 @@
       border-radius: 16px;
     }
     .brand-group h3 { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding-top: 4px; font-size: 1.1rem; line-height: 1.3; color: var(--ink); }
-    .brand-group h3 .home-icon { color: var(--teal-ink); }
+    :is(.brand-group, .home-lookup-card) h3 .home-icon { color: var(--teal-ink); }
     .brand-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .brand-row {
       display: grid;
@@ -1300,6 +1313,68 @@
   </div>
 </section>
 
+<!-- ─── POPULAR LOOKUPS ─── -->
+<section class="home-band home-band--white" aria-labelledby="popular-lookups-title">
+  <div class="home-band-inner">
+    <h2 id="popular-lookups-title">Popular Lookups</h2>
+    <p class="home-band-intro">Go straight to a guide for your item, or read the answers to common questions.</p>
+    <div class="home-lookups">
+      <div class="home-lookup-card">
+        <h3><span class="material-symbols-outlined home-icon" aria-hidden="true">kitchen</span>Appliances</h3>
+        <p>Start with the type of appliance you have.</p>
+        <ul>
+          <li><a href="/how-old-is-my-appliance">How old is my appliance?</a></li>
+          <li><a href="/refrigerator-serial-number">Refrigerators</a></li>
+          <li><a href="/washer-serial-number">Washers</a></li>
+          <li><a href="/dryer-serial-number">Dryers</a></li>
+          <li><a href="/dishwasher-serial-number">Dishwashers</a></li>
+          <li><a href="/range-oven-serial-number">Ranges and ovens</a></li>
+        </ul>
+      </div>
+      <div class="home-lookup-card">
+        <h3><span class="material-symbols-outlined home-icon" aria-hidden="true">mode_fan</span>HVAC and electronics</h3>
+        <p>Heating, cooling, TVs and computers.</p>
+        <ul>
+          <li><a href="/hvac-age-by-serial-number">HVAC age by serial number</a></li>
+          <li><a href="/how-to-find-hvac-age">How to find HVAC age</a></li>
+          <li><a href="/samsung-tv-serial-number-decoder">Samsung TVs</a></li>
+          <li><a href="/asus-serial-number-decoder">ASUS computers</a></li>
+        </ul>
+      </div>
+      <div class="home-lookup-card">
+        <h3><span class="material-symbols-outlined home-icon" aria-hidden="true">search</span>Finding the label and next steps</h3>
+        <p>For a missing, worn or hidden label.</p>
+        <ul>
+          <li><a href="/serial-number-location-guide">Serial Number Location Guide</a></li>
+          <li><a href="/find-model-serial-number">Find the model and serial number</a></li>
+          <li><a href="/smart-lookup">Smart Lookup by model or description</a></li>
+          <li><a href="/appliance-age-for-insurance-and-replacement">Appliance age for insurance and replacement</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="home-faq-title">Common questions</h3>
+    <div class="home-faq">
+      <details>
+        <summary>How do I find appliance age by serial number?</summary>
+        <p>Select the brand, enter the serial number exactly as shown on the manufacturer label, and run the decoder. For supported brands, Decode My Item applies known serial formatting rules to estimate the manufacture date and current age.</p>
+      </details>
+      <details>
+        <summary>What if I only have the model number?</summary>
+        <p>Use Smart Lookup. That path works best when the serial number is missing, the product tag is damaged, or you need a first-pass replacement workflow from a model number or plain-language description.</p>
+      </details>
+      <details>
+        <summary>Where do I find the model and serial number on an appliance?</summary>
+        <p>Most appliances place the label on the door frame, inside the fresh-food compartment, behind a drawer, or on the rear/service panel. Our <a href="/find-model-serial-number">model and serial number location guide</a> walks through refrigerators, dishwashers, laundry appliances, HVAC systems, TVs, and more.</p>
+      </details>
+      <details>
+        <summary>Which brands have the best coverage?</summary>
+        <p>Whirlpool, Goodman, Samsung, ASUS, GE, LG, Rheem, Carrier, and Trane have the strongest support for serial decoding, age lookup, and model-based research.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ─── FOOTER ─── -->
 <footer class="footer-sitemap">
   <div class="footer-sitemap-grid">
@@ -1476,75 +1551,6 @@ function selectCatAndShowDecoder(cat, btn) {
 }
 </script>
 
-<section class="guide-faq" hidden>
-  <div class="eyebrow">Popular Lookups</div>
-  <h2>Find appliance age, decode serial numbers, or start from the model number</h2>
-  <div class="location-guide-grid">
-    <article class="guide-card">
-      <h3>How old is my appliance?</h3>
-      <p>Use the main appliance-age hub when you want the fastest path to a supported serial-number age estimate, label-location help, and brand shortcuts for major home appliances.</p>
-      <div class="guide-links">
-        <a class="guide-chip" href="/how-old-is-my-appliance">How old is my appliance?</a>
-        <a class="guide-chip" href="/refrigerator-serial-number">Refrigerator serial lookup</a>
-        <a class="guide-chip" href="/washer-serial-number">Washer serial lookup</a>
-        <a class="guide-chip" href="/dryer-serial-number">Dryer serial lookup</a>
-        <a class="guide-chip" href="/dishwasher-serial-number">Dishwasher serial lookup</a>
-        <a class="guide-chip" href="/range-oven-serial-number">Range &amp; oven serial lookup</a>
-        <a class="guide-chip" href="/serial-number-location-guide">Serial Number Location Guide</a>
-        <a class="guide-chip" href="/appliance-age-for-insurance-and-replacement">Insurance, repair &amp; replacement</a>
-        <a class="guide-chip" href="/find-model-serial-number">Find the label first</a>
-      </div>
-    </article>
-    <article class="guide-card">
-      <h3>Brand-specific serial lookup</h3>
-      <p>Jump into the strongest brand pages when you already know the manufacturer and want the decoder, common format notes, and related links close to the top.</p>
-      <div class="guide-links">
-        <a class="guide-chip" href="/whirlpool-serial-number-lookup">Whirlpool serial lookup</a>
-        <a class="guide-chip" href="/ge-serial-number-lookup">GE serial lookup</a>
-        <a class="guide-chip" href="/samsung-serial-number-lookup">Samsung serial lookup</a>
-        <a class="guide-chip" href="/lg-serial-number-lookup">LG serial lookup</a>
-        <a class="guide-chip" href="/frigidaire-serial-number-lookup">Frigidaire serial lookup</a>
-        <a class="guide-chip" href="/maytag-serial-number-lookup">Maytag serial lookup</a>
-        <a class="guide-chip" href="/kenmore-serial-number-lookup">Kenmore serial lookup</a>
-        <a class="guide-chip" href="/goodman-serial-number-lookup">Goodman serial lookup</a>
-        <a class="guide-chip" href="/asus-serial-number-decoder">ASUS serial decoder</a>
-      </div>
-    </article>
-    <article class="guide-card">
-      <h3>Research by workflow</h3>
-      <p>Smart Lookup helps when the serial tag is missing, worn, or unreadable. The HVAC and electronics pages are grouped separately so the age path stays closer to the actual product type.</p>
-      <div class="guide-links">
-        <a class="guide-chip" href="/?mode=smart#panel-smart">Open Smart Lookup</a>
-        <a class="guide-chip" href="/hvac-age-by-serial-number">HVAC age lookup</a>
-        <a class="guide-chip" href="/how-to-find-hvac-age">How to find HVAC age</a>
-        <a class="guide-chip" href="/asus-serial-number-decoder">ASUS model &amp; serial help</a>
-        <a class="guide-chip" href="/samsung-tv-serial-number-decoder">Samsung TV serial decoder</a>
-        <a class="guide-chip" href="/serial-number-location-guide">Serial Number Location Guide</a>
-        <a class="guide-chip" href="/appliance-age-for-insurance-and-replacement">Why age matters</a>
-        <a class="guide-chip" href="/find-model-serial-number">Where to find model number</a>
-      </div>
-    </article>
-  </div>
-
-  <div class="faq-stack">
-    <details class="determination-details" open>
-      <summary>How do I find appliance age by serial number?</summary>
-      <div class="determination-body">Select the brand, enter the serial number exactly as shown on the manufacturer label, and run the decoder. For supported brands, Decode My Item applies known serial formatting rules to estimate the manufacture date and current age.</div>
-    </details>
-    <details class="determination-details">
-      <summary>What if I only have the model number?</summary>
-      <div class="determination-body">Use Smart Lookup. That path works best when the serial number is missing, the product tag is damaged, or you need a first-pass replacement workflow from a model number or plain-language description.</div>
-    </details>
-    <details class="determination-details">
-      <summary>Where do I find the model and serial number on an appliance?</summary>
-      <div class="determination-body">Most appliances place the label on the door frame, inside the fresh-food compartment, behind a drawer, or on the rear/service panel. Our <a href="/find-model-serial-number">model and serial number location guide</a> walks through refrigerators, dishwashers, laundry appliances, HVAC systems, TVs, and more.</div>
-    </details>
-    <details class="determination-details">
-      <summary>Which brands are strongest on the site right now?</summary>
-      <div class="determination-body">Whirlpool, Goodman, Samsung, ASUS, GE, LG, Rheem, Carrier, and Trane are some of the strongest paths for serial decoding, age lookup, and model-based research.</div>
-    </details>
-  </div>
-</section>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
