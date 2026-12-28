@@ -4106,8 +4106,8 @@ const pages = [
     actionLabel: 'Check Model Year',
     intro: 'On most Vizio TVs from 2015 to 2023, the letter after the hyphen in the model number gives the year. A V505-J09 is a 2021 TV because J stands for 2021. Newer models use a number there instead.',
     supportingIntro: 'Vizio serial numbers don\'t follow a date code that we can read, so a model number is required here. If you only have the serial, look on the back label or your receipt for the model.',
-    decoderIntro: 'Vizio is already selected. Type the full model number, including the hyphen, such as V505-J09. The serial is optional.',
-    decoderPlaceholder: 'Serial is optional for Vizio',
+    decoderIntro: 'Vizio is already selected. Type the full model number, including the hyphen, such as V505-J09. Don\'t enter the serial.',
+    decoderPlaceholder: 'Vizio model number, e.g. V505-J09',
     howToSteps: [
       'Find the model number on the back label, the box or the receipt.',
       'Type it in the model field with the hyphen.',

@@ -441,6 +441,35 @@ test('Vizio model requirement is scoped to electronics only', () => {
   assert.equal(vizioAppliances.required, false);
 });
 
+test('Sony TVs ask for the model number, and other electronics still ask for the serial', () => {
+  assert.equal(api.isModelYearBrand('sony', 'electronics'), true);
+  assert.equal(api.isModelYearBrand('vizio', 'electronics'), true);
+  assert.equal(api.isModelYearBrand('sony', 'appliances'), false);
+  assert.equal(api.isModelYearBrand('hp', 'electronics'), false);
+});
+
+test('Failed Sony and Vizio entries say what went wrong', () => {
+  const title = (brand, value) => api.getModelYearHelp(brand, value).title;
+  assert.match(title('sony', '1234567'), /serial number/);
+  assert.match(title('sony', 'BRAVIA'), /full model number/);
+  assert.match(title('sony', 'K-65XR90'), /No year letter in this model/);
+  assert.match(api.getModelYearHelp('sony', 'KDL-40EX500').text, /older.*Smart Lookup/);
+  assert.match(title('vizio', 'LSPATBH4026090'), /serial number/);
+  assert.match(api.getModelYearHelp('vizio', 'V505J09').text, /hyphen/);
+  assert.match(api.getModelYearHelp('vizio', 'E550I-A0').text, /older.*Smart Lookup/);
+  assert.equal(api.getModelYearHelp('lg', '1234567'), null);
+});
+
+test('A Sony prefix or a look-alike last digit is not read as a year letter', () => {
+  const sony = api.decoderData.electronics.decoders.sony;
+  for (const value of ['KDL', 'KDL32M4001']) {
+    assert.equal(api.decodeWithLookalikeSwaps(sony, value, '').result.year, 'No year suffix found', value);
+  }
+  for (const [value, year] of [['XR65A90K', '2022'], ['KD-55X80CK', '2022'], ['XBR-65X900H', '2020']]) {
+    assert.equal(sony.decode(value).year, year, value);
+  }
+});
+
 test('Vizio VW32L HDTV10A falls back to model-era evidence instead of incomplete', () => {
   const vizio = api.decoderData.electronics.decoders.vizio;
   const result = vizio.decode('VW32L HDTV10A');

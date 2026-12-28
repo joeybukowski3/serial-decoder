@@ -53,6 +53,24 @@ test('narrow and noindex pages expose honest interaction states', async ({ page 
   await page.goto(`${baseUrl}/sony.html`, { waitUntil: 'domcontentloaded' });
   await expect(page.getByText('Enter Sony TV Model Number')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Check Model Year' })).toBeVisible();
+  for (const [route, label, wrong, right, year] of [
+    ['/sony.html', /Enter Sony TV Model Number/i, 'KDL-40EX500', 'XR65A90K', '2022'],
+    ['/vizio.html', /Enter Vizio Model Number/i, 'LSPATBH4026090', 'E55-E2', '2017'],
+  ]) {
+    await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' });
+    await expect(page.locator('label[for="serial"]')).toHaveText(label);
+    await expect(page.locator('.serial-helper-text')).toContainText('not the serial number');
+    await expect(page.locator('#modelNumber')).toBeHidden();
+    await page.fill('#serial', wrong);
+    await page.click('#decodeBtn');
+    await expect(page.locator('.result-warning')).toContainText(/no year letter|serial number/i);
+    await page.fill('#serial', right);
+    await page.click('#decodeBtn');
+    await expect(page.locator('#resultYear')).toHaveText(year);
+    await expect(page.locator('.result-warning')).toBeHidden();
+  }
+
+  await page.goto(`${baseUrl}/sony.html`, { waitUntil: 'domcontentloaded' });
   const sonyFaq = page.locator('.bp-faq-item').first();
   await sonyFaq.locator('summary').click();
   await expect(sonyFaq).toHaveAttribute('open', '');
