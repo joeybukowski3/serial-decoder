@@ -453,7 +453,7 @@ test('Failed Sony and Vizio entries say what went wrong', () => {
   assert.match(title('sony', '1234567'), /serial number/);
   assert.match(title('sony', 'BRAVIA'), /full model number/);
   assert.match(title('sony', 'K-65XR90'), /No year letter in this model/);
-  assert.match(api.getModelYearHelp('sony', 'KDL-40EX500').text, /older.*Smart Lookup/);
+  assert.match(api.getModelYearHelp('sony', 'KDL-40EX500').text, /2012 or earlier.*Smart Lookup/);
   assert.match(title('vizio', 'LSPATBH4026090'), /serial number/);
   assert.match(api.getModelYearHelp('vizio', 'V505J09').text, /hyphen/);
   assert.match(api.getModelYearHelp('vizio', 'E550I-A0').text, /older.*Smart Lookup/);
@@ -468,6 +468,28 @@ test('A Sony prefix or a look-alike last digit is not read as a year letter', ()
   for (const [value, year] of [['XR65A90K', '2022'], ['KD-55X80CK', '2022'], ['XBR-65X900H', '2020']]) {
     assert.equal(sony.decode(value).year, year, value);
   }
+});
+
+test('Sony models from 2006 to 2009 and 2013 to 2019 give a year', () => {
+  const sony = api.decoderData.electronics.decoders.sony;
+  for (const [value, year] of [
+    ['KDL-40V2500', '2006'], ['KDL46W3000', '2007'], ['KDL-40V4100', '2008'], ['KDL-32L5000', '2009'],
+    ['XBR-55X900A', '2013'], ['KDL-50W800B', '2014'], ['KDL-48R510C', '2015'], ['XBR65X930D', '2016'],
+    ['XBR-55A1E', '2017'], ['XBR-65X900F', '2018'], ['XBR-85X950G', '2019'], ['XBR-98Z9G', '2019'],
+  ]) {
+    const result = sony.decode(value);
+    assert.equal(result.year, year, value);
+    assert.equal(api.classifyDecodeResult(result, sony).status, 'complete_success', value);
+  }
+  for (const value of ['KDL-40EX500', 'KDL-32EX40B', 'KDL-46NX720', 'KDL-40S2010', 'KDL32R400', 'BRAVIA', '1234567', 'K-65XR90']) {
+    assert.equal(sony.decode(value).year, 'No year suffix found', value);
+  }
+});
+
+test('A digits-only Whirlpool entry is explained, and other entries are not', () => {
+  assert.match(api.getDigitsOnlySerialHelp('whirlpool', '12345678901').title, /may not be the serial/);
+  assert.equal(api.getDigitsOnlySerialHelp('whirlpool', 'CB2501800'), null);
+  assert.equal(api.getDigitsOnlySerialHelp('rheem', '12345678901'), null);
 });
 
 test('Vizio VW32L HDTV10A falls back to model-era evidence instead of incomplete', () => {
