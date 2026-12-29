@@ -486,6 +486,22 @@ test('Sony models from 2006 to 2009 and 2013 to 2019 give a year', () => {
   }
 });
 
+test('Every finished decode is saved to the search log', () => {
+  const { ctx } = loadDecoderContext();
+  const saved = [];
+  ctx.fetch = async (url, options) => { saved.push([url, JSON.parse(options.body)]); return { ok: true }; };
+  ctx.document.getElementById = (id) => (id === 'serial' ? { value: 'CB2501800' } : null);
+  const send = (event, detail) => vm.runInContext(
+    `trackAnalyticsEvent(${JSON.stringify(event)}, ${JSON.stringify({ context: 'serial-decoder', brand: 'Whirlpool', ...detail })})`, ctx);
+  send('decode_start', {});
+  send('decode_success', {});
+  send('decode_fail', { classification: 'unsupported' });
+  assert.deepEqual(saved.map(([url, body]) => [url, body.type, body.serial, body.outcome]), [
+    ['/api/alerts', 'search', 'CB2501800', 'success'],
+    ['/api/alerts', 'search', 'CB2501800', 'unsupported'],
+  ]);
+});
+
 test('A digits-only Whirlpool entry is explained, and other entries are not', () => {
   assert.match(api.getDigitsOnlySerialHelp('whirlpool', '12345678901').title, /may not be the serial/);
   assert.equal(api.getDigitsOnlySerialHelp('whirlpool', 'CB2501800'), null);

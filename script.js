@@ -317,6 +317,7 @@ function completeDecodeFromVariant(variant){
 function beginLegacySmartLifecycle(){var analytics=window.DecodeMyItemAnalytics;legacySmartAnalyticsAttempt=analytics&&"function"==typeof analytics.beginSmartAttempt?analytics.beginSmartAttempt():null;}
 function completeLegacySmartLifecycle(outcome){var analytics=window.DecodeMyItemAnalytics,attempt=legacySmartAnalyticsAttempt;legacySmartAnalyticsAttempt=null;return !!(analytics&&"function"==typeof analytics.completeSmartAttempt)&&analytics.completeSmartAttempt(attempt,outcome||{});}
 trackAnalyticsEvent=function(e,r){
+  logSerialSearch(e,r);
   if("decode_start"===e){currentDecodeAnalyticsAttempt=beginDecodeLifecycle(r&&r.brand,r&&r.category);pendingDecodePartial=false;return;}
   if("decode_success"===e)return;
   if("decode_fail"===e){
