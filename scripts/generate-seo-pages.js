@@ -3969,7 +3969,7 @@ const pages = [
   {
     slug: 'sony',
     title: 'Sony TV Model Number Year Guide',
-    description: 'Read the year letter at the end of a Sony BRAVIA TV model number (H, J, K or L for 2020 to 2023), and find out how to date newer and older Sony TVs.',
+    description: 'Read the year letter at the end of a Sony BRAVIA TV model number (A to L for 2013 to 2023), and find out how to date newer and older Sony TVs.',
     h1: 'Sony TV Model Number Year Guide',
     badge: 'Model-based TV research',
     category: 'electronics',
@@ -3979,9 +3979,9 @@ const pages = [
     primaryCtaLabel: 'Check a Sony TV Model',
     inputLabel: 'Enter Sony TV Model Number',
     actionLabel: 'Check Model Year',
-    intro: 'The last letter of a Sony TV model number from 2020 to 2023 gives you the model year. An XR65A90K, for example, is a 2022 TV.',
+    intro: 'The last letter of a Sony TV model number from 2013 to 2023 gives you the model year. An XR65A90K, for example, is a 2022 TV.',
     supportingIntro: 'This works on the model number, not the serial. Sony dropped the letter in 2024, so a newer BRAVIA has to be dated by its model name instead.',
-    decoderIntro: 'Sony is already selected. Enter the TV\'s model number, not the serial. H is 2020, J is 2021, K is 2022 and L is 2023.',
+    decoderIntro: 'Sony is already selected. Enter the TV\'s model number, not the serial. The last letter gives the year, from A for 2013 to L for 2023.',
     decoderPlaceholder: 'Enter Sony TV model, e.g. XR65A90K',
     howToSteps: [
       'Find the model number on the back of the TV or in its settings menu.',
@@ -3989,12 +3989,13 @@ const pages = [
       'Treat the answer as model-generation context, not the manufacture date of your own TV.'
     ],
     decodeSectionTitle: 'What the Sony suffix can determine',
-    decodeSectionBody: 'Only the final letter matters: H is 2020, J is 2021, K is 2022 and L is 2023. Sony skipped the letter I. TVs from 2024 on, such as the K-65XR90, have no year letter at all, and the decoder tells you that instead of guessing.',
+    decodeSectionBody: 'Only the final letter matters: A is 2013, B is 2014, C is 2015, D is 2016, E is 2017, F is 2018, G is 2019, H is 2020, J is 2021, K is 2022 and L is 2023. Sony skipped the letter I. KDL models from 2006 to 2009 use the first digit of a four-digit series instead, so a KDL-40V4100 is a 2008 TV. TVs from 2024 on, such as the K-65XR90, have no year letter at all, and the decoder tells you that instead of guessing.',
     modelSectionTitle: 'What about the Sony serial number?',
     modelSectionBody: 'Sony\'s TV serials are plain numbers used for service and registration. We don\'t know of a reliable way to read a date from them, so this page doesn\'t try. Keep the serial for support calls and use the model number for age.',
     formatSectionTitle: 'Sony model numbers by period',
     formats: [
-      { label: '2020 to 2023', pattern: 'Ends in H, J, K or L', meaning: 'The last letter is the model year: 2020, 2021, 2022 or 2023.', confidence: 'Model year.' },
+      { label: '2013 to 2023', pattern: 'Ends in A to L', meaning: 'The last letter is the model year, from A for 2013 to L for 2023.', confidence: 'Model year.' },
+      { label: '2006 to 2009', pattern: 'KDL with a four-digit series, such as KDL-40V4100', meaning: 'The first series digit is the year: 2 for 2006, 3 for 2007, 4 for 2008 and 5 for 2009.', confidence: 'Model year.' },
       { label: '2024 and later', pattern: 'Starts with K-, such as K-65XR90', meaning: 'No year letter. Look up when the model was released.', confidence: 'Not in the model number.' },
       { label: 'Serial number', pattern: 'Separate number on the same label', meaning: 'Needed for warranty and repairs, but it doesn\'t show an age here.', confidence: 'No serial date decode.' }
     ],
@@ -4014,12 +4015,12 @@ const pages = [
     problems: [
       'The serial was entered. This page needs the model number.',
       'The TV is from 2024 or later and has no year letter.',
-      'The TV is from before 2020. This page only covers the letters H, J, K and L.',
+      'The TV is from 2010 to 2012, or from before 2006. Those model numbers have no year code we can read.',
       'The last letter was cut off on a receipt or listing.',
       'The number belongs to a soundbar, camera or other Sony product.'
     ],
     faqs: [
-      ['Does this page decode Sony serial numbers?', 'No. It reads the year letter in the model number of 2020 to 2023 Sony TVs.'],
+      ['Does this page decode Sony serial numbers?', 'No. It reads the year from the model number of most Sony TVs made from 2006 to 2009 and from 2013 to 2023.'],
       ['What does K mean in XR65A90K?', 'K is the letter Sony used for its 2022 TVs.'],
       ['Is model year the same as manufacture date?', 'Not quite. A 2022 model may have been built in 2022 or 2023. The model year tells you the generation.'],
       ['How do I read the model on a wall-mounted Sony TV?', 'Look in the TV\'s settings or help menu first. If that isn\'t possible, slide a phone behind the TV and take a photo of the label.'],

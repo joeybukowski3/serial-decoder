@@ -70,6 +70,16 @@ test('narrow and noindex pages expose honest interaction states', async ({ page 
     await expect(page.locator('.result-warning')).toBeHidden();
   }
 
+  await page.goto(`${baseUrl}/sony.html`, { waitUntil: 'networkidle' });
+  await page.fill('#serial', 'KDL-40V4100');
+  await page.click('#decodeBtn');
+  await expect(page.locator('#resultYear')).toHaveText('2008');
+
+  await page.goto(`${baseUrl}/whirlpool-serial-number-lookup.html`, { waitUntil: 'networkidle' });
+  await page.fill('#serial', '12345678901');
+  await page.click('#decodeBtn');
+  await expect(page.locator('.result-warning')).toContainText('may not be the serial number');
+
   await page.goto(`${baseUrl}/sony.html`, { waitUntil: 'domcontentloaded' });
   const sonyFaq = page.locator('.bp-faq-item').first();
   await sonyFaq.locator('summary').click();

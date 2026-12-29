@@ -33,6 +33,7 @@ const API_EXPORTS = [
   'resolveKenmoreDecoderFromPrefix',
   'getVizioModelDecodeInput',
   'getModelYearHelp',
+  'getDigitsOnlySerialHelp',
   'isModelYearBrand',
   'isLikelyVizioModelValue',
   'sanitizeAlertText',
