@@ -132,7 +132,7 @@ test('Smart Lookup with an individual manufacture year: sidebar card has correct
     const mount = document.getElementById('smartLookupItemAssistMount');
     return mount ? Array.from(mount.children).map((el) => el.id || el.className) : [];
   });
-  expect(orderedIds).toEqual(['smartLookupItemAssistCard', 'rcv-acv-sidebar-card']);
+  expect(orderedIds).toEqual(['smartLookupItemAssistCard', 'rcv-acv-sidebar-card', 'rcv-acv-sidebar-card parts-finder-card']);
 
   const url = new URL(await card.locator('.rcv-acv-sidebar-cta').getAttribute('href'), BASE_URL);
   expect(url.searchParams.get('age')).toBe(String(new Date().getFullYear() - 2018));

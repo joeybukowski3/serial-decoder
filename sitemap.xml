@@ -71,6 +71,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.decodemyitem.com/appliance-parts-finder</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.decodemyitem.com/sales-tax-decalculator</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -44,7 +44,8 @@ const approvedSitemapAdditions = [
   '/rheem-history',
   '/trane-history',
   '/lennox-history',
-  '/goodman-history'
+  '/goodman-history',
+  '/appliance-parts-finder'
 ];
 // Pages deliberately taken out of the sitemap after the baseline (noindex, follow).
 const approvedSitemapRemovals = ['/decoder-tool'];
