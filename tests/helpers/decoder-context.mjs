@@ -32,6 +32,8 @@ const API_EXPORTS = [
   'extractKenmoreModelPrefix',
   'resolveKenmoreDecoderFromPrefix',
   'getVizioModelDecodeInput',
+  'getModelYearHelp',
+  'isModelYearBrand',
   'isLikelyVizioModelValue',
   'sanitizeAlertText',
   'getKenmorePrefixDropdownOptions',
