@@ -28,7 +28,9 @@ async function openPage(viewport = { width: 1440, height: 1000 }) {
     if (/generativelanguage\.googleapis\.com|api\.groq\.com/i.test(url)) {
       diagnostics.providerRequests.push(url);
     }
-    if (/localhost:3001\/api\//i.test(url) && !/\/api\/refine-serial-date(?:\?|$)/i.test(url)) {
+    // Every finished decode is saved to the owner's search log.
+    const isSearchLog = /\/api\/alerts$/i.test(url) && (request.postData() || '').startsWith('{"type":"search"');
+    if (/localhost:3001\/api\//i.test(url) && !/\/api\/refine-serial-date(?:\?|$)/i.test(url) && !isSearchLog) {
       diagnostics.unexpectedApiRequests.push(url);
     }
   });
