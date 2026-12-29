@@ -21,7 +21,10 @@ import {
   buildRcvAcvUrl,
   getRcvAcvSidebarCopy,
 } from '/lib/rcv-acv-linkout-helpers.js';
-import { PREFILL_KEY } from '/lib/parts-finder/helpers.js';
+
+// Same key as PREFILL_KEY in lib/parts-finder/helpers.js. Repeated here so decoder pages
+// do not download the whole parts finder just to show one card.
+const PARTS_PREFILL_KEY = 'dmiPartsFinder';
 
 function buildRcvAcvSidebarCard(url, basis) {
   const card = document.createElement('div');
@@ -57,7 +60,7 @@ function buildPartsFinderCard() {
   const model = document.getElementById('modelNumber')?.value || '';
   card.querySelector('a').addEventListener('click', () => {
     try {
-      sessionStorage.setItem(PREFILL_KEY, JSON.stringify({ brand, model, source: 'serial-decoder' }));
+      sessionStorage.setItem(PARTS_PREFILL_KEY, JSON.stringify({ brand, model, source: 'serial-decoder' }));
     } catch { /* storage is unavailable, so the page opens empty */ }
   });
   return card;

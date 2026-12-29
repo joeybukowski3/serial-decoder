@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { APPLIANCES, GENERAL_SAFETY, SYMPTOMS } from '../../lib/parts-finder/tree.js';
 import {
-  BRANDS, PARTS_AFFILIATE_TEMPLATE, buildOutboundUrl, buildPartsUrl, isAffiliateActive,
+  BRANDS, PARTS_AFFILIATE_TEMPLATE, PREFILL_KEY, buildOutboundUrl, buildPartsUrl, isAffiliateActive,
   matchApplianceType, normalizeModel, parsePrefill, renderReferenceHtml, resolveBrandId, symptomsFor,
 } from '../../lib/parts-finder/helpers.js';
 
@@ -16,6 +16,12 @@ test('model cleanup', () => {
   assert.equal(normalizeModel('  wrf 555-sdfz/04 '), 'WRF555SDFZ04');
   for (const bad of ['', null, undefined, 'A1', 'REFRIGERATOR', '1'.repeat(26)]) assert.equal(normalizeModel(bad), '');
   assert.match(normalizeModel('<script>alert(1)</script>'), /^[A-Z0-9]*$/);
+});
+
+test('both result cards use the storage key the finder reads', () => {
+  assert.ok(read('rcv-acv-linkout.js').includes(`const PARTS_PREFILL_KEY = '${PREFILL_KEY}'`));
+  assert.ok(read('smart-lookup-controller.js').includes(PREFILL_KEY));
+  assert.doesNotMatch(read('rcv-acv-linkout.js'), /from '\/lib\/parts-finder/);
 });
 
 test('retailer addresses', () => {
