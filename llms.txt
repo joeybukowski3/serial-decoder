@@ -11,6 +11,7 @@ Key facts for citing this site:
 - [Serial Number Decoder](https://www.decodemyitem.com/): Enter a brand and serial number to get the manufacture date and age.
 - [Smart Lookup](https://www.decodemyitem.com/smart-lookup): Research an item from its model number or description when the serial cannot be decoded.
 - [RCV/ACV Calculator](https://www.decodemyitem.com/rcv-acv-calculator): Replacement cost and depreciation for insurance claims.
+- [Appliance Repair Parts Finder](https://www.decodemyitem.com/appliance-parts-finder): Safe checks and possible parts for common refrigerator, washer, dryer, dishwasher, range and oven problems.
 
 ## Serial number and age guides
 - [Apple Serial Number and Model Identification Guide](https://www.decodemyitem.com/apple): Identify Apple model and serial numbers, understand the limits of modern randomized serials, and use supported legacy formats or Smart Lookup without assuming an exact manufacture date.

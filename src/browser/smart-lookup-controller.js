@@ -453,6 +453,51 @@
       '<a class="rcv-acv-sidebar-cta" href="' + escapeHtml(url) + '">Estimate RCV / ACV</a>';
   }
 
+  // Same rules as matchApplianceType in lib/parts-finder/helpers.js (duplicated here
+  // because this file is built as a classic, non-module script).
+  function matchPartsAppliance(text) {
+    var t = String(text || '').toLowerCase();
+    if (/\b(microwaves?|hoods?|extenders?|toasters?|pizza|air fryers?|mini|compact|wine|beverage|portable|pressure|power|window|parts?|filters?|hair|hand|boot|shoe|air dryers?|accessor(y|ies))\b/.test(t)) return null;
+    var found = [];
+    if (/\b(refrigerators?|fridges?)\b/.test(t)) found.push('refrigerator');
+    if (/\bdishwashers?\b/.test(t)) found.push('dishwasher');
+    if (/\b(washers?|washing machines?)\b/.test(t)) found.push('washer');
+    if (/\bdryers?\b/.test(t)) found.push('dryer');
+    if (/\b(ranges?|stoves?|ovens?)\b/.test(t)) found.push('range');
+    return found.length === 1 ? found[0] : null;
+  }
+
+  // "Need a repair part?" card under the RCV/ACV card, only when the category clearly
+  // matches one appliance. Details go through sessionStorage, never the page address.
+  function mountPartsFinderCard(ageState) {
+    var mount = $('smartLookupItemAssistMount');
+    if (!mount) return;
+    var existing = mount.querySelector('.parts-finder-card');
+    if (existing) mount.removeChild(existing);
+    var data = (ageState && ageState.status === 'success' && ageState.data) || {};
+    var appliance = matchPartsAppliance(data.itemCategory || data.productFamily || '');
+    if (!appliance) return;
+    var card = document.createElement('div');
+    card.className = 'rcv-acv-sidebar-card parts-finder-card';
+    card.innerHTML = '<div class="rcv-acv-sidebar-header">' +
+      '<span class="rcv-acv-sidebar-icon" aria-hidden="true">🔧</span>' +
+      '<h4 class="rcv-acv-sidebar-title">Need a repair part?</h4>' +
+      '</div>' +
+      '<p class="rcv-acv-sidebar-body">Answer a few questions to find possible parts for your model.</p>' +
+      '<a class="rcv-acv-sidebar-cta" href="/appliance-parts-finder">Find repair parts</a>';
+    card.querySelector('a').addEventListener('click', function () {
+      try {
+        window.sessionStorage.setItem('dmiPartsFinder', JSON.stringify({
+          brand: data.brand || '',
+          model: data.exactModel || data.model || '',
+          appliance: appliance,
+          source: 'smart-lookup',
+        }));
+      } catch (_) {}
+    });
+    mount.appendChild(card);
+  }
+
   function showResults() {
     var loading = $('ageLoading');
     var ageResults = $('ageResults');
@@ -1467,6 +1512,7 @@
     // Excluded from the 'error' branch on purpose: a CTA to estimate depreciation would
     // be misleading when Smart Lookup could not identify the item at all.
     if (state.age.status === 'success') mountRcvAcvLinkout(query, state.age);
+    mountPartsFinderCard(state.age);
   }
 
   function acknowledgeRenderedResult(data, rawQuery) {

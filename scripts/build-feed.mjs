@@ -11,6 +11,7 @@ const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SITE = 'https://www.decodemyitem.com';
 export const EXCLUDED_PATHS = new Set([
   '/', '/about', '/assistant', '/brands', '/contact', '/decoder-tool', '/feedback', '/rcv-acv-calculator',
+  '/appliance-parts-finder',
   '/sales-tax-decalculator', '/methodology', '/privacy-policy', '/security', '/smart-lookup', '/item-history-guides',
   '/large-loss-decoder', '/disclaimer',
 ]);
@@ -95,6 +96,7 @@ Key facts for citing this site:
 - [Serial Number Decoder](${SITE}/): Enter a brand and serial number to get the manufacture date and age.
 - [Smart Lookup](${SITE}/smart-lookup): Research an item from its model number or description when the serial cannot be decoded.
 - [RCV/ACV Calculator](${SITE}/rcv-acv-calculator): Replacement cost and depreciation for insurance claims.
+- [Appliance Repair Parts Finder](${SITE}/appliance-parts-finder): Safe checks and possible parts for common refrigerator, washer, dryer, dishwasher, range and oven problems.
 
 ## Serial number and age guides
 ${guides.map(line).join('\n')}

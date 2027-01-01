@@ -22,6 +22,10 @@ import {
   getRcvAcvSidebarCopy,
 } from '/lib/rcv-acv-linkout-helpers.js';
 
+// Same key as PREFILL_KEY in lib/parts-finder/helpers.js. Repeated here so decoder pages
+// do not download the whole parts finder just to show one card.
+const PARTS_PREFILL_KEY = 'dmiPartsFinder';
+
 function buildRcvAcvSidebarCard(url, basis) {
   const card = document.createElement('div');
   card.className = 'rcv-acv-sidebar-card';
@@ -35,6 +39,30 @@ function buildRcvAcvSidebarCard(url, basis) {
   card.querySelector('.rcv-acv-sidebar-body').textContent = getRcvAcvSidebarCopy(basis);
   const cta = card.querySelector('.rcv-acv-sidebar-cta');
   cta.href = url;
+  return card;
+}
+
+// "Need a repair part?" card, shown under the RCV/ACV card for appliances. It shares that
+// card's classes so the two look alike. The details go through sessionStorage rather than
+// the link, because Google Analytics records page addresses. One brand covers several
+// appliance types, so the type is left for the visitor to choose.
+function buildPartsFinderCard() {
+  const card = document.createElement('div');
+  card.className = 'rcv-acv-sidebar-card parts-finder-card';
+  card.innerHTML =
+    '<div class="rcv-acv-sidebar-header">' +
+      '<span class="rcv-acv-sidebar-icon" aria-hidden="true">🔧</span>' +
+      '<h4 class="rcv-acv-sidebar-title">Need a repair part?</h4>' +
+    '</div>' +
+    '<p class="rcv-acv-sidebar-body">Answer a few questions to find possible parts for your model.</p>' +
+    '<a class="rcv-acv-sidebar-cta" href="/appliance-parts-finder">Find repair parts</a>';
+  const brand = document.getElementById('brand')?.value || '';
+  const model = document.getElementById('modelNumber')?.value || '';
+  card.querySelector('a').addEventListener('click', () => {
+    try {
+      sessionStorage.setItem(PARTS_PREFILL_KEY, JSON.stringify({ brand, model, source: 'serial-decoder' }));
+    } catch { /* storage is unavailable, so the page opens empty */ }
+  });
   return card;
 }
 
@@ -52,8 +80,7 @@ function handleDecoderResult(summaryLayerNode) {
   const mount = summaryLayerNode.querySelector('#itemAssistMount');
   if (!mount) return;
 
-  const existing = mount.querySelector('.rcv-acv-sidebar-card');
-  if (existing) existing.remove();
+  mount.querySelectorAll('.rcv-acv-sidebar-card').forEach((existing) => existing.remove());
 
   const resultYearEl = document.getElementById('resultYear');
   const yearText = resultYearEl ? resultYearEl.textContent : '';
@@ -75,6 +102,7 @@ function handleDecoderResult(summaryLayerNode) {
   const url = buildRcvAcvUrl({ age, item: itemId, source: 'serial-decoder', basis });
 
   mount.appendChild(buildRcvAcvSidebarCard(url, basis));
+  if (getActiveDecoderCategory() === 'appliances') mount.appendChild(buildPartsFinderCard());
 }
 
 // #serialSummaryLayer is a persistent node that the decoder repopulates via innerHTML on

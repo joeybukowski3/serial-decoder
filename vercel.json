@@ -430,6 +430,10 @@
       "destination": "/rcv-acv-calculator.html"
     },
     {
+      "source": "/appliance-parts-finder",
+      "destination": "/appliance-parts-finder.html"
+    },
+    {
       "source": "/sales-tax-decalculator",
       "destination": "/sales-tax-decalculator.html"
     },
