@@ -41,7 +41,7 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <style>
     .pf-step { max-width: 720px; margin: 0 auto; }
-    .pf-step h2 { margin: 0 0 8px; font-size: 1.35rem; color: #0f1b2d; scroll-margin-top: 96px; }
+    .pf-step h2 { margin: 0 0 8px; font-size: 1.35rem; color: #0f1b2d; scroll-margin-top: 140px; }
     .pf-step h2:focus { outline: none; }
     .pf-step h3 { margin: 20px 0 8px; font-size: 1rem; color: #0f1b2d; }
     .pf-step p, .pf-step li { font-size: 15px; line-height: 1.6; color: #46566b; }
@@ -63,11 +63,51 @@
     .pf-note, .pf-stop { margin-bottom: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid #f0cf9f; background: #fff7ea; }
     .pf-stop { border: 2px solid #b42318; background: #fef3f2; }
     .pf-note p:last-child, .pf-stop p:last-child { margin-bottom: 0; }
-    .pf-ref-item { padding: 16px 0; border-top: 1px solid #d9e1ea; }
-    .bp-section-card-head + .pf-ref-item { border-top: 0; padding-top: 0; }
-    .pf-ref-item h3 { margin: 0 0 8px; font-size: 1rem; }
-    .pf-ref-item .bullet-list { margin: 4px 0 10px; }
-    .pf-ref-item li { font-size: 14px; }
+    /* One color per appliance, in the style of the decoder's category tabs */
+    [data-appliance] { --pf: #46566b; --pf-tint: #e6ebf1; }
+    [data-appliance="refrigerator"] { --pf: #1a5fa8; --pf-tint: #e0edfb; }
+    [data-appliance="washer"] { --pf: #08705e; --pf-tint: #dcf5ee; }
+    [data-appliance="dryer"] { --pf: #a3430c; --pf-tint: #fdebdc; }
+    [data-appliance="dishwasher"] { --pf: #5b3fa6; --pf-tint: #ebe5fa; }
+    [data-appliance="range"] { --pf: #96306f; --pf-tint: #f9e6f2; }
+    .calc-panel { display: flex; flex-direction: column; }
+    .pf-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .pf-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 76px; padding: 10px 4px; border: 2px solid transparent; border-radius: 12px; background: var(--pf-tint); color: var(--pf); font: 700 13px/1.25 Sora, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+    .pf-tab .material-symbols-outlined { width: 1em; overflow: hidden; font-size: 28px; line-height: 1; }
+    .pf-tab:hover { border-color: var(--pf); }
+    .pf-tab[aria-selected="true"] { background: var(--pf); color: #ffffff; }
+    .pf-tab:focus-visible, .pf-ref-item summary:focus-visible { outline: 3px solid #0f1b2d; outline-offset: 2px; }
+    #pfBody { margin-top: 20px; }
+    /* Until an appliance is picked, the question sits above the tabs */
+    #pfBody:not([data-appliance]) { display: contents; }
+    #pfBody:not([data-appliance]) .pf-step { order: -1; width: 100%; max-width: none; }
+    #pfBody[data-appliance] .pf-step { max-width: none; padding: 18px; border: 1px solid var(--pf); border-top-width: 5px; border-radius: 14px; }
+    #pfBody[data-appliance] .pf-options .calc-btn:hover { border-color: var(--pf); color: var(--pf); }
+    #pfBody[data-appliance] .pf-options .calc-btn[aria-pressed="true"] { border-color: var(--pf); background: var(--pf-tint); }
+    .pf-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: #46566b; font-size: 13px; }
+    .pf-progress progress { flex: 1; height: 8px; border: 0; border-radius: 4px; overflow: hidden; background: var(--pf-tint); accent-color: var(--pf); appearance: none; }
+    .pf-progress progress::-webkit-progress-bar { background: var(--pf-tint); }
+    .pf-progress progress::-webkit-progress-value { background: var(--pf); }
+    .pf-progress progress::-moz-progress-bar { background: var(--pf); }
+    .pf-ref { margin-top: 24px; }
+    .pf-ref h2 { margin: 0 0 10px; font-size: 1.1rem; color: #0f1b2d; }
+    .pf-ref[data-appliance="any"] { --pf: #b42318; --pf-tint: #fef3f2; }
+    .pf-ref-item { margin-bottom: 8px; border: 1px solid #d9e1ea; border-left: 5px solid var(--pf); border-radius: 10px; padding: 0 16px; }
+    .pf-ref-item[open] { padding-bottom: 12px; }
+    .pf-ref-item summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 -16px; padding: 4px 16px; border-radius: 0 9px 9px 0; cursor: pointer; list-style: none; }
+    .pf-ref-item summary::-webkit-details-marker { display: none; }
+    .pf-ref-item summary::after { content: "+"; flex-shrink: 0; color: var(--pf); font-size: 22px; line-height: 1; }
+    .pf-ref-item[open] summary::after { content: "\2212"; }
+    .pf-ref-item summary:hover, .pf-ref-item[open] summary { background: var(--pf-tint); }
+    .pf-ref-item h3 { margin: 0; font-size: 15px; line-height: 1.4; color: #0f1b2d; }
+    .pf-ref-item p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: #46566b; }
+    .pf-ref-item .bullet-list { margin: 4px 0 0; }
+    .pf-ref-item li { font-size: 14px; color: #46566b; }
+    .pf-ref-item strong { color: #0f1b2d; }
+    @media (min-width: 760px) {
+      .pf-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .pf-ref-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    }
     @media (min-width: 600px) { .pf-options { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
@@ -147,9 +187,199 @@
     </section>
 
     <section class="calc-shell" id="finder">
-      <div class="calc-panel">
-        <div class="pf-step" id="partsFinder">
-          <noscript><p>The step-by-step finder needs JavaScript. The full list of problems, checks and possible parts is below.</p></noscript>
+      <div class="calc-panel" id="pfPanel">
+        <div class="pf-tabs" id="pfTabs" role="tablist" aria-label="Choose your appliance" hidden></div>
+        <div id="pfBody">
+          <div class="pf-step" id="partsFinder">
+            <noscript><p>The step-by-step finder needs JavaScript. The full list of problems, checks and possible parts is below.</p></noscript>
+          </div>
+          <!-- parts reference: start (built from lib/parts-finder/tree.js by npm run build:parts-finder) -->
+          <section class="pf-ref" id="parts-refrigerator" data-appliance="refrigerator">
+            <h2>Refrigerator problems and possible parts</h2>
+            <details class="pf-ref-item" name="pf-refrigerator" data-symptom="fridge-warm-freezer-cold">
+              <summary><h3>Fridge is warm but the freezer is cold</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>Food is not blocking the air vents inside.</li><li>The temperature is set correctly.</li><li>The door closes fully and seals all the way around.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Evaporator fan motor:</strong> It blows cold air from the freezer into the fridge.</li><li><strong>Defrost heater:</strong> If it fails, ice can build up and block the airflow.</li><li><strong>Defrost thermostat or sensor:</strong> It helps control the defrost cycle that clears the ice.</li><li><strong>Air damper:</strong> This small door lets cold air into the fridge and can stick shut.</li></ul></div></div>
+              <p>Never chip ice away with a sharp tool, because it can puncture the cooling system.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-refrigerator" data-symptom="fridge-freezer-warm">
+              <summary><h3>Fridge and freezer are both warm</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>It has power: the light comes on and the breaker has not tripped.</li><li>The temperature is set correctly.</li><li>The condenser coils are free of dust, if you can reach them with the fridge unplugged.</li><li>There is space around the fridge for air to move.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Condenser fan motor:</strong> It cools the coils and compressor so the fridge can shed heat.</li><li><strong>Evaporator fan motor:</strong> It moves cold air through both compartments.</li><li><strong>Start relay:</strong> It helps the compressor start.</li><li><strong>Temperature control or sensor:</strong> It tells the fridge when to cool.</li><li><strong>Control board:</strong> It runs the fans and compressor. Rule out the other parts first.</li></ul></div></div>
+              <p>If the fridge still does not cool, the sealed cooling system may be at fault. Only a certified technician should work on that.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-refrigerator" data-symptom="fridge-ice-maker">
+              <summary><h3>Ice maker is not working</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The ice maker is switched on and its arm is down, if it has one.</li><li>The water supply valve is open and the line is not kinked.</li><li>The water filter is not overdue for a change.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Water filter:</strong> A clogged filter slows the water going to the ice maker.</li><li><strong>Water inlet valve:</strong> It lets water into the ice maker.</li><li><strong>Ice maker assembly:</strong> The unit itself can wear out, even when it is getting water.</li></ul></div></div>
+              <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-refrigerator" data-symptom="fridge-leaking">
+              <summary><h3>Water is leaking</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The drain opening inside is not blocked by food or ice.</li><li>The water line connections behind the fridge are dry.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Water inlet valve:</strong> A worn or cracked valve can drip at the back.</li><li><strong>Water line:</strong> The tubing can crack or come loose.</li><li><strong>Drain pan:</strong> A cracked pan lets defrost water reach the floor.</li></ul></div></div>
+              <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-refrigerator" data-symptom="fridge-noisy">
+              <summary><h3>It is noisy</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The fridge is level and does not rock.</li><li>Nothing is touching the back or sides.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Evaporator fan motor:</strong> A worn motor, or ice around the fan, makes noise inside the freezer.</li><li><strong>Condenser fan motor:</strong> A worn motor or trapped dirt makes noise at the back, near the floor.</li></ul></div></div>
+              <p>Loud clicking or buzzing from the compressor, along with poor cooling, needs a professional.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-refrigerator" data-symptom="fridge-sealed-system">
+              <summary><h3>Refrigerant leak, oily residue or a failed compressor</h3></summary>
+              <p><strong>Stop here and call a certified appliance technician. Refrigerant, the compressor and evaporator leaks are part of the sealed cooling system, which is not a do-it-yourself repair.</strong></p>
+              <p>What is safe to do:</p><ul class="bullet-list"><li>Unplug the fridge.</li><li>Move food to a cooler or another fridge.</li></ul>
+              <p>Do not puncture, cut or heat any tubing.</p>
+            </details>
+          </section>
+          <section class="pf-ref" id="parts-washer" data-appliance="washer">
+            <h2>Washer problems and possible parts</h2>
+            <details class="pf-ref-item" name="pf-washer" data-symptom="washer-wont-drain">
+              <summary><h3>It will not drain</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The drain hose is not kinked or crushed.</li><li>The pump filter is clear, if your washer has one you can reach.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Drain pump:</strong> It pushes the water out and can clog or fail.</li><li><strong>Drain hose:</strong> It can be blocked or damaged.</li><li><strong>Lid switch or door lock:</strong> Many washers will not drain unless they sense that the door is shut.</li></ul></div></div>
+              <p>Water left in the tub may be hot. Let it cool before you go near it.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-washer" data-symptom="washer-wont-spin">
+              <summary><h3>It will not spin</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The load is balanced and not too big.</li><li>The lid or door is latched.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Lid switch or door lock:</strong> The washer will not spin if it thinks the door is open.</li><li><strong>Drive belt:</strong> On belt-driven washers, a worn or broken belt stops the drum.</li><li><strong>Drive coupler:</strong> On some top loaders, it links the motor to the drum and can wear out.</li><li><strong>Drain pump:</strong> Many washers will not spin until the water has drained.</li></ul></div></div>
+              <p>Never reach into a drum that is still moving.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-washer" data-symptom="washer-wont-fill">
+              <summary><h3>It will not fill with water</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>Both the hot and cold taps are fully open.</li><li>The hoses are not kinked.</li><li>The small screens where the hoses connect are clear. Turn off both taps before you look.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Water inlet valve:</strong> It opens to let hot and cold water in.</li><li><strong>Water level switch:</strong> If it fails, the washer may think it is already full.</li><li><strong>Lid switch:</strong> Some top loaders will not fill if the lid switch has failed.</li></ul></div></div>
+              <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-washer" data-symptom="washer-leaking">
+              <summary><h3>It is leaking</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The hose connections are tight.</li><li>You are using the right type and amount of detergent.</li><li>The washer is not overloaded.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Door seal:</strong> On front loaders, a torn or dirty seal leaks at the front.</li><li><strong>Inlet hoses:</strong> Old hoses can crack or leak where they connect.</li><li><strong>Drain pump:</strong> A cracked pump or worn seal leaks underneath.</li><li><strong>Tub seal:</strong> A worn seal leaks from under the middle of the tub. This is usually a professional repair.</li></ul></div></div>
+              <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-washer" data-symptom="washer-shaking">
+              <summary><h3>It shakes hard</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>All the feet touch the floor and the washer is level.</li><li>The load is balanced.</li><li>The shipping bolts were removed, if it is a newly installed front loader.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Suspension rods or springs:</strong> They hold the tub steady and wear out with age.</li><li><strong>Shock absorbers:</strong> On front loaders, they soak up movement during the spin.</li></ul></div></div>
+              <p>Stop the cycle if the washer is moving across the floor. Get help to move it, because it is heavy.</p>
+            </details>
+          </section>
+          <section class="pf-ref" id="parts-dryer" data-appliance="dryer">
+            <h2>Dryer problems and possible parts</h2>
+            <details class="pf-ref-item" name="pf-dryer" data-symptom="dryer-no-heat">
+              <summary><h3>It runs but there is no heat (electric)</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>It is not set to an air-only or fluff cycle.</li><li>The lint screen and vent are clear.</li><li>Both halves of the dryer breaker are on. The drum can turn with only one half working.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Heating element:</strong> It makes the heat and can burn out.</li><li><strong>Thermal fuse:</strong> It cuts the heat for good if the dryer overheats, often because of a blocked vent.</li><li><strong>Thermostat:</strong> It controls the temperature and can stop the heat if it fails.</li></ul></div></div>
+              <p>Electric dryers use 240 volts. If the breaker trips again after you reset it, call an electrician.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-dryer" data-symptom="dryer-slow">
+              <summary><h3>It takes too long to dry (electric)</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The lint screen is clean.</li><li>The vent is clear all the way to the outside.</li><li>The dryer is not overloaded.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Moisture sensor:</strong> A dirty or faulty sensor can misjudge how wet the clothes are.</li><li><strong>Cycling thermostat:</strong> If it fails, the dryer may not get hot enough.</li><li><strong>Heating element:</strong> A partly failed element gives weak heat.</li></ul></div></div>
+              <p>A blocked vent is a fire risk. Do not use the dryer until the vent is clear.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-dryer" data-symptom="dryer-gas-heat">
+              <summary><h3>It has no heat, weak heat or takes too long to dry (gas)</h3></summary>
+              <p><strong>Do not try to repair this yourself. If the checks below do not help, call a professional. Work on burners, ignition or the gas supply is a job for a licensed professional.</strong></p>
+              <p>What is safe to do:</p><ul class="bullet-list"><li>Make sure it is not set to an air-only or fluff cycle.</li><li>Clean the lint screen.</li><li>Check that nothing is blocking the vent flap outside.</li></ul>
+              <p>If you smell gas at any time, leave the building and call the gas company or 911 from outside.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-dryer" data-symptom="dryer-wont-start">
+              <summary><h3>It will not start</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>It has power and the breaker has not tripped.</li><li>The door is latched.</li><li>The control lock is off.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Door switch:</strong> The dryer will not start if it thinks the door is open.</li><li><strong>Thermal fuse:</strong> On many dryers, a blown fuse stops the motor.</li><li><strong>Start switch:</strong> It can wear out and stop sending the start signal.</li></ul></div></div>
+              <p>Do not use the dryer if the plug or cord is scorched, melted or hot. On a gas dryer, leave the gas line alone.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-dryer" data-symptom="dryer-drum">
+              <summary><h3>It runs but the drum will not turn</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The load is not jammed or too big.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Drive belt:</strong> It turns the drum and can snap or slip off.</li><li><strong>Idler pulley:</strong> It keeps the belt tight.</li><li><strong>Drum rollers:</strong> Worn or seized rollers can stop the drum.</li></ul></div></div>
+              <p>Stop using the dryer until it is fixed, because clothes can overheat in a still drum. On a gas dryer, leave the gas line alone.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-dryer" data-symptom="dryer-noisy">
+              <summary><h3>It squeaks or thumps</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>Nothing is loose in the drum, such as coins, buttons or a shoe.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Drum rollers:</strong> Worn rollers squeak or thump as the drum turns.</li><li><strong>Idler pulley:</strong> A worn pulley often squeals.</li><li><strong>Drum glides:</strong> Worn glides let the drum rub or scrape.</li><li><strong>Drive belt:</strong> A frayed belt can thump with each turn.</li></ul></div></div>
+              <p>Stop using the dryer if you smell burning. On a gas dryer, leave the gas line alone.</p>
+            </details>
+          </section>
+          <section class="pf-ref" id="parts-dishwasher" data-appliance="dishwasher">
+            <h2>Dishwasher problems and possible parts</h2>
+            <details class="pf-ref-item" name="pf-dishwasher" data-symptom="dishwasher-wont-drain">
+              <summary><h3>It will not drain</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The filter is clean.</li><li>The drain hose is not kinked.</li><li>The knockout plug was removed, if a garbage disposal was just installed.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Drain pump:</strong> It pushes the water out and can jam or fail.</li><li><strong>Drain hose:</strong> It can be blocked or damaged.</li><li><strong>Check valve:</strong> If it sticks shut, water cannot leave.</li></ul></div></div>
+              <p>Watch for broken glass around the filter.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-dishwasher" data-symptom="dishwasher-not-cleaning">
+              <summary><h3>Dishes come out dirty</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The filter and spray arms are clean.</li><li>Hot water reaches the kitchen tap.</li><li>The spray arms spin freely and no dishes block them.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Spray arm:</strong> A cracked or clogged arm cannot spray properly.</li><li><strong>Water inlet valve:</strong> If it does not open fully, too little water gets in.</li><li><strong>Circulation pump:</strong> It pushes water through the spray arms.</li></ul></div></div>
+              <p>Let the inside cool first, because the heating element can be hot.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-dishwasher" data-symptom="dishwasher-leaking">
+              <summary><h3>It is leaking</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>The dishwasher is level.</li><li>The door closes fully and nothing is in the way.</li><li>You are using dishwasher detergent, not dish soap.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Door gasket:</strong> A worn or dirty gasket lets water out around the door.</li><li><strong>Spray arm:</strong> A cracked arm can spray water at the door.</li><li><strong>Water inlet valve:</strong> A valve that sticks open can overfill the tub.</li></ul></div></div>
+              <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-dishwasher" data-symptom="dishwasher-wont-start">
+              <summary><h3>It will not start</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>It has power and the breaker has not tripped.</li><li>The door is latched.</li><li>The control lock and delay start are off.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Door latch:</strong> The dishwasher will not start unless it senses that the door is shut.</li><li><strong>Thermal fuse:</strong> It cuts the power if the controls overheat.</li><li><strong>Control panel:</strong> Worn buttons may not send the start signal.</li></ul></div></div>
+              <p>Many dishwashers are wired in and have no plug, so switch off the breaker.</p>
+            </details>
+          </section>
+          <section class="pf-ref" id="parts-range" data-appliance="range">
+            <h2>Range or oven problems and possible parts</h2>
+            <details class="pf-ref-item" name="pf-range" data-symptom="range-burner">
+              <summary><h3>A surface burner will not heat (electric)</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>Both halves of the range breaker are on. The lights can work with only one half on.</li><li>The coil is fully seated, if it is a coil burner. Let it cool first.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Coil or radiant element:</strong> It makes the heat and can burn out.</li><li><strong>Burner socket (coil burners):</strong> The coil plugs into it, and the contacts can burn or loosen.</li><li><strong>Infinite switch:</strong> It sits behind the knob and controls how much power the burner gets.</li></ul></div></div>
+              <p>Electric ranges use 240 volts. Do not use a glass cooktop that is cracked.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-range" data-symptom="range-oven-no-heat">
+              <summary><h3>The oven will not heat (electric)</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>Both halves of the range breaker are on.</li><li>It is not in demo mode, control lock or delay start.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Bake element:</strong> This is the lower element, which does most of the heating.</li><li><strong>Broil element:</strong> This is the upper element, used for broiling and sometimes for preheating.</li><li><strong>Oven sensor:</strong> A faulty sensor gives the oven the wrong temperature.</li><li><strong>Control board:</strong> It sends power to the elements. Rule out the other parts first.</li></ul></div></div>
+              <p>Electric ovens use 240 volts. Let the oven cool fully before you look inside.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-range" data-symptom="range-oven-temperature">
+              <summary><h3>The oven temperature is off (electric)</h3></summary>
+              <div class="pf-ref-cols"><div><p>Check first:</p><ul class="bullet-list"><li>Compare the setting with an oven thermometer.</li><li>Look up how to calibrate the oven in its manual.</li></ul></div>
+              <div><p>Possible parts:</p><ul class="bullet-list"><li><strong>Oven sensor:</strong> It measures the temperature and can drift or fail.</li><li><strong>Door gasket:</strong> A worn gasket lets heat escape.</li></ul></div></div>
+              <p>Let the oven cool fully before you check the door gasket.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-range" data-symptom="range-gas-heat">
+              <summary><h3>A burner or the oven will not light, heat or hold its temperature (gas)</h3></summary>
+              <p><strong>Do not try to repair this yourself. If the checks below do not help, call a professional. Work on burners, ignition or the gas supply is a job for a licensed professional.</strong></p>
+              <p>What is safe to do:</p><ul class="bullet-list"><li>Turn every burner and the oven off.</li><li>Make sure the range is plugged in, because most need power to light.</li><li>Once cool, check that each burner cap sits flat.</li></ul>
+              <p>If you smell gas at any time, leave the building and call the gas company or 911 from outside.</p>
+            </details>
+          </section>
+          <section class="pf-ref" id="parts-any" data-appliance="any">
+            <h2>Stop and get help first</h2>
+            <details class="pf-ref-item" name="pf-any" data-symptom="danger-gas-smell">
+              <summary><h3>You smell gas</h3></summary>
+              <p><strong>Leave now. Do not try to find or fix the leak yourself.</strong></p>
+              <p>What is safe to do:</p><ul class="bullet-list"><li>Leave the building now and take everyone with you.</li><li>Do not touch light switches, plugs or appliances, and do not light anything.</li><li>Call the gas company or 911 from outside.</li></ul>
+              <p>Do not go back in until the gas company or fire department says it is safe.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-any" data-symptom="danger-electrical">
+              <summary><h3>You notice a burning smell, smoke, sparks, melted parts or a shock</h3></summary>
+              <p><strong>Stop using it and call a professional. Do not turn it back on to test it.</strong></p>
+              <p>What is safe to do:</p><ul class="bullet-list"><li>If there is a fire, leave and call 911.</li><li>Stop using the appliance.</li><li>Unplug it or switch off its breaker, but only if that is safe.</li></ul>
+              <p>Do not touch the appliance if it is wet or has given anyone a shock.</p>
+            </details>
+            <details class="pf-ref-item" name="pf-any" data-symptom="microwave-internal">
+              <summary><h3>Your microwave needs an internal repair</h3></summary>
+              <p><strong>Stop here and call a professional, or replace the microwave. Do not open it.</strong></p>
+              <p>What is safe to do:</p><ul class="bullet-list"><li>Unplug the microwave and stop using it.</li><li>Leave the outer cover on.</li></ul>
+              <p>A microwave can hold a deadly electrical charge even after it is unplugged.</p>
+            </details>
+          </section>          <!-- parts reference: end -->
         </div>
       </div>
     </section>
@@ -160,193 +390,6 @@
         <p>Before you look any further, unplug the appliance or switch off its breaker, and turn off the water if it uses any. If you are unsure about anything, call a professional.</p>
         <p>These lists show possible parts only. They cannot confirm what is wrong with your appliance. Check that any part fits your full model number before you buy, and for an older appliance, compare the repair cost with the price of a new one. You can <a href="/how-old-is-my-appliance">check how old your appliance is</a> or <a href="/find-model-serial-number">find the model number label</a> first.</p>
       </div>
-<!-- parts reference: start (built from lib/parts-finder/tree.js by npm run build:parts-finder) -->
-        <div class="bp-section-card bp-full-width" id="parts-any">
-          <div class="bp-section-card-head"><h2>Stop and get help first</h2></div>
-          <div class="pf-ref-item" data-symptom="danger-gas-smell">
-            <h3>You smell gas</h3>
-            <p><strong>Leave now. Do not try to find or fix the leak yourself.</strong></p>
-            <p>What is safe to do:</p><ul class="bullet-list"><li>Leave the building now and take everyone with you.</li><li>Do not touch light switches, plugs or appliances, and do not light anything.</li><li>Call the gas company or 911 from outside.</li></ul>
-            <p>Do not go back in until the gas company or fire department says it is safe.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="danger-electrical">
-            <h3>You notice a burning smell, smoke, sparks, melted parts or a shock</h3>
-            <p><strong>Stop using it and call a professional. Do not turn it back on to test it.</strong></p>
-            <p>What is safe to do:</p><ul class="bullet-list"><li>If there is a fire, leave and call 911.</li><li>Stop using the appliance.</li><li>Unplug it or switch off its breaker, but only if that is safe.</li></ul>
-            <p>Do not touch the appliance if it is wet or has given anyone a shock.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="microwave-internal">
-            <h3>Your microwave needs an internal repair</h3>
-            <p><strong>Stop here and call a professional, or replace the microwave. Do not open it.</strong></p>
-            <p>What is safe to do:</p><ul class="bullet-list"><li>Unplug the microwave and stop using it.</li><li>Leave the outer cover on.</li></ul>
-            <p>A microwave can hold a deadly electrical charge even after it is unplugged.</p>
-          </div>
-        </div>
-        <div class="bp-section-card bp-full-width" id="parts-refrigerator">
-          <div class="bp-section-card-head"><h2>Refrigerator problems and possible parts</h2></div>
-          <div class="pf-ref-item" data-symptom="fridge-warm-freezer-cold">
-            <h3>Fridge is warm but the freezer is cold</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>Food is not blocking the air vents inside.</li><li>The temperature is set correctly.</li><li>The door closes fully and seals all the way around.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Evaporator fan motor:</strong> It blows cold air from the freezer into the fridge.</li><li><strong>Defrost heater:</strong> If it fails, ice can build up and block the airflow.</li><li><strong>Defrost thermostat or sensor:</strong> It helps control the defrost cycle that clears the ice.</li><li><strong>Air damper:</strong> This small door lets cold air into the fridge and can stick shut.</li></ul>
-            <p>Never chip ice away with a sharp tool, because it can puncture the cooling system.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="fridge-freezer-warm">
-            <h3>Fridge and freezer are both warm</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>It has power: the light comes on and the breaker has not tripped.</li><li>The temperature is set correctly.</li><li>The condenser coils are free of dust, if you can reach them with the fridge unplugged.</li><li>There is space around the fridge for air to move.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Condenser fan motor:</strong> It cools the coils and compressor so the fridge can shed heat.</li><li><strong>Evaporator fan motor:</strong> It moves cold air through both compartments.</li><li><strong>Start relay:</strong> It helps the compressor start.</li><li><strong>Temperature control or sensor:</strong> It tells the fridge when to cool.</li><li><strong>Control board:</strong> It runs the fans and compressor. Rule out the other parts first.</li></ul>
-            <p>If the fridge still does not cool, the sealed cooling system may be at fault. Only a certified technician should work on that.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="fridge-ice-maker">
-            <h3>Ice maker is not working</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The ice maker is switched on and its arm is down, if it has one.</li><li>The water supply valve is open and the line is not kinked.</li><li>The water filter is not overdue for a change.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Water filter:</strong> A clogged filter slows the water going to the ice maker.</li><li><strong>Water inlet valve:</strong> It lets water into the ice maker.</li><li><strong>Ice maker assembly:</strong> The unit itself can wear out, even when it is getting water.</li></ul>
-            <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="fridge-leaking">
-            <h3>Water is leaking</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The drain opening inside is not blocked by food or ice.</li><li>The water line connections behind the fridge are dry.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Water inlet valve:</strong> A worn or cracked valve can drip at the back.</li><li><strong>Water line:</strong> The tubing can crack or come loose.</li><li><strong>Drain pan:</strong> A cracked pan lets defrost water reach the floor.</li></ul>
-            <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="fridge-noisy">
-            <h3>It is noisy</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The fridge is level and does not rock.</li><li>Nothing is touching the back or sides.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Evaporator fan motor:</strong> A worn motor, or ice around the fan, makes noise inside the freezer.</li><li><strong>Condenser fan motor:</strong> A worn motor or trapped dirt makes noise at the back, near the floor.</li></ul>
-            <p>Loud clicking or buzzing from the compressor, along with poor cooling, needs a professional.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="fridge-sealed-system">
-            <h3>Refrigerant leak, oily residue or a failed compressor</h3>
-            <p><strong>Stop here and call a certified appliance technician. Refrigerant, the compressor and evaporator leaks are part of the sealed cooling system, which is not a do-it-yourself repair.</strong></p>
-            <p>What is safe to do:</p><ul class="bullet-list"><li>Unplug the fridge.</li><li>Move food to a cooler or another fridge.</li></ul>
-            <p>Do not puncture, cut or heat any tubing.</p>
-          </div>
-        </div>
-        <div class="bp-section-card bp-full-width" id="parts-washer">
-          <div class="bp-section-card-head"><h2>Washer problems and possible parts</h2></div>
-          <div class="pf-ref-item" data-symptom="washer-wont-drain">
-            <h3>It will not drain</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The drain hose is not kinked or crushed.</li><li>The pump filter is clear, if your washer has one you can reach.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Drain pump:</strong> It pushes the water out and can clog or fail.</li><li><strong>Drain hose:</strong> It can be blocked or damaged.</li><li><strong>Lid switch or door lock:</strong> Many washers will not drain unless they sense that the door is shut.</li></ul>
-            <p>Water left in the tub may be hot. Let it cool before you go near it.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="washer-wont-spin">
-            <h3>It will not spin</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The load is balanced and not too big.</li><li>The lid or door is latched.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Lid switch or door lock:</strong> The washer will not spin if it thinks the door is open.</li><li><strong>Drive belt:</strong> On belt-driven washers, a worn or broken belt stops the drum.</li><li><strong>Drive coupler:</strong> On some top loaders, it links the motor to the drum and can wear out.</li><li><strong>Drain pump:</strong> Many washers will not spin until the water has drained.</li></ul>
-            <p>Never reach into a drum that is still moving.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="washer-wont-fill">
-            <h3>It will not fill with water</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>Both the hot and cold taps are fully open.</li><li>The hoses are not kinked.</li><li>The small screens where the hoses connect are clear. Turn off both taps before you look.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Water inlet valve:</strong> It opens to let hot and cold water in.</li><li><strong>Water level switch:</strong> If it fails, the washer may think it is already full.</li><li><strong>Lid switch:</strong> Some top loaders will not fill if the lid switch has failed.</li></ul>
-            <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="washer-leaking">
-            <h3>It is leaking</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The hose connections are tight.</li><li>You are using the right type and amount of detergent.</li><li>The washer is not overloaded.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Door seal:</strong> On front loaders, a torn or dirty seal leaks at the front.</li><li><strong>Inlet hoses:</strong> Old hoses can crack or leak where they connect.</li><li><strong>Drain pump:</strong> A cracked pump or worn seal leaks underneath.</li><li><strong>Tub seal:</strong> A worn seal leaks from under the middle of the tub. This is usually a professional repair.</li></ul>
-            <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="washer-shaking">
-            <h3>It shakes hard</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>All the feet touch the floor and the washer is level.</li><li>The load is balanced.</li><li>The shipping bolts were removed, if it is a newly installed front loader.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Suspension rods or springs:</strong> They hold the tub steady and wear out with age.</li><li><strong>Shock absorbers:</strong> On front loaders, they soak up movement during the spin.</li></ul>
-            <p>Stop the cycle if the washer is moving across the floor. Get help to move it, because it is heavy.</p>
-          </div>
-        </div>
-        <div class="bp-section-card bp-full-width" id="parts-dryer">
-          <div class="bp-section-card-head"><h2>Dryer problems and possible parts</h2></div>
-          <div class="pf-ref-item" data-symptom="dryer-no-heat">
-            <h3>It runs but there is no heat (electric)</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>It is not set to an air-only or fluff cycle.</li><li>The lint screen and vent are clear.</li><li>Both halves of the dryer breaker are on. The drum can turn with only one half working.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Heating element:</strong> It makes the heat and can burn out.</li><li><strong>Thermal fuse:</strong> It cuts the heat for good if the dryer overheats, often because of a blocked vent.</li><li><strong>Thermostat:</strong> It controls the temperature and can stop the heat if it fails.</li></ul>
-            <p>Electric dryers use 240 volts. If the breaker trips again after you reset it, call an electrician.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="dryer-slow">
-            <h3>It takes too long to dry (electric)</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The lint screen is clean.</li><li>The vent is clear all the way to the outside.</li><li>The dryer is not overloaded.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Moisture sensor:</strong> A dirty or faulty sensor can misjudge how wet the clothes are.</li><li><strong>Cycling thermostat:</strong> If it fails, the dryer may not get hot enough.</li><li><strong>Heating element:</strong> A partly failed element gives weak heat.</li></ul>
-            <p>A blocked vent is a fire risk. Do not use the dryer until the vent is clear.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="dryer-gas-heat">
-            <h3>It has no heat, weak heat or takes too long to dry (gas)</h3>
-            <p><strong>Do not try to repair this yourself. If the checks below do not help, call a professional. Work on burners, ignition or the gas supply is a job for a licensed professional.</strong></p>
-            <p>What is safe to do:</p><ul class="bullet-list"><li>Make sure it is not set to an air-only or fluff cycle.</li><li>Clean the lint screen.</li><li>Check that nothing is blocking the vent flap outside.</li></ul>
-            <p>If you smell gas at any time, leave the building and call the gas company or 911 from outside.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="dryer-wont-start">
-            <h3>It will not start</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>It has power and the breaker has not tripped.</li><li>The door is latched.</li><li>The control lock is off.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Door switch:</strong> The dryer will not start if it thinks the door is open.</li><li><strong>Thermal fuse:</strong> On many dryers, a blown fuse stops the motor.</li><li><strong>Start switch:</strong> It can wear out and stop sending the start signal.</li></ul>
-            <p>Do not use the dryer if the plug or cord is scorched, melted or hot. On a gas dryer, leave the gas line alone.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="dryer-drum">
-            <h3>It runs but the drum will not turn</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The load is not jammed or too big.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Drive belt:</strong> It turns the drum and can snap or slip off.</li><li><strong>Idler pulley:</strong> It keeps the belt tight.</li><li><strong>Drum rollers:</strong> Worn or seized rollers can stop the drum.</li></ul>
-            <p>Stop using the dryer until it is fixed, because clothes can overheat in a still drum. On a gas dryer, leave the gas line alone.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="dryer-noisy">
-            <h3>It squeaks or thumps</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>Nothing is loose in the drum, such as coins, buttons or a shoe.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Drum rollers:</strong> Worn rollers squeak or thump as the drum turns.</li><li><strong>Idler pulley:</strong> A worn pulley often squeals.</li><li><strong>Drum glides:</strong> Worn glides let the drum rub or scrape.</li><li><strong>Drive belt:</strong> A frayed belt can thump with each turn.</li></ul>
-            <p>Stop using the dryer if you smell burning. On a gas dryer, leave the gas line alone.</p>
-          </div>
-        </div>
-        <div class="bp-section-card bp-full-width" id="parts-dishwasher">
-          <div class="bp-section-card-head"><h2>Dishwasher problems and possible parts</h2></div>
-          <div class="pf-ref-item" data-symptom="dishwasher-wont-drain">
-            <h3>It will not drain</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The filter is clean.</li><li>The drain hose is not kinked.</li><li>The knockout plug was removed, if a garbage disposal was just installed.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Drain pump:</strong> It pushes the water out and can jam or fail.</li><li><strong>Drain hose:</strong> It can be blocked or damaged.</li><li><strong>Check valve:</strong> If it sticks shut, water cannot leave.</li></ul>
-            <p>Watch for broken glass around the filter.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="dishwasher-not-cleaning">
-            <h3>Dishes come out dirty</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The filter and spray arms are clean.</li><li>Hot water reaches the kitchen tap.</li><li>The spray arms spin freely and no dishes block them.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Spray arm:</strong> A cracked or clogged arm cannot spray properly.</li><li><strong>Water inlet valve:</strong> If it does not open fully, too little water gets in.</li><li><strong>Circulation pump:</strong> It pushes water through the spray arms.</li></ul>
-            <p>Let the inside cool first, because the heating element can be hot.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="dishwasher-leaking">
-            <h3>It is leaking</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>The dishwasher is level.</li><li>The door closes fully and nothing is in the way.</li><li>You are using dishwasher detergent, not dish soap.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Door gasket:</strong> A worn or dirty gasket lets water out around the door.</li><li><strong>Spray arm:</strong> A cracked arm can spray water at the door.</li><li><strong>Water inlet valve:</strong> A valve that sticks open can overfill the tub.</li></ul>
-            <p>Keep water away from the plug and outlet. If either is wet, switch off the breaker first and do not touch them.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="dishwasher-wont-start">
-            <h3>It will not start</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>It has power and the breaker has not tripped.</li><li>The door is latched.</li><li>The control lock and delay start are off.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Door latch:</strong> The dishwasher will not start unless it senses that the door is shut.</li><li><strong>Thermal fuse:</strong> It cuts the power if the controls overheat.</li><li><strong>Control panel:</strong> Worn buttons may not send the start signal.</li></ul>
-            <p>Many dishwashers are wired in and have no plug, so switch off the breaker.</p>
-          </div>
-        </div>
-        <div class="bp-section-card bp-full-width" id="parts-range">
-          <div class="bp-section-card-head"><h2>Range or oven problems and possible parts</h2></div>
-          <div class="pf-ref-item" data-symptom="range-burner">
-            <h3>A surface burner will not heat (electric)</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>Both halves of the range breaker are on. The lights can work with only one half on.</li><li>The coil is fully seated, if it is a coil burner. Let it cool first.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Coil or radiant element:</strong> It makes the heat and can burn out.</li><li><strong>Burner socket (coil burners):</strong> The coil plugs into it, and the contacts can burn or loosen.</li><li><strong>Infinite switch:</strong> It sits behind the knob and controls how much power the burner gets.</li></ul>
-            <p>Electric ranges use 240 volts. Do not use a glass cooktop that is cracked.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="range-oven-no-heat">
-            <h3>The oven will not heat (electric)</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>Both halves of the range breaker are on.</li><li>It is not in demo mode, control lock or delay start.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Bake element:</strong> This is the lower element, which does most of the heating.</li><li><strong>Broil element:</strong> This is the upper element, used for broiling and sometimes for preheating.</li><li><strong>Oven sensor:</strong> A faulty sensor gives the oven the wrong temperature.</li><li><strong>Control board:</strong> It sends power to the elements. Rule out the other parts first.</li></ul>
-            <p>Electric ovens use 240 volts. Let the oven cool fully before you look inside.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="range-oven-temperature">
-            <h3>The oven temperature is off (electric)</h3>
-            <p>Check first:</p><ul class="bullet-list"><li>Compare the setting with an oven thermometer.</li><li>Look up how to calibrate the oven in its manual.</li></ul>
-            <p>Possible parts:</p><ul class="bullet-list"><li><strong>Oven sensor:</strong> It measures the temperature and can drift or fail.</li><li><strong>Door gasket:</strong> A worn gasket lets heat escape.</li></ul>
-            <p>Let the oven cool fully before you check the door gasket.</p>
-          </div>
-          <div class="pf-ref-item" data-symptom="range-gas-heat">
-            <h3>A burner or the oven will not light, heat or hold its temperature (gas)</h3>
-            <p><strong>Do not try to repair this yourself. If the checks below do not help, call a professional. Work on burners, ignition or the gas supply is a job for a licensed professional.</strong></p>
-            <p>What is safe to do:</p><ul class="bullet-list"><li>Turn every burner and the oven off.</li><li>Make sure the range is plugged in, because most need power to light.</li><li>Once cool, check that each burner cap sits flat.</li></ul>
-            <p>If you smell gas at any time, leave the building and call the gas company or 911 from outside.</p>
-          </div>
-        </div><!-- parts reference: end -->
     </div>
 
   </main>
