@@ -23,6 +23,9 @@ export async function installAnalyticsBlocking(context) {
     (url) => isBlockedAnalyticsUrl(url.href),
     async (route) => route.abort('blockedbyclient'),
   );
+  // Each finished decode posts to the search log. The static test server has no API
+  // routes, so an unmocked call logs an error in the page console.
+  await context.route('**/api/alerts', (route) => route.fulfill({ json: { stored: true } }));
 }
 
 export async function createAnalyticsBlockingContext(browser, options = {}) {

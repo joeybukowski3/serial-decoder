@@ -1633,7 +1633,7 @@
         state.age = { status: 'v2', data: data, error: null, copy: null };
         render(query);
         completeV2AnalyticsAttempt(analyticsAttempt, data);
-        logSearchQuery(rawQuery, 'answered');
+        logSearchQuery(rawQuery, data.result_state || 'answered');
         return;
       }
       var bucket = classifyAgeOutcome(data);
