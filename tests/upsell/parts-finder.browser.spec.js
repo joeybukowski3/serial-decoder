@@ -7,6 +7,7 @@ const PAGE = `${BASE_URL}/appliance-parts-finder.html`;
 
 test.use({ viewport: { width: 375, height: 800 } });
 
+const tab = (page, name) => page.getByRole('tab', { name, exact: true });
 const pick = (page, name) => page.locator('#partsFinder').getByRole('button', { name, exact: true }).click();
 const heading = (page) => page.locator('#partsFinder h2');
 const retailer = (page) => page.locator('a[href*="partselect"]');
@@ -20,7 +21,7 @@ test('full path with the keyboard: checks, parts, retailer link and back', async
     const { track } = window.ItemAssistAnalytics;
     window.ItemAssistAnalytics.track = (name, data) => { window.events.push([name, data]); track(name, data); };
   });
-  await page.locator('#partsFinder').getByRole('button', { name: 'Dishwasher' }).focus();
+  await tab(page, 'Dishwasher').focus();
   await page.keyboard.press('Enter');
   await expect(heading(page)).toBeFocused();
   await pick(page, 'No');
@@ -59,22 +60,62 @@ test('full path with the keyboard: checks, parts, retailer link and back', async
   await expect(page.getByRole('link', { name: 'Find your model number' })).toHaveAttribute('href', 'https://www.partselect.com/Find-Your-Model-Number/');
   await pick(page, 'Start over');
   await expect(heading(page)).toHaveText('Which appliance needs help?');
-  await expect(page.locator('#partsFinder [aria-pressed="true"]')).toHaveCount(0);
+  await expect(page.locator('#pfTabs [aria-selected="true"]')).toHaveCount(0);
 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   expect(errors).toEqual([]);
 });
 
+test('each tab shows only its own problems, and changing tab clears the model', async ({ page }) => {
+  await page.goto(PAGE);
+  await expect(page.locator('.pf-ref:visible')).toHaveCount(1); // the danger list
+  await expect(page.locator('.pf-ref-item[open]')).toHaveCount(0);
+
+  await tab(page, 'Washer').click();
+  await expect(page.locator('#parts-washer')).toBeVisible();
+  await expect(page.locator('.pf-ref:visible')).toHaveCount(2);
+  await page.getByText('It will not spin').click();
+  await expect(page.locator('[data-symptom="washer-wont-spin"] strong').first()).toBeVisible();
+  await page.getByText('It shakes hard').click();
+  await expect(page.locator('[data-symptom="washer-wont-spin"] strong').first()).toBeHidden();
+  await pick(page, 'No');
+  await page.getByLabel('Model number', { exact: true }).fill('WM3900H');
+  await pick(page, 'Continue');
+
+  await tab(page, 'Washer').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tab(page, 'Dryer')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(tab(page, 'Dryer')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('#parts-washer')).toBeHidden();
+  await pick(page, 'Electric');
+  await pick(page, 'No');
+  await expect(page.getByLabel('Model number', { exact: true })).toHaveValue('');
+
+  await page.goto('about:blank');
+  await page.goto(`${PAGE}#parts-range`);
+  await expect(tab(page, 'Range or oven')).toHaveAttribute('aria-selected', 'true');
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('every problem list is still there', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('.pf-ref:visible')).toHaveCount(6);
+    await expect(page.locator('#pfTabs')).toBeHidden();
+  });
+});
+
 test('danger, gas heat, microwave and refrigerant paths never reach a retailer', async ({ page }) => {
   await page.goto(PAGE);
-  await pick(page, 'Refrigerator');
+  await tab(page, 'Refrigerator').click();
   await pick(page, 'Yes');
   await expect(page.locator('#partsFinder')).toContainText('Leave the building now');
   await expect(retailer(page)).toHaveCount(0);
 
   for (const fuel of ['Gas', 'I am not sure']) {
     await page.goto(PAGE);
-    await pick(page, 'Range or oven');
+    await tab(page, 'Range or oven').click();
     await pick(page, fuel);
     await pick(page, 'No');
     await pick(page, "I can't find it");
@@ -84,12 +125,12 @@ test('danger, gas heat, microwave and refrigerant paths never reach a retailer',
   }
 
   await page.goto(PAGE);
-  await pick(page, 'Microwave');
+  await tab(page, 'Microwave').click();
   await expect(page.locator('.pf-stop')).toContainText('Do not open it');
   await expect(retailer(page)).toHaveCount(0);
 
   await page.goto(PAGE);
-  await pick(page, 'Refrigerator');
+  await tab(page, 'Refrigerator').click();
   await pick(page, 'No');
   await pick(page, "I can't find it");
   await pick(page, 'Refrigerant leak, oily residue or a failed compressor');
@@ -145,7 +186,7 @@ test.describe('Serial Decoder', () => {
     await page.locator('.parts-finder-card a').click();
     await page.waitForURL('**/appliance-parts-finder');
     await expect(heading(page)).toHaveText('Which appliance needs help?');
-    await pick(page, 'Washer');
+    await tab(page, 'Washer').click();
     await pick(page, 'No');
     await expect(page.getByLabel('Brand (optional)')).toHaveValue('ge');
   });

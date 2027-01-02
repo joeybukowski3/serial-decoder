@@ -8,6 +8,15 @@ import {
 } from '/lib/parts-finder/helpers.js';
 
 const root = document.getElementById('partsFinder');
+const tabs = document.getElementById('pfTabs');
+const pageBody = document.getElementById('pfBody');
+
+// Icon names from the Material Symbols font the site already loads.
+const TABS = [...APPLIANCES, { id: 'microwave', label: 'Microwave' }];
+const ICONS = {
+  refrigerator: 'kitchen', washer: 'local_laundry_service', dryer: 'laundry',
+  dishwasher: 'dishwasher_gen', range: 'oven_gen', microwave: 'microwave',
+};
 
 let state;
 let steps; // the steps visited so far; the last one is on screen
@@ -60,13 +69,62 @@ function choices(items, selected, onPick) {
 // ── Moving between steps ──
 
 function show(moveFocus = true) {
+  showTab();
   const heading = el('h2', { tabindex: '-1' });
   const { title, body } = SCREENS[steps[steps.length - 1]]();
   heading.textContent = title;
   const nav = el('div', { class: 'pf-nav' });
-  if (steps.length > 1) nav.append(button('Back', () => { steps.pop(); show(); }), button('Start over', startOver));
-  root.replaceChildren(heading, ...body, ...(nav.childNodes.length ? [nav] : []));
+  if (steps.length > 2) nav.append(button('Back', () => { steps.pop(); show(); }), button('Start over', startOver));
+  root.replaceChildren(...progress(), heading, ...body, ...(nav.childNodes.length ? [nav] : []));
   if (moveFocus) heading.focus();
+}
+
+function progress() {
+  const order = [...(needsFuel() ? ['fuel'] : []), 'safety', 'model', 'symptom', 'checks', 'result'];
+  const step = order.indexOf(steps[steps.length - 1]) + 1;
+  if (!step) return [];
+  return [el('div', { class: 'pf-progress' },
+    el('span', { text: `Step ${step} of ${order.length}` }),
+    el('progress', { value: step, max: order.length, 'aria-hidden': 'true' }))];
+}
+
+// ── Appliance tabs ──
+
+function buildTabs() {
+  tabs.append(...TABS.map(({ id, label }) => el('button', {
+    type: 'button', role: 'tab', class: 'pf-tab', id: `tab-${id}`, 'data-appliance': id, 'aria-controls': 'pfBody',
+    onclick: () => { if (id !== state.appliance) pickAppliance(id); },
+  }, el('span', { class: 'material-symbols-outlined', 'aria-hidden': 'true', text: ICONS[id] }), el('span', { text: label }))));
+  // Arrow keys move between tabs; Enter or Space opens one.
+  tabs.addEventListener('keydown', (event) => {
+    const all = [...tabs.children];
+    const now = all.indexOf(event.target.closest('.pf-tab'));
+    const next = { ArrowRight: now + 1, ArrowLeft: now - 1, Home: 0, End: all.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    all[(next + all.length) % all.length].focus();
+  });
+  tabs.hidden = false;
+}
+
+// Colors the page for the chosen appliance and hides the lists for the others.
+function showTab() {
+  const { appliance } = state;
+  [...tabs.children].forEach((tab, index) => {
+    const selected = tab.dataset.appliance === appliance;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected || (!appliance && index === 0) ? 0 : -1;
+  });
+  document.querySelectorAll('.pf-ref').forEach((group) => {
+    group.hidden = group.dataset.appliance !== 'any' && group.dataset.appliance !== appliance;
+  });
+  if (appliance) {
+    pageBody.dataset.appliance = appliance;
+    pageBody.setAttribute('role', 'tabpanel');
+    pageBody.setAttribute('aria-labelledby', `tab-${appliance}`);
+  } else {
+    ['data-appliance', 'role', 'aria-labelledby'].forEach((name) => pageBody.removeAttribute(name));
+  }
 }
 
 function go(step) {
@@ -93,21 +151,17 @@ function finish(reason, step) {
 }
 
 function pickAppliance(id) {
-  if (id === 'microwave') {
-    state.appliance = id;
-    state.fuel = '';
-    state.symptom = 'microwave-internal';
-    start();
-    finish(state.symptom, 'stop');
-    return;
-  }
-  if (id !== state.appliance) {
-    state.appliance = id;
-    state.fuel = '';
-    state.symptom = '';
-  }
+  // A model number belongs to one appliance, so drop it when the visitor changes tab.
+  if (state.appliance) state.model = '';
+  Object.assign(state, { appliance: id, fuel: '', symptom: '', danger: '' });
+  steps = ['appliance'];
   start();
-  go(needsFuel() ? 'fuel' : 'safety');
+  if (id === 'microwave') {
+    state.symptom = 'microwave-internal';
+    finish(state.symptom, 'stop');
+  } else {
+    go(needsFuel() ? 'fuel' : 'safety');
+  }
 }
 
 const needsFuel = () => APPLIANCES.some((a) => a.id === state.appliance && a.needsFuel);
@@ -124,7 +178,7 @@ function pickSymptom(id) {
 const SCREENS = {
   appliance: () => ({
     title: 'Which appliance needs help?',
-    body: [choices([...APPLIANCES, { id: 'microwave', label: 'Microwave' }], state.appliance, pickAppliance)],
+    body: [para('Pick one for step-by-step help and a list of common problems.')],
   }),
 
   fuel: () => ({
@@ -288,7 +342,10 @@ function retailerLink() {
 
 // ── Start ──
 
+buildTabs();
 state = { fuel: '', symptom: '', danger: '', ...takePrefill() };
+// A link such as #parts-dryer opens that tab.
+if (!state.appliance) state.appliance = APPLIANCES.find((a) => location.hash === `#parts-${a.id}`)?.id || '';
 steps = ['appliance'];
 if (state.appliance) steps.push(needsFuel() ? 'fuel' : 'safety');
 show(false);
